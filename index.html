@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -55,12 +54,10 @@
       color: #0f172a;
     }
 
-    /* شريط تمرير ناعم */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #e8eeea; }
     ::-webkit-scrollbar-thumb { background: #047857; border-radius: 999px; }
 
-    /* بطاقات الإحصائيات 3D بتدرج أخضر فاخر */
     .kpi-3d {
       position: relative;
       border-radius: 1.25rem;
@@ -102,7 +99,6 @@
       backdrop-filter: blur(6px);
     }
 
-    /* البطاقات البيضاء الاحترافية */
     .surface-card {
       background: #ffffff;
       border: 1px solid #e2e8e4;
@@ -110,7 +106,6 @@
       box-shadow: 0 4px 20px -6px rgba(6, 78, 59, 0.08);
     }
 
-    /* عناصر القائمة الجانبية */
     .nav-btn.active {
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(197, 160, 89, 0.18) 100%);
       color: #ffffff;
@@ -167,15 +162,6 @@
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">رمز الأمان (PIN)</label>
-          <div class="relative">
-            <i data-lucide="shield-check" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="login-pin" type="password" inputmode="numeric" autocomplete="off" required placeholder="••••••••"
-              class="w-full pr-10 pl-3.5 py-2.5 rounded-xl border border-slate-300 text-sm tracking-[0.2em] focus:outline-none focus:ring-2 focus:ring-brand-700" />
-          </div>
-        </div>
-
         <button type="submit" id="login-btn"
           class="w-full py-3 rounded-xl kpi-grad-1 text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i>
@@ -193,12 +179,9 @@
   <!-- ===================== واجهة النظام الرئيسية ===================== -->
   <div id="app-shell" class="hidden min-h-screen flex">
 
-    <!-- خلفية الدرج على الهاتف -->
     <div id="sidebar-backdrop" class="no-print fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-40 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
 
-    <!-- القائمة الجانبية -->
     <aside id="sidebar" class="no-print fixed lg:static inset-y-0 right-0 z-50 w-72 bg-gradient-to-b from-brand-950 via-brand-900 to-[#043927] text-emerald-50 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl">
-      <!-- الشعار -->
       <div class="p-5 border-b border-white/10 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl kpi-icon-box flex items-center justify-center shrink-0">
@@ -214,7 +197,6 @@
         </button>
       </div>
 
-      <!-- الروابط -->
       <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1 text-sm">
         <button data-section="dashboard" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
           <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
@@ -251,7 +233,6 @@
           <span>المشاريع والفعاليات والدليل</span>
         </button>
 
-        <!-- قسم الإدارة العليا (رئيس البلدية فقط) -->
         <div id="mayor-only-nav" class="pt-3 mt-3 border-t border-white/10 space-y-1">
           <p class="px-3 text-[10px] font-bold text-emerald-200/60 uppercase tracking-wider mb-1">صلاحيات رئيس البلدية</p>
           <button data-section="staff" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
@@ -265,7 +246,6 @@
         </div>
       </nav>
 
-      <!-- تسجيل الخروج -->
       <div class="p-4 border-t border-white/10">
         <button id="logout-btn" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs font-bold transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -274,7 +254,6 @@
       </div>
     </aside>
 
-    <!-- المحتوى الرئيسي -->
     <div class="flex-1 flex flex-col min-w-0">
       <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
@@ -335,26 +314,20 @@
 
   <script>
     /* =====================================================================
-       1. تهيئة Firebase لمشروع bld-elaffroun
+       1. تهيئة Firebase لمشروع bld-elaffroun (منطقة europe-west1)
        ===================================================================== */
     const FIREBASE_CONFIG = {
-      apiKey: "REPLACE_WITH_API_KEY",
+      apiKey: "AIzaSyBP4K90rWMYp4h_gLX84Zrj1ggklRWDhag",
       authDomain: "bld-elaffroun.firebaseapp.com",
-      databaseURL: "https://bld-elaffroun-default-rtdb.firebaseio.com",
+      databaseURL: "https://bld-elaffroun-default-rtdb.europe-west1.firebasedatabase.app",
       projectId: "bld-elaffroun",
-      storageBucket: "bld-elaffroun.appspot.com",
-      messagingSenderId: "REPLACE_WITH_SENDER_ID",
-      appId: "REPLACE_WITH_APP_ID"
+      storageBucket: "bld-elaffroun.firebasestorage.app",
+      messagingSenderId: "974069217017",
+      appId: "1:974069217017:web:d0e8993e04b10e99d31428",
+      measurementId: "G-7DW41M8EZ1"
     };
 
-    // بصمات SHA-256 للرموز الأمنية
-    const MAYOR_PIN_HASH = "e2bb9a409a89d607eb9cf520105a333b18a21d06f85c4e24a8f14c1b7042243b";
-    const DEPUTY_PIN_HASH = "0a31a2c8a3b6476f787d4b3159b3859d7a98c1e4a0c3e7f4818e1f0e818a2c3b";
-
-    async function sha256(text) {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-    }
+    const MAYOR_EMAIL = "bob.krelouf@gmail.com";
 
     const SERVICES_LIST = [
       "الحالة المدنية",
@@ -367,9 +340,9 @@
     ];
 
     let fbApp = null, fbAuth = null, fbDb = null;
-    let currentRole = null; // 'mayor' | 'deputy'
+    let currentRole = null;
     let activeSection = "dashboard";
-    let activeApptTab = "slots"; // 'slots' | 'requests'
+    let activeApptTab = "slots";
     let activeCommunityTab = "projects";
     let activeComplaintsFilter = "all";
 
@@ -415,7 +388,7 @@
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function uid(prefix = "id") {
@@ -513,6 +486,10 @@
       }
     }
 
+    async function dbRemoveSlot(date, service) {
+      return dbRemove(`booking_slots/${date}/${service}`);
+    }
+
     function syncRealtimeDatabase() {
       if (!fbDb) return;
       const paths = [
@@ -525,7 +502,7 @@
         fbDb.ref(key).on("value", (snap) => {
           state[key] = snap.val() || {};
           updateBadges();
-          if (document.getElementById("app-shell").classList.contains("hidden") === false) {
+          if (!document.getElementById("app-shell").classList.contains("hidden")) {
             renderSection(activeSection);
           }
         }, (err) => {
@@ -554,40 +531,44 @@
     }
 
     /* =====================================================================
-       3. المصادقة وحفظ الجلسة (Firebase Auth + SHA-256 PIN)
+       3. المصادقة وحفظ الجلسة (Firebase Auth فقط - مع إظهار الخطأ الحقيقي)
        ===================================================================== */
-    async function verifyPinAndGetRole(pin) {
-      const hash = await sha256(pin.trim());
-      if (hash === MAYOR_PIN_HASH) return "mayor";
-      if (hash === DEPUTY_PIN_HASH) return "deputy";
-      return null;
+    function resolveRole(email) {
+      return (String(email || "").trim().toLowerCase() === MAYOR_EMAIL.toLowerCase()) ? "mayor" : "deputy";
     }
 
     function enterDashboard(role) {
       currentRole = role;
-      sessionStorage.setItem("elaffroun_admin_role", role);
-      document.getElementById("auth-screen").classList.add("hidden");
-      document.getElementById("app-shell").classList.remove("hidden");
+      const authScreen = document.getElementById("auth-screen");
+      const appShell = document.getElementById("app-shell");
+      if (authScreen) {
+        authScreen.classList.add("hidden");
+        authScreen.style.display = "none";
+      }
+      if (appShell) {
+        appShell.classList.remove("hidden");
+        appShell.style.display = "flex";
+      }
       document.getElementById("role-label").textContent = role === "mayor" ? "رئيس البلدية" : "نائب رئيس / رئيس مصلحة";
       document.getElementById("mayor-only-nav").classList.toggle("hidden", role !== "mayor");
-      syncRealtimeDatabase();
-      navigateTo(activeSection);
+      try {
+        navigateTo(activeSection);
+      } catch (e) {
+        console.error("navigateTo error:", e);
+      }
+      try {
+        syncRealtimeDatabase();
+      } catch (e) {
+        console.error("syncRealtimeDatabase error:", e);
+      }
     }
 
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("login-email").value.trim();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
       const password = document.getElementById("login-password").value;
-      const pin = document.getElementById("login-pin").value;
       const errEl = document.getElementById("login-error");
       errEl.classList.add("hidden");
-
-      const role = await verifyPinAndGetRole(pin);
-      if (!role) {
-        errEl.textContent = "رمز الأمان غير صحيح.";
-        errEl.classList.remove("hidden");
-        return;
-      }
 
       if (!fbAuth) {
         errEl.textContent = "تعذر تهيئة خدمة المصادقة.";
@@ -596,30 +577,37 @@
       }
 
       try {
-        await fbAuth.signInWithEmailAndPassword(email, password);
-        enterDashboard(role);
+        const cred = await fbAuth.signInWithEmailAndPassword(email, password);
+        enterDashboard(resolveRole(cred.user.email));
         toast("تم تسجيل الدخول بنجاح.");
       } catch (err) {
-        errEl.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        console.error("LOGIN ERROR:", err);
+        errEl.textContent = "خطأ تسجيل الدخول: " + (err.code || err.message);
         errEl.classList.remove("hidden");
       }
     });
 
     document.getElementById("logout-btn").addEventListener("click", async () => {
       try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
-      sessionStorage.removeItem("elaffroun_admin_role");
       currentRole = null;
-      document.getElementById("app-shell").classList.add("hidden");
-      document.getElementById("auth-screen").classList.remove("hidden");
+      const appShell = document.getElementById("app-shell");
+      const authScreen = document.getElementById("auth-screen");
+      if (appShell) {
+        appShell.classList.add("hidden");
+        appShell.style.display = "none";
+      }
+      if (authScreen) {
+        authScreen.classList.remove("hidden");
+        authScreen.style.display = "flex";
+      }
       document.getElementById("login-form").reset();
       refreshIcons();
     });
 
     if (fbAuth) {
       fbAuth.onAuthStateChanged((user) => {
-        const savedRole = sessionStorage.getItem("elaffroun_admin_role");
-        if (user && (savedRole === "mayor" || savedRole === "deputy")) {
-          enterDashboard(savedRole);
+        if (user) {
+          enterDashboard(resolveRole(user.email));
         }
       });
     }
@@ -676,8 +664,6 @@
     /* =====================================================================
        5. عرض الأقسام الاحترافية
        ===================================================================== */
-
-    // --- 5.1 الرئيسية (مربعات 3D خضراء متدرجة) ---
     function viewDashboard() {
       const dailyVisits = state.stats?.dailyVisits || state.stats?.daily || 0;
       const monthlyVisits = state.stats?.monthlyVisits || state.stats?.monthly || 0;
@@ -746,7 +732,6 @@
       `;
     }
 
-    // --- 5.2 الأخبار والإعلانات ---
     function viewNews() {
       const urgent = state.urgent_announcement || {};
       const tickers = toArray(state.ticker);
@@ -869,7 +854,6 @@
       })) { closeModal(); toast("تم حفظ الخبر."); }
     }
 
-    // --- 5.3 الوظائف والترشحات ---
     function viewJobs() {
       const jobs = toArray(state.jobs).reverse();
       const apps = toArray(state.job_applications).reverse();
@@ -944,7 +928,6 @@
       })) { closeModal(); toast("تم حفظ الوظيفة."); }
     }
 
-    // --- 5.4 الحجوزات والمواعيد + إدارة أيام الحجز والسعة (/booking_slots) ---
     function viewAppointments() {
       const slotsList = [];
       Object.entries(state.booking_slots || {}).forEach(([date, services]) => {
@@ -973,7 +956,6 @@
           </div>
 
           ${activeApptTab === "slots" ? `
-            <!-- نموذج تحديد اليوم وعدد الأماكن المتاحة -->
             <div class="surface-card p-5 border-r-4 border-r-brand-600">
               <h2 class="font-extrabold text-brand-950 text-sm mb-4 flex items-center gap-2">
                 <i data-lucide="calendar-plus" class="w-4 h-4 text-brand-700"></i>
@@ -1004,7 +986,6 @@
               </form>
             </div>
 
-            <!-- بطاقات الأيام المبرمجة -->
             <div class="surface-card p-5 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-extrabold text-brand-950 text-sm">الأيام المبرمجة في قاعدة البيانات (${slotsList.length})</h3>
@@ -1036,8 +1017,8 @@
                         <div class="flex items-center justify-between text-xs pt-1">
                           <span>المحجوز: <strong>${booked}</strong> / <strong>${capacity}</strong></span>
                           <div class="flex items-center gap-2">
-                            <button onclick="toggleSlotActive('${slot.date}', '${escapeHtml(slot.service)}', ${!isOpen})" class="font-bold underline">${isOpen ? "إغلاق" : "تفعيل"}</button>
-                            ${currentRole === "mayor" ? `<button onclick="dbRemove('booking_slots/${slot.date}/${encodeURIComponent(slot.service).replace(/%20/g,' ')}')" class="text-red-600 font-bold underline">حذف</button>` : ""}
+                            <button onclick="toggleSlotActive('${escapeHtml(slot.date)}', '${escapeHtml(slot.service)}', ${!isOpen})" class="font-bold underline">${isOpen ? "إغلاق" : "تفعيل"}</button>
+                            ${currentRole === "mayor" ? `<button onclick="dbRemoveSlot('${escapeHtml(slot.date)}', '${escapeHtml(slot.service)}')" class="text-red-600 font-bold underline">حذف</button>` : ""}
                           </div>
                         </div>
                       </div>
@@ -1047,7 +1028,6 @@
               `}
             </div>
           ` : `
-            <!-- جدول طلبات المواعيد -->
             <div class="surface-card p-5 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 class="font-extrabold text-brand-950 text-sm">طلبات المواعيد الواردة</h2>
@@ -1119,7 +1099,6 @@
       `);
     }
 
-    // --- 5.5 الشكاوى والتبليغات ---
     function viewComplaints() {
       let list = toArray(state.complaints).reverse();
       if (activeComplaintsFilter !== "all") list = list.filter(c => (c.status || "جديدة") === activeComplaintsFilter);
@@ -1171,7 +1150,6 @@
       }
     }
 
-    // --- 5.6 المقترحات والاستطلاعات ---
     function viewSuggestions() {
       const suggestions = toArray(state.suggestions).reverse();
       const surveys = toArray(state.surveys).reverse();
@@ -1227,7 +1205,6 @@
       }
     }
 
-    // --- 5.7 القطاعات البلدية الـ 13 ---
     function viewSectors() {
       const list = toArray(state.sectors);
       return `
@@ -1267,7 +1244,6 @@
       }
     }
 
-    // --- 5.8 المشاريع والفعاليات والجمعيات والدليل ---
     function viewCommunity() {
       const tabs = [
         { k: "projects", l: "المشاريع" },
@@ -1309,7 +1285,6 @@
       }
     }
 
-    // --- 5.9 الموظفون والصلاحيات (رئيس البلدية فقط) ---
     function viewStaff() {
       const list = toArray(state.staff);
       return `
@@ -1344,7 +1319,6 @@
       }
     }
 
-    // --- 5.10 الإعدادات والنسخ الاحتياطي (رئيس البلدية فقط) ---
     function viewSettings() {
       const s = { ...state.settings, ...state.site_settings };
       return `
@@ -1405,4 +1379,3 @@
   </script>
 </body>
 </html>
-```
