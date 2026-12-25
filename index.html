@@ -1,1038 +1,268 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة التحكم الإدارية | بلدية العفرون</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>بلدية العفرون | البوابة الرقمية الرسمية وفضاء المواطن — El Affroun</title>
+
+  <!-- Strong SEO Meta Tags -->
+  <meta name="description" content="البوابة الرقمية الرسمية لبلدية ودائرة العفرون (ولاية البليدة): فضاء المواطن، حجز المواعيد، التبليغ الحضري، الشكاوى، التوظيف، أخبار العفرون، عدل العفرون ADL، بني مويمن، بورومي، ولاد حميدان، بني جماعة، جامعة العفرون واللونيسي علي." />
+  <meta name="keywords" content="العفرون, بلدية العفرون, دائرة العفرون, منصة العفرون, موقع العفرون, adl العفرون, عدل العفرون, بني مويمن, بورومي, ولاد حميدان, بني جماعة, الموقع الالكتروني العفرون, فضاء المواطن العفرون, el affroun, afroun, affroun, adl affroun, lounici ali, Université el affroun, site el affroun, plateforme el affroun, apc el affroun, blida" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="بلدية العفرون - المجلس الشعبي البلدي" />
+  <meta name="geo.region" content="DZ-09" />
+  <meta name="geo.placename" content="El Affroun, Blida, Algeria" />
+  <link rel="canonical" href="https://bld-elaffroun.web.app/" />
+
+  <!-- Open Graph / Social SEO -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_DZ" />
+  <meta property="og:site_name" content="بلدية العفرون — البوابة الرقمية" />
+  <meta property="og:title" content="بلدية العفرون | البوابة الرقمية الرسمية وفضاء المواطن" />
+  <meta property="og:description" content="خدمات بلدية ودائرة العفرون، فضاء المواطن، عدل العفرون ADL، بني مويمن، بورومي، ولاد حميدان، بني جماعة، جامعة العفرون." />
+  <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjH_Rz4fiJV9tTmZr_MpZcT66rcn91FyAhB8081psREraqU0C9rorG7S08qunoImDOB7PhyIYe03_UUIsCvkItSj5fJNMqPQFlP7zNGyaRGljJ17Tx1PjyW8xMOXdhmkbh-F4yPJ4dP1ObUupNdik7Zry5YRCiv2XXnWoBGvHjroHFlHLBcVPWfCBhY2eY/s1254/1000067978.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="بلدية العفرون | البوابة الرقمية الرسمية" />
+  <meta name="twitter:description" content="منصة العفرون الرقمية: فضاء المواطن، المواعيد، التبليغ، أخبار دائرة العفرون وبني مويمن وبورومي وولاد حميدان وبني جماعة." />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "GovernmentOrganization",
+        "@id": "https://bld-elaffroun.web.app/#organization",
+        "name": "بلدية العفرون",
+        "alternateName": ["APC El Affroun", "دائرة العفرون", "منصة العفرون", "فضاء المواطن العفرون"],
+        "url": "https://bld-elaffroun.web.app/",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "El Affroun",
+          "addressRegion": "Blida",
+          "addressCountry": "DZ"
+        },
+        "areaServed": [
+          "العفرون", "دائرة العفرون", "بني مويمن", "بورومي",
+          "ولاد حميدان", "بني جماعة", "El Affroun", "Université El Affroun"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://bld-elaffroun.web.app/#website",
+        "url": "https://bld-elaffroun.web.app/",
+        "name": "البوابة الرقمية لبلدية العفرون",
+        "inLanguage": ["ar", "fr", "en"],
+        "publisher": { "@id": "https://bld-elaffroun.web.app/#organization" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Arabic Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: { 950: '#04150F', 900: '#0A2E22', 800: '#0F4231', 700: '#145842' },
+            emerald: { 700: '#047857', 600: '#059669', 500: '#10B981', 400: '#34D399' },
+            ivory: { 50: '#F8FAFC', 100: '#FBF9F5', 200: '#EFECE6', 300: '#DDD6C9' },
+            gold: { 400: '#E2C385', 500: '#C5A059', 600: '#A68340' },
+            charcoal: { 900: '#0F172A', 800: '#1E293B', 700: '#334155', 600: '#475569', 500: '#64748B' }
+          },
+          fontFamily: {
+            ar: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            displayAr: ['"Cairo"', '"IBM Plex Sans Arabic"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
   <style>
-    :root {
-      --primary: #065f46;
-      --primary-dark: #064e3b;
-      --primary-light: #ecfdf5;
-      --accent: #0f766e;
-      --danger: #dc2626;
-      --danger-light: #fef2f2;
-      --warning: #d97706;
-      --warning-light: #fffbeb;
-      --info: #2563eb;
-      --info-light: #eff6ff;
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 16px;
-      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* شاشة تسجيل الدخول */
-    #login-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: linear-gradient(135deg, #064e3b 0%, #0f766e 50%, #022c22 100%);
-    }
-
-    .login-card {
-      background: #fff;
-      width: 100%;
-      max-width: 440px;
-      padding: 36px 28px;
-      border-radius: 24px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
-      text-align: center;
-    }
-
-    .login-logo {
-      width: 72px;
-      height: 72px;
-      margin: 0 auto 16px;
-      border-radius: 20px;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 30px;
-      box-shadow: 0 10px 20px rgba(6, 95, 70, 0.15);
-    }
-
-    .login-card h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .login-card p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .mode-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: #f1f5f9;
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-    }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .mode-btn.active {
-      background: #fff;
-      color: var(--primary-dark);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    .form-group {
-      text-align: right;
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-
-    .input-wrap {
-      position: relative;
-    }
-
-    .input-wrap i {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="number"],
-    input[type="url"],
-    textarea,
-    select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 14px;
-      outline: none;
-      background: #f8fafc;
-      color: var(--text);
-      transition: 0.2s;
-    }
-
-    .input-wrap input {
-      padding-right: 40px;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--primary);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.12);
-    }
-
-    .toggle-pass {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      border: none;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      transition: 0.2s;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(6, 95, 70, 0.22);
-    }
-
-    .btn-primary:hover { transform: translateY(-1px); opacity: 0.96; }
-    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover { background: #f8fafc; }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 12px;
-      border-radius: 10px;
-    }
-
-    /* هيكل لوحة التحكم */
-    #admin-dashboard {
-      display: flex;
-      min-height: 100vh;
-    }
-
-    .sidebar {
-      width: 270px;
-      background: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
-      color: #fff;
-      padding: 22px 16px;
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 100;
-      transition: transform 0.3s ease;
-    }
-
-    .sidebar-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 6px 8px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 18px;
-    }
-
-    .sidebar-brand .brand-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-    }
-
-    .sidebar-brand h2 {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .sidebar-brand span {
-      font-size: 11px;
-      color: #a7f3d0;
-    }
-
-    .nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
-      overflow-y: auto;
-    }
-
-    .nav-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: none;
-      background: transparent;
-      color: #e2e8f0;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: right;
-      transition: 0.2s;
-    }
-
-    .nav-btn i { width: 20px; text-align: center; }
-
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-    }
-
-    .nav-btn.active {
-      background: #fff;
-      color: var(--primary-dark);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-    }
-
-    .sidebar-footer {
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .user-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      font-size: 12px;
-    }
-
-    .main-content {
-      flex: 1;
-      margin-right: 270px;
-      padding: 20px;
-      width: calc(100% - 270px);
-    }
-
-    .topbar {
-      background: #fff;
-      padding: 14px 20px;
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .menu-toggle {
-      display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      font-size: 18px;
-      cursor: pointer;
-    }
-
-    .sync-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
-    }
-
-    /* البطاقات الإحصائية */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .stat-card {
-      padding: 20px;
-      border-radius: 18px;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 12px 26px -8px rgba(15, 23, 42, 0.25);
-    }
-
-    .stat-card.green { background: linear-gradient(135deg, #059669, #065f46); }
-    .stat-card.blue { background: linear-gradient(135deg, #2563eb, #1e40af); }
-    .stat-card.amber { background: linear-gradient(135deg, #f59e0b, #b45309); }
-    .stat-card.rose { background: linear-gradient(135deg, #e11d48, #9f1239); }
-
-    .stat-card .stat-icon {
-      position: absolute;
-      left: 16px;
-      top: 16px;
-      font-size: 30px;
-      opacity: 0.25;
-    }
-
-    .stat-card .stat-label {
-      font-size: 13px;
-      opacity: 0.9;
-      margin-bottom: 6px;
-    }
-
-    .stat-card .stat-value {
-      font-size: 28px;
-      font-weight: 900;
-    }
-
-    /* البطاقات والأقسام */
-    .card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .card-header h3 {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .tabs-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .tab-pill {
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .days-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 10px 0 18px;
-    }
-
-    .day-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #f8fafc;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .day-chip input { width: 16px; height: 16px; accent-color: var(--primary); }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      text-align: right;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-    }
-
-    th {
-      background: #f8fafc;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .badge-success { background: var(--primary-light); color: var(--primary); }
-    .badge-warning { background: var(--warning-light); color: var(--warning); }
-    .badge-info { background: var(--info-light); color: var(--info); }
-    .badge-danger { background: var(--danger-light); color: var(--danger); }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    /* الإشعارات Toast */
-    #toast-container {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      right: 20px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      pointer-events: none;
-      align-items: center;
-    }
-
-    .toast {
-      pointer-events: auto;
-      max-width: 520px;
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 16px;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
-    }
-
-    .toast.success { background: #059669; }
-    .toast.error { background: #e11d48; }
-    .toast.info { background: #2563eb; }
-
-    /* المودال */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 440px;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-    }
-
-    .modal-box h3 {
-      margin-bottom: 10px;
-      color: var(--primary-dark);
-    }
-
-    .overlay-mobile {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 90;
-    }
-
-    @media (max-width: 920px) {
-      .sidebar { transform: translateX(100%); }
-      .sidebar.open { transform: translateX(0); }
-      .overlay-mobile.open { display: block; }
-      .main-content { margin-right: 0; width: 100%; padding: 14px; }
-      .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-    }
-
-    @media print {
-      .sidebar, .topbar, .tabs-row, .no-print { display: none !important; }
-      .main-content { margin: 0; width: 100%; }
-      .card { box-shadow: none; border: 1px solid #ccc; }
-    }
+    * { box-sizing: border-box; -ms-overflow-style: none; scrollbar-width: none; }
+    *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+    html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; font-family: 'IBM Plex Sans Arabic', sans-serif; background-color: #F4F7F6; color: #1E293B; }
+
+    .glass-dark { background: rgba(6, 28, 21, 0.72); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55); }
+    .glass-light { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.75); box-shadow: 0 20px 45px -15px rgba(10, 46, 34, 0.15); }
+    .glass-card-subtle { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255, 255, 255, 0.18); }
+
+    @keyframes heroZoomCycle { 0% { transform: scale(1.02); } 50% { transform: scale(1.1); } 100% { transform: scale(1.02); } }
+    .animate-hero-zoom { animation: heroZoomCycle 24s ease-in-out infinite; will-change: transform; }
+    @keyframes tickerSlideRTL { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .animate-ticker-rtl { display: inline-flex; white-space: nowrap; animation: tickerSlideRTL 34s linear infinite; }
+    .animate-ticker-rtl:hover { animation-play-state: paused; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal-up { animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes modalGlassPop { 0% { opacity: 0; transform: scale(0.88) translateY(24px); filter: blur(6px); } 100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); } }
+    .animate-modal-pop { animation: modalGlassPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes checkPulseRing { 0% { transform: scale(0.85); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 0.25; } 100% { transform: scale(0.85); opacity: 0.7; } }
+    .animate-pulse-ring { animation: checkPulseRing 2s ease-in-out infinite; }
+    @keyframes slideCardFade { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: translateX(0); } }
+    .animate-slide-enter { animation: slideCardFade 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    .animate-float-soft { animation: floatSoft 4.2s ease-in-out infinite; }
+    @keyframes dropdownReveal { from { opacity: 0; transform: translateY(-8px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .dropdown-menu-modern { animation: dropdownReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .btn-modern { position: relative; overflow: hidden; transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .btn-modern::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.22) 50%, transparent 80%); transform: translateX(-120%); transition: transform 0.55s ease; }
+    .btn-modern:hover::after { transform: translateX(120%); }
+    .btn-modern:hover { transform: translateY(-2px); }
+    .btn-modern:active { transform: scale(0.97); }
+
+    .cal-day-3d-green { background: linear-gradient(145deg, #10b981, #047857); box-shadow: 0 5px 0 #064e3b, 0 8px 14px rgba(4, 120, 87, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.45); transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1); }
+    .cal-day-3d-green:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #064e3b, 0 12px 18px rgba(4, 120, 87, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.55); }
+    .cal-day-3d-green:active, .cal-day-3d-green-selected { transform: translateY(3px); box-shadow: 0 2px 0 #064e3b, 0 4px 8px rgba(4, 120, 87, 0.35), inset 0 2px 4px rgba(0, 0, 0, 0.2); }
+    .cal-day-3d-red { background: linear-gradient(145deg, #f43f5e, #be123c); box-shadow: 0 4px 0 #881337, 0 6px 10px rgba(190, 18, 60, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.3); }
   </style>
 </head>
-<body>
+<body class="bg-[#F4F7F6] text-charcoal-800 antialiased selection:bg-forest-900 selection:text-gold-400">
 
-  <!-- شاشة تسجيل الدخول (Firebase Authentication) -->
-  <div id="login-screen">
-    <div class="login-card">
-      <div class="login-logo"><i class="fa-solid fa-landmark"></i></div>
-      <h1>لوحة الإدارة | بلدية العفرون</h1>
-      <p>تسجيل دخول آمن عبر Firebase</p>
-
-      <div class="mode-switch" role="tablist">
-        <button type="button" class="mode-btn active" id="mode-staff-btn" onclick="selectLoginMode('staff')">المصالح</button>
-        <button type="button" class="mode-btn" id="mode-mayor-btn" onclick="selectLoginMode('mayor')">رئيس البلدية</button>
-      </div>
-
-      <!-- بوابة التحقق لـ PIN قبل إظهار حقول رئيس البلدية -->
-      <div id="mayor-pin-step" class="hidden">
-        <div class="form-group">
-          <label for="mayor-pin-input">رمز التحقق</label>
-          <div class="input-wrap">
-            <i class="fa-solid fa-key"></i>
-            <input type="password" id="mayor-pin-input" autocomplete="off" required />
-          </div>
-        </div>
-        <button type="button" id="verify-mayor-pin-btn" class="btn btn-primary" style="width: 100%;" onclick="verifyMayorPin()">
-          <i class="fa-solid fa-shield-check"></i>
-          <span>متابعة</span>
+  <!-- TERMS MODAL -->
+  <div id="terms-modal" class="fixed inset-0 z-[160] hidden items-center justify-center p-4 bg-forest-950/75 backdrop-blur-xl">
+    <div class="w-full max-w-lg rounded-[2rem] glass-light overflow-hidden animate-modal-pop">
+      <div class="px-6 py-4 bg-forest-950 text-white flex items-center justify-between">
+        <h3 class="font-displayAr font-bold text-base">شروط وأحكام استخدام فضاء المواطن</h3>
+        <button type="button" onclick="closeTermsModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-600 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
+      <div class="p-6 space-y-3 text-xs sm:text-sm text-charcoal-700 leading-relaxed max-h-[65vh] overflow-y-auto">
+        <p>1. يشترط للتسجيل في فضاء المواطن الرقمي لبلدية العفرون أن يكون عمر المسجل <strong>18 سنة فأكثر</strong>.</p>
+        <p>2. يُمنع إنشاء أكثر من <strong>حسابين (2)</strong> من نفس الجهاز أو عنوان IP حفاظاً على نزاهة المواعيد والشكاوى.</p>
+        <p>3. يُمنع استخدام <strong>رقم هاتف</strong> مسجل مسبقاً في حساب آخر.</p>
+        <p>4. يلتزم المواطن بتقديم معلومات صحيحة وموثقة، وتحتفظ الإدارة بحق تعليق الحسابات المخالفة.</p>
+      </div>
+      <div class="px-6 py-4 bg-ivory-100 border-t border-ivory-200 flex justify-end">
+        <button type="button" onclick="acceptTermsAndClose()" class="btn-modern px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">موافقة وتفعيل الخيار</button>
+      </div>
+    </div>
+  </div>
 
-      <!-- نموذج تسجيل الدخول عبر Firebase -->
-      <form id="login-form">
-        <div class="form-group">
-          <label for="login-email">البريد الإلكتروني الإداري</label>
-          <div class="input-wrap">
-            <i class="fa-solid fa-envelope"></i>
-            <input type="email" id="login-email" autocomplete="email" required />
-          </div>
+  <!-- CENTER SUCCESS MODAL OVERLAY -->
+  <div id="center-success-modal" class="fixed inset-0 z-[150] hidden items-center justify-center p-4 bg-forest-950/75 backdrop-blur-xl transition-all duration-300">
+    <div class="w-full max-w-md rounded-[2rem] glass-light p-7 sm:p-9 text-center space-y-5 relative overflow-hidden animate-modal-pop border border-white/80">
+      <div class="absolute -top-16 inset-x-12 h-32 bg-emerald-400/25 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full bg-emerald-500/25 animate-pulse-ring"></div>
+        <div class="relative w-16 h-16 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-lg shadow-emerald-600/35">
+          <i data-lucide="check" class="w-9 h-9 stroke-[3]"></i>
         </div>
-
-        <div class="form-group">
-          <label for="login-password">كلمة المرور</label>
-          <div class="input-wrap">
-            <i class="fa-solid fa-lock"></i>
-            <input type="password" id="login-password" autocomplete="current-password" required />
-            <button type="button" class="toggle-pass" onclick="togglePassVisibility()" aria-label="إظهار أو إخفاء كلمة المرور">
-              <i class="fa-solid fa-eye" id="toggle-pass-icon"></i>
-            </button>
-          </div>
-        </div>
-
-        <button type="submit" id="login-btn" class="btn btn-primary" style="width: 100%; margin-top: 6px;">
-          <i class="fa-solid fa-right-to-bracket"></i>
-          <span>دخول إلى لوحة التحكم</span>
+      </div>
+      <div class="space-y-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-800 text-[11px] font-extrabold tracking-wide">عملية ناجحة ومؤكدة</span>
+        <h3 id="success-modal-title" class="font-displayAr font-black text-2xl text-forest-950 leading-snug">تم الإرسال بنجاح</h3>
+        <p id="success-modal-desc" class="text-xs sm:text-sm text-charcoal-600 leading-relaxed font-medium">تم تسجيل طلبك في النظام الرقمي لبلدية العفرون بنجاح.</p>
+      </div>
+      <div class="pt-2">
+        <button type="button" onclick="closeCenterSuccessModal()" class="btn-modern w-full py-3.5 px-6 rounded-2xl bg-gradient-to-l from-forest-900 via-forest-800 to-emerald-800 text-white font-displayAr font-extrabold text-sm shadow-lg shadow-forest-900/25 flex items-center justify-center gap-2">
+          <span>حسناً، متابعة</span>
+          <i data-lucide="arrow-left" class="w-4 h-4 text-gold-400"></i>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH LOADING OVERLAY -->
+  <div id="auth-loading-overlay" class="fixed inset-0 z-[130] hidden items-center justify-center p-4 bg-forest-950/80 backdrop-blur-xl transition-opacity duration-300">
+    <div class="w-full max-w-sm rounded-[2rem] glass-dark p-7 sm:p-8 text-center space-y-5 animate-modal-pop">
+      <div class="relative w-16 h-16 mx-auto flex items-center justify-center">
+        <div class="w-16 h-16 rounded-full border-4 border-gold-500/25 border-t-gold-400 animate-spin"></div>
+        <div class="absolute w-9 h-9 rounded-full bg-emerald-500/25 flex items-center justify-center backdrop-blur-sm">
+          <span class="w-3 h-3 rounded-full bg-gold-400 animate-pulse"></span>
+        </div>
+      </div>
+      <div>
+        <h3 id="auth-loader-title" class="font-displayAr font-black text-xl text-white">جاري التحقق من بيانات الدخول...</h3>
+        <p id="auth-loader-sub" class="text-xs sm:text-sm text-gold-400 font-semibold mt-1.5">يرجى الانتظار لحظات لفتح فضائك الخاص</p>
+      </div>
+      <button type="button" onclick="hideAuthLoader()" class="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-ivory-200 transition-colors">إلغاء والعودة</button>
+    </div>
+  </div>
+
+  <!-- URGENT ANNOUNCEMENT DIALOG -->
+  <div id="urgent-announcement-modal" class="fixed inset-0 z-[110] hidden items-center justify-center p-3 sm:p-6 bg-forest-950/75 backdrop-blur-xl">
+    <div class="w-full max-w-xl rounded-[2rem] glass-light overflow-hidden animate-modal-pop">
+      <div class="px-6 py-4 bg-white/60 backdrop-blur-md border-b border-ivory-200/80 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-emerald-600 animate-ping"></span><span id="ann-modal-badge" class="text-xs font-extrabold text-forest-900 tracking-wide">بلاغ بلدي مستعجل</span></div>
+        <button id="ann-close-btn" type="button" disabled onclick="closeUrgentAnnouncement()" class="px-4 py-1.5 rounded-xl bg-ivory-200/90 text-charcoal-600 text-xs font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed">إغلاق (3)</button>
+      </div>
+      <div id="ann-modal-image-wrap" class="hidden w-full max-h-56 overflow-hidden bg-forest-950"><img id="ann-modal-image" src="" alt="صورة البلاغ" class="w-full h-56 object-cover" /></div>
+      <div class="p-6 sm:p-8 space-y-4">
+        <h3 id="ann-modal-title" class="font-displayAr font-black text-xl sm:text-2xl text-forest-950 leading-snug"></h3>
+        <p id="ann-modal-body" class="text-sm sm:text-base text-charcoal-700 leading-relaxed"></p>
+        <div class="pt-3 flex flex-wrap items-center justify-end gap-3">
+          <button type="button" onclick="navigateFromAnnouncement()" class="btn-modern px-6 py-3 rounded-2xl bg-gradient-to-l from-forest-900 to-emerald-800 text-ivory-50 text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2"><span>الانتقال إلى الخدمة المعنية</span><i data-lucide="arrow-left" class="w-4 h-4 text-gold-400"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL SEARCH OVERLAY -->
+  <div id="global-search-modal" class="fixed inset-0 z-[105] hidden items-start justify-center pt-14 sm:pt-24 p-3 bg-forest-950/75 backdrop-blur-xl">
+    <div class="w-full max-w-2xl rounded-[2rem] glass-light overflow-hidden animate-modal-pop">
+      <div class="p-4 sm:p-5 border-b border-ivory-200/80 flex items-center gap-3 bg-white/70">
+        <div class="w-10 h-10 rounded-xl bg-forest-900 text-gold-400 flex items-center justify-center shrink-0"><i data-lucide="search" class="w-5 h-5"></i></div>
+        <input type="text" id="global-search-input" oninput="handleGlobalSearchInput(this.value)" placeholder="ابحث في الأخبار، المجالات، عروض التوظيف..." class="w-full bg-transparent text-sm sm:text-base font-medium text-charcoal-900 focus:outline-none" />
+        <button type="button" onclick="closeSearchOverlay()" class="px-3.5 py-2 rounded-xl bg-ivory-200/80 hover:bg-rose-500 hover:text-white text-xs font-bold text-charcoal-700 transition-colors">إغلاق</button>
+      </div>
+      <div id="global-search-results" class="max-h-96 overflow-y-auto p-4 sm:p-5 space-y-2.5 text-sm"><p class="text-xs text-charcoal-500 text-center py-6">اكتب كلمة للبحث الفوري في محتويات البوابة الرسمية لبلدية العفرون</p></div>
+    </div>
+  </div>
+
+  <!-- JOB APPLY MODAL -->
+  <div id="job-apply-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-6 bg-forest-950/75 backdrop-blur-xl">
+    <div class="w-full max-w-lg rounded-[2rem] glass-light overflow-hidden animate-modal-pop">
+      <div class="px-6 py-5 bg-gradient-to-l from-forest-950 via-forest-900 to-emerald-900 text-white flex items-center justify-between">
+        <div><span class="text-[11px] text-gold-400 font-bold block">إيداع ملف الترشح الإلكتروني</span><h3 id="job-modal-title" class="font-displayAr font-bold text-base sm:text-lg mt-0.5">الترشح لمنصب</h3></div>
+        <button type="button" onclick="closeJobApplyModal()" class="w-10 h-10 rounded-2xl bg-white/10 hover:bg-rose-600 flex items-center justify-center transition-colors"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="submitJobApplicationForm(event)" class="p-6 sm:p-7 space-y-4">
+        <input type="hidden" id="job-apply-id" />
+        <div><label class="block text-xs font-bold text-charcoal-800 mb-1.5">الشهادة أو المؤهل العلمي *</label><input type="text" id="job-apply-degree" required placeholder="مثال: ماستر في الهندسة المدنية / ليسانس إدارة..." class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-ivory-300 text-sm focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20" /></div>
+        <div><label class="block text-xs font-bold text-charcoal-800 mb-1.5">رقم الهاتف للتواصل *</label><input type="tel" id="job-apply-phone" required placeholder="05XX XX XX XX" class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-ivory-300 text-sm focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20" /></div>
+        <div><label class="block text-xs font-bold text-charcoal-800 mb-1.5">رفع ملف السيرة الذاتية (PDF / DOC) *</label><input type="file" id="job-apply-cv" accept=".pdf,.doc,.docx" required class="w-full px-3.5 py-3 rounded-2xl bg-white/90 border border-ivory-300 text-xs" /><p class="text-[11px] text-charcoal-500 mt-1">الحد الأقصى لحجم الملف المرفق: 700 كيلوبايت.</p></div>
+        <div class="pt-3 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeJobApplyModal()" class="px-5 py-3 rounded-2xl bg-ivory-200 hover:bg-ivory-300 text-xs font-bold transition-colors">إلغاء</button>
+          <button type="submit" class="btn-modern px-6 py-3 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-700 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/25 flex items-center gap-2"><i data-lucide="send" class="w-4 h-4"></i><span>إرسال ملف الترشح</span></button>
+        </div>
       </form>
-      <p id="login-error" style="color: var(--danger); font-size: 12px; font-weight: 700; margin-top: 12px;"></p>
     </div>
   </div>
 
-  <!-- غطاء الجوال للقائمة الجانبية -->
-  <div id="mobile-overlay" class="overlay-mobile" onclick="toggleSidebar(false)"></div>
+  <!-- ROOT MOUNT POINT -->
+  <div id="portal-root" class="min-h-screen w-full flex flex-col"></div>
 
-  <!-- لوحة التحكم الإدارية -->
-  <div id="admin-dashboard" class="hidden">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand">
-        <div class="brand-icon"><i class="fa-solid fa-building-columns"></i></div>
-        <div>
-          <h2>بلدية العفرون</h2>
-          <span id="role-badge-text">جاري التحميل...</span>
-        </div>
-      </div>
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container" class="fixed bottom-4 left-4 z-[140] flex flex-col gap-2 pointer-events-none"></div>
 
-      <ul class="nav-list">
-        <li><button class="nav-btn active" data-section="overview" onclick="switchSection('overview', this)"><i class="fa-solid fa-chart-line"></i> نظرة عامة وإحصائيات</button></li>
-        <li><button class="nav-btn" data-section="appointments" onclick="switchSection('appointments', this)"><i class="fa-solid fa-calendar-check"></i> الحجوزات وتحديد المواعيد</button></li>
-        <li><button class="nav-btn" data-section="complaints" onclick="switchSection('complaints', this)"><i class="fa-solid fa-comments"></i> الشكاوى والتبليغات</button></li>
-        <li><button class="nav-btn" data-section="jobs" onclick="switchSection('jobs', this)"><i class="fa-solid fa-briefcase"></i> طلبات التوظيف</button></li>
-        <li class="mayor-only"><button class="nav-btn" data-section="settings" onclick="switchSection('settings', this)"><i class="fa-solid fa-sliders"></i> إعدادات الموقع والمحتوى</button></li>
-      </ul>
-
-      <div class="sidebar-footer">
-        <div class="user-pill">
-          <i class="fa-solid fa-user-shield"></i>
-          <div style="overflow:hidden;">
-            <div id="admin-email-display" style="font-weight:700; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;">admin</div>
-            <div id="admin-role-display" style="font-size:11px; color:#a7f3d0;">رئيس البلدية</div>
-          </div>
-        </div>
-        <button class="btn btn-outline btn-sm" style="width:100%; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="handleLogout()">
-          <i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج
-        </button>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="topbar">
-        <div class="topbar-right">
-          <button class="menu-toggle" onclick="toggleSidebar(true)"><i class="fa-solid fa-bars"></i></button>
-          <div>
-            <h2 id="section-title" style="font-size: 18px; font-weight: 800;">نظرة عامة وإحصائيات</h2>
-            <p style="font-size: 12px; color: var(--muted);">لوحة التحكم الإدارية لبلدية العفرون</p>
-          </div>
-        </div>
-        <div class="sync-badge">
-          <span class="sync-dot"></span>
-          <span>مزامنة فورية مع الموقع</span>
-        </div>
-      </header>
-
-      <!-- 1. قسم النظرة العامة والإحصائيات الحقيقية -->
-      <section id="sec-overview" class="content-section">
-        <div class="stats-grid">
-          <div class="stat-card green">
-            <i class="fa-solid fa-users stat-icon"></i>
-            <div class="stat-label">زيارات اليوم</div>
-            <div class="stat-value" id="stat-daily-visits">0</div>
-          </div>
-          <div class="stat-card blue">
-            <i class="fa-solid fa-chart-column stat-icon"></i>
-            <div class="stat-label">الزيارات الشهرية</div>
-            <div class="stat-value" id="stat-monthly-visits">0</div>
-          </div>
-          <div class="stat-card amber">
-            <i class="fa-solid fa-calendar-day stat-icon"></i>
-            <div class="stat-label">إجمالي الحجوزات</div>
-            <div class="stat-value" id="stat-appointments">0</div>
-          </div>
-          <div class="stat-card rose">
-            <i class="fa-solid fa-triangle-exclamation stat-icon"></i>
-            <div class="stat-label">الشكاوى والتبليغات</div>
-            <div class="stat-value" id="stat-complaints">0</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h3>ملخص سريع وأدوات التقرير</h3>
-            <div class="no-print" style="display:flex; gap:8px;">
-              <button class="btn btn-outline btn-sm" onclick="loadAllData()"><i class="fa-solid fa-rotate"></i> تحديث لحظي</button>
-              <button class="btn btn-primary btn-sm" onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة التقرير</button>
-            </div>
-          </div>
-          <p style="font-size:13px; color:var(--muted);">
-            البيانات متصلة مباشرة بقاعدة بيانات <strong>Firebase Firestore</strong> مع مزامنة فورية مع بوابة المواطن.
-          </p>
-        </div>
-      </section>
-
-      <!-- 2. قسم الحجوزات وتحديد المواعيد -->
-      <section id="sec-appointments" class="content-section hidden">
-        <div class="tabs-row">
-          <button class="tab-pill active" id="tab-apt-upcoming" onclick="switchAptTab('upcoming')">الحجوزات الجديدة والقادمة (<span id="count-apt-upcoming">0</span>)</button>
-          <button class="tab-pill" id="tab-apt-past" onclick="switchAptTab('past')">الحجوزات السابقة (<span id="count-apt-past">0</span>)</button>
-          <button class="tab-pill" id="tab-apt-config" onclick="switchAptTab('config')">تحديد المواعيد المتاحة والحصة الأسبوعية</button>
-        </div>
-
-        <div id="apt-panel-upcoming" class="card">
-          <div class="card-header">
-            <h3>قائمة الحجوزات القادمة</h3>
-            <div class="no-print" style="display:flex; gap:8px;">
-              <button class="btn btn-outline btn-sm" onclick="exportTableCSV('upcoming')"><i class="fa-solid fa-file-csv"></i> تصدير CSV</button>
-              <button class="btn btn-primary btn-sm" onclick="window.print()"><i class="fa-solid fa-print"></i> طباعة</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>الاسم واللقب</th>
-                  <th>تاريخ الميلاد</th>
-                  <th>الحي / الهاتف</th>
-                  <th>تاريخ الموعد</th>
-                  <th>الحالة</th>
-                  <th class="no-print">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="apt-upcoming-body">
-                <tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد حجوزات قادمة حالياً</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="apt-panel-past" class="card hidden">
-          <div class="card-header">
-            <h3>سجل الحجوزات السابقة</h3>
-            <button class="btn btn-outline btn-sm no-print" onclick="exportTableCSV('past')"><i class="fa-solid fa-file-csv"></i> تصدير CSV</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>الاسم واللقب</th>
-                  <th>تاريخ الميلاد</th>
-                  <th>الحي / الهاتف</th>
-                  <th>تاريخ الموعد</th>
-                  <th>الحالة</th>
-                  <th class="no-print">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="apt-past-body">
-                <tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد حجوزات سابقة حالياً</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div id="apt-panel-config" class="card hidden">
-          <div class="card-header">
-            <h3>تحديد المواعيد المتاحة للحجز</h3>
-          </div>
-          <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">تنعكس هذه الإعدادات فوراً على صفحة حجز المواعيد في بوابة المواطن.</p>
-
-          <form id="apt-config-form">
-            <div class="form-group">
-              <label for="apt-weekly-quota">عدد المواعيد المتاحة في الأسبوع</label>
-              <input type="number" id="apt-weekly-quota" min="1" max="500" value="15" required />
-            </div>
-
-            <div class="form-group">
-              <label>أيام الأسبوع المفتوحة للاستقبال:</label>
-              <div class="days-grid">
-                <label class="day-chip"><input type="checkbox" name="apt-day" value="0" checked /> الأحد</label>
-                <label class="day-chip"><input type="checkbox" name="apt-day" value="1" /> الإثنين</label>
-                <label class="day-chip"><input type="checkbox" name="apt-day" value="2" checked /> الثلاثاء</label>
-                <label class="day-chip"><input type="checkbox" name="apt-day" value="3" /> الأربعاء</label>
-                <label class="day-chip"><input type="checkbox" name="apt-day" value="4" checked /> الخميس</label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="apt-custom-dates">تواريخ محددة مخصصة (اختياري – مفصولة بفاصلة)</label>
-              <input type="text" id="apt-custom-dates" placeholder="YYYY-MM-DD, YYYY-MM-DD" />
-            </div>
-
-            <button type="submit" id="save-apt-btn" class="btn btn-primary" style="width:100%;">
-              <i class="fa-solid fa-floppy-disk"></i> حفظ وتطبيق جدول المواعيد
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <!-- 3. قسم الشكاوى والتبليغات -->
-      <section id="sec-complaints" class="content-section hidden">
-        <div class="card">
-          <div class="card-header">
-            <h3>الشكاوى والتبليغات والانشغالات</h3>
-            <select id="sector-filter" onchange="renderComplaints()" style="max-width: 240px;">
-              <option value="all">جميع المجالات والقطاعات</option>
-              <option value="النظافة والبيئة">النظافة والبيئة</option>
-              <option value="الإنارة العمومية">الإنارة العمومية</option>
-              <option value="الطرقات والأرصفة">الطرقات والأرصفة</option>
-              <option value="المياه والصرف الصحي">المياه والصرف الصحي</option>
-              <option value="الحالة المدنية والإدارة">الحالة المدنية والإدارة</option>
-              <option value="أخرى">أخرى</option>
-            </select>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>المواطن</th>
-                  <th>المجال</th>
-                  <th>التفاصيل</th>
-                  <th>الحالة</th>
-                  <th>الرد</th>
-                  <th class="no-print">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="complaints-body">
-                <tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد شكاوى أو تبليغات مسجلة حالياً</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. قسم طلبات التوظيف -->
-      <section id="sec-jobs" class="content-section hidden">
-        <div class="card">
-          <div class="card-header">
-            <h3>طلبات التوظيف الواردة</h3>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>الاسم واللقب</th>
-                  <th>الهاتف / البريد</th>
-                  <th>التخصص / المنصب</th>
-                  <th>تاريخ التقديم</th>
-                  <th class="no-print">إجراءات</th>
-                </tr>
-              </thead>
-              <tbody id="jobs-body">
-                <tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد طلبات توظيف حالياً</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. قسم إعدادات الموقع (خاص برئيس البلدية فقط) -->
-      <section id="sec-settings" class="content-section hidden mayor-only">
-        <div class="card">
-          <div class="card-header">
-            <h3>إعدادات البوابة الرقمية (تحديث فوري على الموقع)</h3>
-          </div>
-          <form id="site-settings-form">
-            <div class="grid-2">
-              <div class="form-group">
-                <label for="set-site-title">اسم البوابة / البلدية</label>
-                <input type="text" id="set-site-title" placeholder="بلدية العفرون" />
-              </div>
-              <div class="form-group">
-                <label for="set-phone">رقم الهاتف الرسمي</label>
-                <input type="text" id="set-phone" placeholder="025 XX XX XX" />
-              </div>
-              <div class="form-group">
-                <label for="set-email">البريد الإلكتروني الرسمي</label>
-                <input type="email" id="set-email" placeholder="contact@elaffroun.dz" />
-              </div>
-              <div class="form-group">
-                <label for="set-logo">رابط شعار البلدية (URL)</label>
-                <input type="url" id="set-logo" placeholder="https://..." />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="set-ticker">شريط الأخبار العاجلة (المتحرك)</label>
-              <input type="text" id="set-ticker" placeholder="أهلاً بكم في البوابة الرقمية لبلدية العفرون..." />
-            </div>
-            <div class="form-group">
-              <label for="set-popup">رسالة الإعلان الأول عند دخول المواطن (اتركه فارغاً لإخفائه)</label>
-              <textarea id="set-popup" rows="3" placeholder="إعلان هام للمواطنين..."></textarea>
-            </div>
-            <button type="submit" id="save-settings-btn" class="btn btn-primary" style="width:100%;">
-              <i class="fa-solid fa-cloud-arrow-up"></i> حفظ ومزامنة الإعدادات مع الموقع
-            </button>
-          </form>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- مودال الرد على الشكوى -->
-  <div id="reply-modal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3>الرد على الشكوى / التبليغ</h3>
-      <p id="reply-meta" style="font-size:12px; color:var(--muted); margin-bottom:12px;"></p>
-      <div class="form-group">
-        <label for="reply-text">نص الرد الرسمي للمواطن:</label>
-        <textarea id="reply-text" rows="4" placeholder="اكتب رد المصلحة هنا..."></textarea>
-      </div>
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="btn btn-outline btn-sm" onclick="closeModal('reply-modal')">إلغاء</button>
-        <button class="btn btn-primary btn-sm" onclick="submitComplaintReply()">إرسال الرد</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- مودال رمز الحماية SHA-256 للحذف -->
-  <div id="pin-modal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3>تأكيد الحذف برمز الأمان</h3>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">يرجى إدخال رمز الأمان لإتمام الحذف.</p>
-      <div class="form-group">
-        <input type="password" id="pin-input" autocomplete="off" />
-      </div>
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="btn btn-outline btn-sm" onclick="closeModal('pin-modal')">إلغاء</button>
-        <button class="btn btn-danger btn-sm" onclick="confirmPinDelete()">تأكيد الحذف</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast-container"></div>
-
-  <!-- Firebase SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import {
-      getAuth,
-      signInWithEmailAndPassword,
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      deleteDoc,
-      collection,
-      getDocs,
-      serverTimestamp
+      getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, updateEmail, signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBP4K90rWMYp4h_gLX84Zrj1ggklRWDhag",
       authDomain: "bld-elaffroun.firebaseapp.com",
-      databaseURL: "https://bld-elaffroun-default-rtdb.europe-west1.firebasedatabase.app",
       projectId: "bld-elaffroun",
       storageBucket: "bld-elaffroun.firebasestorage.app",
       messagingSenderId: "974069217017",
@@ -1040,507 +270,872 @@
       measurementId: "G-7DW41M8EZ1"
     };
 
-    const app = initializeApp(firebaseConfig);
-    try { getAnalytics(app); } catch (_) {}
+    let app = null, db = null, auth = null;
+    try { app = initializeApp(firebaseConfig); db = getFirestore(app); auth = getAuth(app); } catch (e) {}
 
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    // هاش SHA-256 لرمز دخول رئيس البلدية (123123#)
-    const MAYOR_PIN_SHA256 = "0475c8369285fe1a0fc29e3a81e70d69b80b649c006053d217f7c26ec4f21276";
-    // هاش SHA-256 لرمز تأكيد الحذف (1234)
-    const DELETE_PIN_SHA256 = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
-
-    let loginMode = 'staff';
-    let mayorPinUnlocked = false;
-    let currentRole = 'staff';
-    let allAppointments = [];
-    let allComplaints = [];
-    let allJobs = [];
-    let activeReplyId = null;
-    let pendingDelete = null;
-    let authTransitionToken = 0;
-
-    async function sha256(str) {
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    function withTimeout(promise, ms = 2200) {
+      return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('TIMEOUT')), ms))]);
     }
 
-    window.showToast = function (msg, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = `toast ${type}`;
-      const icon = type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info';
-      el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
-      container.appendChild(el);
-      setTimeout(() => el.remove(), 5000);
-    };
+    function getStoredCitizens() { try { return JSON.parse(localStorage.getItem('affroun_citizens_db') || '[]'); } catch (e) { return []; } }
+    function saveStoredCitizens(list) { try { localStorage.setItem('affroun_citizens_db', JSON.stringify(list)); } catch (e) {} }
+    function getLocalList(key) { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; } }
+    function saveLocalList(key, list) { try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {} }
+    function normalizePhone(phone) { return String(phone || '').replace(/\D+/g, ''); }
 
-    window.selectLoginMode = function (mode) {
-      loginMode = mode;
-      document.getElementById('login-error').textContent = '';
-      document.getElementById('mode-staff-btn').classList.toggle('active', mode === 'staff');
-      document.getElementById('mode-mayor-btn').classList.toggle('active', mode === 'mayor');
-
-      const pinStep = document.getElementById('mayor-pin-step');
-      const loginForm = document.getElementById('login-form');
-
-      if (mode === 'mayor' && !mayorPinUnlocked) {
-        pinStep.classList.remove('hidden');
-        loginForm.classList.add('hidden');
-        document.getElementById('mayor-pin-input').value = '';
-      } else {
-        pinStep.classList.add('hidden');
-        loginForm.classList.remove('hidden');
+    // Device ID & IP guard (max 2 accounts per device/IP)
+    function getDeviceId() {
+      let id = localStorage.getItem('affroun_device_id');
+      if (!id) {
+        const raw = [navigator.userAgent, screen.width, screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone, crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)].join('|');
+        id = 'dev_' + btoa(unescape(encodeURIComponent(raw))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 24);
+        localStorage.setItem('affroun_device_id', id);
       }
-    };
-
-    window.verifyMayorPin = async function () {
-      const pinInput = document.getElementById('mayor-pin-input');
-      const errBox = document.getElementById('login-error');
-      const digest = await sha256(pinInput.value.trim());
-
-      if (digest !== MAYOR_PIN_SHA256) {
-        errBox.textContent = 'رمز التحقق غير صحيح.';
-        return;
-      }
-
-      mayorPinUnlocked = true;
-      errBox.textContent = '';
-      document.getElementById('mayor-pin-step').classList.add('hidden');
-      document.getElementById('login-form').classList.remove('hidden');
-    };
-
-    window.togglePassVisibility = function () {
-      const input = document.getElementById('login-password');
-      const icon = document.getElementById('toggle-pass-icon');
-      if (input.type === 'password') {
-        input.type = 'text';
-        icon.className = 'fa-solid fa-eye-slash';
-      } else {
-        input.type = 'password';
-        icon.className = 'fa-solid fa-eye';
-      }
-    };
-
-    window.toggleSidebar = function (open) {
-      document.getElementById('sidebar').classList.toggle('open', open);
-      document.getElementById('mobile-overlay').classList.toggle('open', open);
-    };
-
-    window.closeModal = function (id) {
-      document.getElementById(id).classList.add('hidden');
-    };
-
-    function applyRoleUI(user, role) {
-      const normalized = role === 'mayor' ? 'mayor' : 'staff';
-      currentRole = normalized;
-      const isMayor = normalized === 'mayor';
-
-      document.getElementById('admin-email-display').textContent = user?.email || 'إدارة بلدية العفرون';
-      document.getElementById('admin-role-display').textContent = isMayor ? 'رئيس البلدية' : 'موظف مصلحة';
-      document.getElementById('role-badge-text').textContent = isMayor ? 'صلاحية رئيس البلدية' : 'صلاحية موظف مصلحة';
-
-      document.querySelectorAll('.mayor-only').forEach(el => {
-        el.classList.toggle('hidden', !isMayor);
-      });
-
-      const activeSection = document.querySelector('.content-section:not(.hidden)');
-      if (!isMayor && activeSection && activeSection.id === 'sec-settings') {
-        const overviewBtn = document.querySelector('.nav-btn[data-section="overview"]');
-        window.switchSection('overview', overviewBtn);
-      }
+      return id;
     }
 
-    function showAdminDashboard(user, role) {
-      const loginScreen = document.getElementById('login-screen');
-      const dashboard = document.getElementById('admin-dashboard');
-
-      loginScreen.classList.add('hidden');
-      loginScreen.style.display = 'none';
-      dashboard.classList.remove('hidden');
-      dashboard.style.display = 'flex';
-
-      applyRoleUI(user, role);
-      window.loadAllData();
-    }
-
-    function showLoginScreen() {
-      currentRole = 'staff';
-      mayorPinUnlocked = false;
-      const loginScreen = document.getElementById('login-screen');
-      const dashboard = document.getElementById('admin-dashboard');
-      dashboard.classList.add('hidden');
-      dashboard.style.display = 'none';
-      loginScreen.classList.remove('hidden');
-      loginScreen.style.display = 'flex';
-      window.selectLoginMode(loginMode);
-    }
-
-    async function fetchAdminRoleFromFirebase(user) {
+    async function getPublicIpSafe() {
       try {
-        const snap = await getDoc(doc(db, 'admins', user.uid));
-        if (snap.exists() && snap.data().role) {
-          return snap.data().role === 'mayor' ? 'mayor' : 'staff';
-        }
-      } catch (err) {
-        console.warn('admins role read skipped:', err.code || err.message);
+        const res = await withTimeout(fetch('https://api.ipify.org?format=json'), 1800);
+        const data = await res.json();
+        return data?.ip || 'local-ip';
+      } catch (e) {
+        return 'local-ip';
       }
-      return loginMode === 'mayor' && mayorPinUnlocked ? 'mayor' : 'staff';
     }
 
-    onAuthStateChanged(auth, async (user) => {
-      const token = ++authTransitionToken;
-      if (!user) {
-        showLoginScreen();
-        return;
-      }
+    function getDeviceRegistry() {
+      try { return JSON.parse(localStorage.getItem('affroun_device_accounts') || '{}'); } catch (e) { return {}; }
+    }
+    function saveDeviceRegistry(reg) {
+      try { localStorage.setItem('affroun_device_accounts', JSON.stringify(reg)); } catch (e) {}
+    }
 
-      const initialRole = loginMode === 'mayor' && mayorPinUnlocked ? 'mayor' : 'staff';
-      showAdminDashboard(user, initialRole);
-      const role = await fetchAdminRoleFromFirebase(user);
-      if (token === authTransitionToken && auth.currentUser?.uid === user.uid) {
-        applyRoleUI(user, role);
-      }
-    });
+    function calculateAgeYears(birthDateStr) {
+      if (!birthDateStr) return 0;
+      const b = new Date(birthDateStr);
+      const t = new Date();
+      let age = t.getFullYear() - b.getFullYear();
+      const m = t.getMonth() - b.getMonth();
+      if (m < 0 || (m === 0 && t.getDate() < b.getDate())) age--;
+      return age;
+    }
 
-    document.getElementById('login-form').addEventListener('submit', async (e) => {
+    const now = new Date();
+    const state = {
+      route: normalizePath(window.location.pathname),
+      mobileMenuOpen: false,
+      user: null,
+      userProfile: null,
+      authMode: 'login',
+      citizenTab: 'bookings',
+      openDropdownId: null,
+      heroSlideIndex: 0,
+      selectedArticleSlug: null,
+      calendarYear: now.getFullYear(),
+      calendarMonth: now.getMonth(),
+      selectedBookingDate: '',
+      settings: {
+        logoUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjH_Rz4fiJV9tTmZr_MpZcT66rcn91FyAhB8081psREraqU0C9rorG7S08qunoImDOB7PhyIYe03_UUIsCvkItSj5fJNMqPQFlP7zNGyaRGljJ17Tx1PjyW8xMOXdhmkbh-F4yPJ4dP1ObUupNdik7Zry5YRCiv2XXnWoBGvHjroHFlHLBcVPWfCBhY2eY/s1254/1000067978.png",
+        heroBgUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjw-qBCEAUlpmvSPnbd_kh9cGuTAEbKU-W4vGpCMCEKzv2Ju5tEcw-E079ZmxB9MkrQDlIJPNWNhsXp9UdSxrrMAFZYOv49q1LNqDz-JCDTN0nVrrAsxmGn8VGO4GfBbk7_BlBGfu_yNNpjGax8pBhTEhT_GCM2mCbaUhsU2QhB9SjZCLitOJJHX8ywdEA/s1672/1000067976.png",
+        heroTitleAr: 'البوابة الرقمية الرسمية لبلدية العفرون',
+        heroDescAr: 'فضاء رقمي تفاعلي لتقريب الإدارة من المواطن، متابعة المشاريع الحضرية، وإيداع الملفات وحجز المواعيد عن بُعد بكل سلاسة وشفافية.',
+        contactAddress: 'وسط مدينة العفرون، ولاية البليدة',
+        contactPhone: '025 32 10 00',
+        contactEmail: 'contact@apc-elaffroun.dz',
+        workingHours: 'الأحد - الخميس: 08:00 - 16:30',
+        tickerItemsAr: [], stats: [], allowedDates: [], allowedWeekdays: [], dailySlotsLimit: 5
+      },
+      announcement: null, poll: null, sectors: [], news: [], jobs: [], suggestions: [],
+      myAppointments: [], myComplaints: [], myReports: [], myJobApplications: [], allAppointments: [],
+      reportCompressedImage: '', complaintCompressedImage: ''
+    };
+
+    function normalizePath(pathname) {
+      if (!pathname || pathname === '/' || pathname.endsWith('index.html')) return '/';
+      return pathname.replace(/\/+$/, '') || '/';
+    }
+
+    try {
+      const savedSession = localStorage.getItem('affroun_active_user');
+      if (savedSession) {
+        const parsed = JSON.parse(savedSession);
+        state.user = { uid: parsed.uid, email: parsed.email, displayName: parsed.fullName };
+        state.userProfile = parsed;
+        state.myAppointments = getLocalList('affroun_local_appointments').filter(a => a.uid === parsed.uid);
+        state.myComplaints = getLocalList('affroun_local_complaints').filter(c => c.uid === parsed.uid);
+        state.myReports = getLocalList('affroun_local_reports').filter(r => r.uid === parsed.uid);
+        state.myJobApplications = getLocalList('affroun_local_job_apps').filter(j => j.uid === parsed.uid);
+      }
+    } catch (e) {}
+
+    // Terms modal controls
+    window.openTermsModal = function() {
+      const m = document.getElementById('terms-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); if (window.lucide) lucide.createIcons(); }
+    };
+    window.closeTermsModal = function() {
+      const m = document.getElementById('terms-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+    };
+    window.acceptTermsAndClose = function() {
+      const cb = document.getElementById('auth-accept-terms');
+      if (cb) cb.checked = true;
+      closeTermsModal();
+    };
+
+    // Modern Dropdowns
+    window.toggleCustomDropdown = function(id, event) { if (event) event.stopPropagation(); state.openDropdownId = state.openDropdownId === id ? null : id; renderPortal(); };
+    window.selectCustomDropdownOption = function(id, value, label, event) {
+      if (event) event.stopPropagation();
+      const hiddenInput = document.getElementById(id);
+      if (hiddenInput) { hiddenInput.value = value; hiddenInput.dispatchEvent(new Event('change', { bubbles: true })); }
+      state.openDropdownId = null; renderPortal();
+    };
+    document.addEventListener('click', (e) => { if (state.openDropdownId && !e.target.closest('[data-modern-dropdown]')) { state.openDropdownId = null; renderPortal(); } });
+
+    function renderModernSelect({ id, value, options, placeholder = 'اختر...', accent = 'emerald' }) {
+      const selectedOpt = options.find(o => String(o.value) === String(value)) || options[0] || { value: '', label: placeholder };
+      const isOpen = state.openDropdownId === id;
+      const ringClass = accent === 'rose' ? 'border-rose-300 focus:border-rose-500' : accent === 'sky' ? 'border-sky-300 focus:border-sky-600' : 'border-ivory-300 focus:border-emerald-600';
+      return `
+        <div class="relative w-full" data-modern-dropdown>
+          <input type="hidden" id="${id}" value="${selectedOpt.value}" />
+          <button type="button" onclick="toggleCustomDropdown('${id}', event)" class="w-full px-4 py-3.5 rounded-2xl bg-gradient-to-l from-white to-ivory-50 border ${ringClass} text-sm font-semibold text-forest-950 flex items-center justify-between gap-3 shadow-sm hover:shadow-md transition-all">
+            <span class="flex items-center gap-2.5 truncate">${selectedOpt.icon ? `<i data-lucide="${selectedOpt.icon}" class="w-4 h-4 text-emerald-700 shrink-0"></i>` : ''}<span class="truncate">${selectedOpt.label}</span></span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-charcoal-500 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-emerald-700' : ''}"></i>
+          </button>
+          ${isOpen ? `<div class="dropdown-menu-modern absolute z-40 mt-2 w-full rounded-2xl bg-white/95 backdrop-blur-xl border border-ivory-200 shadow-2xl p-1.5 max-h-64 overflow-y-auto">${options.map(opt => {
+            const active = String(opt.value) === String(selectedOpt.value);
+            return `<button type="button" onclick="selectCustomDropdownOption('${id}', '${String(opt.value).replace(/'/g, "\\'")}', '${String(opt.label).replace(/'/g, "\\'")}', event)" class="w-full text-right px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between gap-2 transition-all ${active ? 'bg-gradient-to-l from-forest-900 to-emerald-800 text-white shadow-sm' : 'text-charcoal-800 hover:bg-emerald-50 hover:text-forest-950'}"><span class="flex items-center gap-2 truncate">${opt.icon ? `<i data-lucide="${opt.icon}" class="w-4 h-4 ${active ? 'text-gold-400' : 'text-emerald-600'} shrink-0"></i>` : ''}<span class="truncate">${opt.label}</span></span>${active ? `<i data-lucide="check" class="w-4 h-4 text-gold-400 shrink-0"></i>` : ''}</button>`;
+          }).join('')}</div>` : ''}
+        </div>
+      `;
+    }
+
+    // End of month archive
+    function isEndOfMonthArchiveWindow() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('archive_test') === '1') return true;
+      const d = new Date();
+      const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      return d.getDate() >= Math.max(25, lastDay - 5);
+    }
+
+    window.exportAndPurgeMonthlyArchive = async function() {
+      if (!state.user) return;
+      const uid = state.user.uid;
+      const stamp = new Date().toISOString().slice(0, 10);
+      const archivePayload = {
+        exportedAt: new Date().toISOString(),
+        municipality: 'بلدية العفرون - ولاية البليدة',
+        citizen: { uid, fullName: state.userProfile?.fullName || state.user.displayName || '', email: state.user.email || '', phone: state.userProfile?.phone || '' },
+        appointments: state.myAppointments, complaints: state.myComplaints, reports: state.myReports, jobApplications: state.myJobApplications
+      };
+      const totalItems = archivePayload.appointments.length + archivePayload.complaints.length + archivePayload.reports.length + archivePayload.jobApplications.length;
+      if (totalItems === 0) { showToast('لا توجد أنشطة سابقة لأرشفتها حالياً', 'error'); return; }
+
+      const blob = new Blob([JSON.stringify(archivePayload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `affroun-activities-archive-${stamp}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+
+      if (db) {
+        const list = [
+          { col: 'appointments', items: state.myAppointments }, { col: 'complaints', items: state.myComplaints },
+          { col: 'reports', items: state.myReports }, { col: 'job_applications', items: state.myJobApplications }
+        ];
+        for (const entry of list) {
+          for (const item of entry.items) {
+            if (item.id && !/^(apt_|comp_|rep_|app_)/.test(String(item.id))) {
+              try { await deleteDoc(doc(db, entry.col, item.id)); } catch (e) {}
+            }
+          }
+        }
+      }
+      saveLocalList('affroun_local_appointments', getLocalList('affroun_local_appointments').filter(x => x.uid !== uid));
+      saveLocalList('affroun_local_complaints', getLocalList('affroun_local_complaints').filter(x => x.uid !== uid));
+      saveLocalList('affroun_local_reports', getLocalList('affroun_local_reports').filter(x => x.uid !== uid));
+      saveLocalList('affroun_local_job_apps', getLocalList('affroun_local_job_apps').filter(x => x.uid !== uid));
+      state.allAppointments = state.allAppointments.filter(x => x.uid !== uid);
+      state.myAppointments = []; state.myComplaints = []; state.myReports = []; state.myJobApplications = [];
+      renderPortal();
+      showCenterSuccessModal('تم تحميل الأرشيف وتحرير المساحة', `تم حفظ ${totalItems} نشاطاً في ملف JSON وتحرير المساحة بنجاح.`);
+    };
+
+    // Update phone/email (preventing duplicate phone)
+    window.saveCitizenContactSettings = async function(e) {
       e.preventDefault();
-      if (loginMode === 'mayor' && !mayorPinUnlocked) {
-        window.selectLoginMode('mayor');
-        return;
-      }
+      if (!state.user) return;
+      const newPhone = (document.getElementById('profile-phone-input')?.value || '').trim();
+      const newEmail = (document.getElementById('profile-email-input')?.value || '').trim().toLowerCase();
+      if (!newPhone || !newEmail) { showToast('يرجى إدخال رقم الهاتف والبريد الإلكتروني', 'error'); return; }
 
-      const email = document.getElementById('login-email').value.trim();
-      const password = document.getElementById('login-password').value;
-      const errBox = document.getElementById('login-error');
-      const btn = document.getElementById('login-btn');
+      const normNewPhone = normalizePhone(newPhone);
+      const duplicatePhone = getStoredCitizens().some(c => c.uid !== state.user.uid && normalizePhone(c.phone) === normNewPhone);
+      if (duplicatePhone) { showToast('رقم الهاتف هذا مستخدم بالفعل في حساب آخر', 'error'); return; }
 
-      errBox.textContent = '';
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...';
+      state.userProfile = { ...(state.userProfile || {}), phone: newPhone, email: newEmail };
+      state.user.email = newEmail;
+      localStorage.setItem('affroun_active_user', JSON.stringify(state.userProfile));
+      saveStoredCitizens(getStoredCitizens().map(c => c.uid === state.user.uid ? { ...c, phone: newPhone, email: newEmail } : c));
 
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        showToast('تم تسجيل الدخول بنجاح', 'success');
-      } catch (error) {
-        console.error('Firebase Auth error:', error);
-        let msg = 'تعذر تسجيل الدخول، يرجى التحقق من البريد وكلمة المرور.';
-        if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
-          msg = 'بيانات الدخول غير صحيحة.';
-        } else if (error.code === 'auth/too-many-requests') {
-          msg = 'تم حظر المحاولات مؤقتاً لكثرة المحاولات الفاشلة.';
-        } else if (error.code === 'auth/network-request-failed') {
-          msg = 'تحقق من اتصال الإنترنت.';
-        }
-        errBox.textContent = `${msg} (${error.code || ''})`;
-        showToast(msg, 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> <span>دخول إلى لوحة التحكم</span>';
-      }
-    });
-
-    window.handleLogout = async function () {
-      await signOut(auth);
-      showToast('تم تسجيل الخروج', 'info');
+      if (auth?.currentUser && auth.currentUser.email !== newEmail) { try { await updateEmail(auth.currentUser, newEmail); } catch (err) {} }
+      if (db && state.user.uid) { try { await setDoc(doc(db, 'users', state.user.uid), { phone: newPhone, email: newEmail }, { merge: true }); } catch (err) {} }
+      renderPortal();
+      showCenterSuccessModal('تم تحديث بيانات التواصل', 'تم حفظ رقم الهاتف والبريد الإلكتروني الجديدين بنجاح.');
     };
 
-    const sectionTitles = {
-      overview: 'نظرة عامة وإحصائيات',
-      appointments: 'الحجوزات وتحديد المواعيد',
-      complaints: 'الشكاوى والتبليغات',
-      jobs: 'طلبات التوظيف',
-      settings: 'إعدادات الموقع والمحتوى'
+    // Modals & Toasts
+    window.showCenterSuccessModal = function(title, description) {
+      const modal = document.getElementById('center-success-modal');
+      if (!modal) return;
+      document.getElementById('success-modal-title').textContent = title || 'تم الإرسال بنجاح';
+      document.getElementById('success-modal-desc').textContent = description || 'تم تسجيل طلبك ومعالجته بنجاح.';
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    };
+    window.closeCenterSuccessModal = function() {
+      const modal = document.getElementById('center-success-modal');
+      if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+    };
+    window.showToast = function(message, type = 'success') {
+      if (type === 'success') { showCenterSuccessModal(message, 'تم تأكيد العملية في النظام الرقمي لبلدية العفرون.'); return; }
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-5 py-3.5 rounded-2xl border bg-rose-600/95 backdrop-blur-md text-white border-rose-400 shadow-2xl text-xs sm:text-sm font-bold flex items-center gap-2.5 reveal-up';
+      el.innerHTML = `<i data-lucide="alert-circle" class="w-4 h-4 shrink-0 text-amber-200"></i><span>${message}</span>`;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons();
+      setTimeout(() => el.remove(), 4500);
     };
 
-    window.switchSection = function (name, btn) {
-      if (name === 'settings' && currentRole !== 'mayor') {
-        showToast('هذا القسم مخصص لرئيس البلدية فقط', 'error');
-        return;
-      }
-      document.querySelectorAll('.content-section').forEach(s => s.classList.add('hidden'));
-      document.getElementById(`sec-${name}`).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      document.getElementById('section-title').textContent = sectionTitles[name] || '';
-      toggleSidebar(false);
+    // Slider & Nav
+    function getHeroSlides() {
+      return [
+        { badge: 'المنصة الرقمية الرسمية • بلدية العفرون', title: state.settings.heroTitleAr, desc: state.settings.heroDescAr, icon: 'landmark', primaryBtnText: 'الدخول إلى فضاء المواطن', primaryBtnAction: "navigateTo('/citizen')", secondaryBtnText: 'تبليغ حضري فوري', secondaryBtnAction: "navigateTo('/report')" },
+        { badge: 'نظام المواعيد الذكي • دون عناء التنقل', title: 'احجز موعدك الإداري إلكترونياً بكل سهولة', desc: 'تصفح الأيام المتاحة عبر التقويم التفاعلي، واختر المصلحة البلدية المناسبة لتأكيد موعدك في ثوانٍ معدودة.', icon: 'calendar-check-2', primaryBtnText: 'احجز موعدك الآن', primaryBtnAction: "navigateTo('/citizen')", secondaryBtnText: 'استكشف المصالح', secondaryBtnAction: "navigateTo('/sectors')" },
+        { badge: 'التنمية المحلية والمشاركة المواطنية', title: 'ساهم بأفكارك وتابع مشاريع بلديتك عن قرب', desc: 'اطلع على آخر الأخبار الرسمية، عروض التوظيف العمومي، وشارك في استطلاعات الرأي ومبادرات تطوير المدينة.', icon: 'sparkles', primaryBtnText: 'آخر الأخبار والبيانات', primaryBtnAction: "navigateTo('/news')", secondaryBtnText: 'صندوق الاقتراحات', secondaryBtnAction: "navigateTo('/suggestions')" }
+      ];
+    }
+    window.setHeroSlide = function(i) { const s = getHeroSlides(); state.heroSlideIndex = (i + s.length) % s.length; renderPortal(); };
+    window.nextHeroSlide = function() { setHeroSlide(state.heroSlideIndex + 1); };
+    window.prevHeroSlide = function() { setHeroSlide(state.heroSlideIndex - 1); };
+    setInterval(() => { if (state.route === '/' && !document.hidden && !state.openDropdownId) { state.heroSlideIndex = (state.heroSlideIndex + 1) % getHeroSlides().length; renderPortal(); } }, 7500);
+
+    window.navigateTo = function(path, articleSlug = null) {
+      state.route = path; state.selectedArticleSlug = articleSlug; state.mobileMenuOpen = false; state.openDropdownId = null;
+      try { window.history.pushState({ path, articleSlug }, '', articleSlug ? `${path}?article=${encodeURIComponent(articleSlug)}` : path); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' }); renderPortal();
+    };
+    window.switchAuthMode = function(mode) { state.authMode = mode; renderPortal(); };
+    window.addEventListener('popstate', () => { state.route = normalizePath(window.location.pathname); state.selectedArticleSlug = new URLSearchParams(window.location.search).get('article'); renderPortal(); });
+
+    let authLoaderSafetyTimer = null;
+    window.showAuthLoader = function(title, sub) {
+      if (authLoaderSafetyTimer) clearTimeout(authLoaderSafetyTimer);
+      authLoaderSafetyTimer = setTimeout(() => hideAuthLoader(), 3500);
+      const o = document.getElementById('auth-loading-overlay');
+      if (o) { document.getElementById('auth-loader-title').textContent = title || 'جاري التحقق...'; document.getElementById('auth-loader-sub').textContent = sub || 'يرجى الانتظار لحظات'; o.classList.remove('hidden'); o.classList.add('flex'); }
+    };
+    window.hideAuthLoader = function() {
+      if (authLoaderSafetyTimer) clearTimeout(authLoaderSafetyTimer);
+      const o = document.getElementById('auth-loading-overlay');
+      if (o) { o.classList.add('hidden'); o.classList.remove('flex'); }
     };
 
-    window.switchAptTab = function (tab) {
-      ['upcoming', 'past', 'config'].forEach(t => {
-        document.getElementById(`tab-apt-${t}`).classList.toggle('active', t === tab);
-        document.getElementById(`apt-panel-${t}`).classList.toggle('hidden', t !== tab);
+    window.compressImageFile = function(file, maxWidth = 900, quality = 0.68) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) { reject(new Error('الملف المختار ليس صورة صالحة')); return; }
+        const r = new FileReader();
+        r.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            let w = img.width, h = img.height;
+            if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+            c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('تعذر معالجة الصورة')); img.src = ev.target.result;
+        };
+        r.onerror = () => reject(new Error('تعذر قراءة الملف')); r.readAsDataURL(file);
       });
     };
-
-    window.loadAllData = async function () {
-      if (!auth.currentUser) return;
-
-      try {
-        const visitsSnap = await getDoc(doc(db, 'analytics', 'visits'));
-        if (visitsSnap.exists()) {
-          const d = visitsSnap.data();
-          document.getElementById('stat-daily-visits').textContent = d.daily || 0;
-          document.getElementById('stat-monthly-visits').textContent = d.monthly || 0;
-        }
-      } catch (e) { console.warn('analytics:', e.code); }
-
-      try {
-        const snap = await getDocs(collection(db, 'appointments'));
-        allAppointments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        document.getElementById('stat-appointments').textContent = allAppointments.length;
-        renderAppointments();
-      } catch (e) { console.warn('appointments:', e.code); }
-
-      try {
-        const snap = await getDocs(collection(db, 'complaints'));
-        allComplaints = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        document.getElementById('stat-complaints').textContent = allComplaints.length;
-        window.renderComplaints();
-      } catch (e) { console.warn('complaints:', e.code); }
-
-      try {
-        const snap = await getDocs(collection(db, 'jobs'));
-        allJobs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderJobs();
-      } catch (e) { console.warn('jobs:', e.code); }
-
-      try {
-        const snap = await getDoc(doc(db, 'settings', 'appointments'));
-        if (snap.exists()) {
-          const d = snap.data();
-          if (d.weeklyQuota) document.getElementById('apt-weekly-quota').value = d.weeklyQuota;
-          if (Array.isArray(d.openDays)) {
-            document.querySelectorAll('input[name="apt-day"]').forEach(cb => {
-              cb.checked = d.openDays.includes(Number(cb.value));
-            });
-          }
-          if (Array.isArray(d.customDates)) {
-            document.getElementById('apt-custom-dates').value = d.customDates.join(', ');
-          }
-        }
-      } catch (e) { console.warn('settings/appointments:', e.code); }
-
-      if (currentRole === 'mayor') {
-        try {
-          const snap = await getDoc(doc(db, 'settings', 'site'));
-          if (snap.exists()) {
-            const d = snap.data();
-            document.getElementById('set-site-title').value = d.siteTitle || '';
-            document.getElementById('set-phone').value = d.phone || '';
-            document.getElementById('set-email').value = d.email || '';
-            document.getElementById('set-logo').value = d.logoUrl || '';
-            document.getElementById('set-ticker').value = d.ticker || '';
-            document.getElementById('set-popup').value = d.popupMessage || '';
-          }
-        } catch (e) { console.warn('settings/site:', e.code); }
-      }
+    window.handleReportImageChange = async function(input) {
+      const f = input.files?.[0]; if (!f) return;
+      try { const comp = await compressImageFile(f, 880, 0.65); state.reportCompressedImage = comp; const p = document.getElementById('report-image-preview'); p.src = comp; p.classList.remove('hidden'); document.getElementById('report-image-status').textContent = `تم ضغط الصورة تلقائياً (${Math.round((comp.length * 3) / 4 / 1024)} كيلوبايت)`; } catch (e) { showToast(e.message, 'error'); }
+    };
+    window.handleComplaintImageChange = async function(input) {
+      const f = input.files?.[0]; if (!f) return;
+      try { const comp = await compressImageFile(f, 880, 0.65); state.complaintCompressedImage = comp; const p = document.getElementById('complaint-image-preview'); p.src = comp; p.classList.remove('hidden'); document.getElementById('complaint-image-status').textContent = `تم ضغط الصورة تلقائياً (${Math.round((comp.length * 3) / 4 / 1024)} كيلوبايت)`; } catch (e) { showToast(e.message, 'error'); }
     };
 
-    function renderAppointments() {
-      const today = new Date().toISOString().split('T')[0];
-      const upcoming = allAppointments.filter(a => !a.date || a.date >= today);
-      const past = allAppointments.filter(a => a.date && a.date < today);
+    // Announcement & Search
+    let announcementShownOnce = false;
+    function triggerUrgentAnnouncementIfNeeded() {
+      if (announcementShownOnce || !state.announcement?.active || !state.announcement?.titleAr) return;
+      announcementShownOnce = true;
+      const modal = document.getElementById('urgent-announcement-modal');
+      document.getElementById('ann-modal-badge').textContent = state.announcement.badgeAr || 'بلاغ بلدي مستعجل';
+      document.getElementById('ann-modal-title').textContent = state.announcement.titleAr || '';
+      document.getElementById('ann-modal-body').textContent = state.announcement.bodyAr || '';
+      const imgWrap = document.getElementById('ann-modal-image-wrap');
+      if (state.announcement.imageUrl) { document.getElementById('ann-modal-image').src = state.announcement.imageUrl; imgWrap.classList.remove('hidden'); } else imgWrap.classList.add('hidden');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      let sec = 3; const btn = document.getElementById('ann-close-btn'); btn.disabled = true; btn.textContent = `إغلاق (${sec})`;
+      const t = setInterval(() => { if (--sec > 0) btn.textContent = `إغلاق (${sec})`; else { clearInterval(t); btn.disabled = false; btn.textContent = 'إغلاق البلاغ'; btn.className = 'px-4 py-1.5 rounded-xl bg-forest-900 text-ivory-50 text-xs font-bold hover:bg-forest-800'; } }, 1000);
+    }
+    window.closeUrgentAnnouncement = function() { const m = document.getElementById('urgent-announcement-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    window.navigateFromAnnouncement = function() { const target = state.announcement?.linkUrl || '/citizen'; closeUrgentAnnouncement(); navigateTo(target.startsWith('/') ? target : '/citizen'); };
+    window.openSearchOverlay = function() { const m = document.getElementById('global-search-modal'); m.classList.remove('hidden'); m.classList.add('flex'); setTimeout(() => document.getElementById('global-search-input')?.focus(), 60); };
+    window.closeSearchOverlay = function() { const m = document.getElementById('global-search-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    window.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchOverlay(); } else if (e.key === 'Escape') { closeSearchOverlay(); closeJobApplyModal(); closeCenterSuccessModal(); closeTermsModal(); state.openDropdownId = null; renderPortal(); } });
+    window.handleGlobalSearchInput = function(query) {
+      const box = document.getElementById('global-search-results'); const q = query.trim().toLowerCase();
+      if (!q) { box.innerHTML = `<p class="text-xs text-charcoal-500 text-center py-6">اكتب كلمة للبحث الفوري في محتويات البوابة الرسمية لبلدية العفرون</p>`; return; }
+      const results = [];
+      state.news.forEach(n => { if ((n.titleAr + ' ' + (n.excerptAr || '')).toLowerCase().includes(q)) results.push({ type: 'خبر رسمي', title: n.titleAr, action: `closeSearchOverlay(); navigateTo('/news', '${n.slug}')` }); });
+      state.sectors.forEach(s => { if ((s.titleAr + ' ' + (s.shortAr || '')).toLowerCase().includes(q)) results.push({ type: 'مجال بلدي', title: s.titleAr, action: `closeSearchOverlay(); navigateTo('/${s.slug}')` }); });
+      state.jobs.forEach(j => { if ((j.titleAr + ' ' + (j.department || '')).toLowerCase().includes(q)) results.push({ type: 'توظيف', title: j.titleAr, action: `closeSearchOverlay(); navigateTo('/jobs')` }); });
+      box.innerHTML = results.length ? results.map(r => `<button type="button" onclick="${r.action}" class="w-full text-right p-3.5 rounded-2xl bg-white/80 hover:bg-forest-900 hover:text-white border border-ivory-200 transition-all flex items-center justify-between gap-3 shadow-sm"><span class="font-bold text-xs sm:text-sm">${r.title}</span><span class="px-3 py-1 rounded-xl bg-gold-500/20 text-gold-600 text-[11px] font-bold shrink-0">${r.type}</span></button>`).join('') : `<p class="text-xs text-charcoal-500 text-center py-6">لا توجد نتائج مطابقة لعبارة "${query}"</p>`;
+    };
 
-      document.getElementById('count-apt-upcoming').textContent = upcoming.length;
-      document.getElementById('count-apt-past').textContent = past.length;
+    // Firestore sync
+    function initRealtimeFirestoreSync() {
+      if (!db) return;
+      const safeCatch = () => {};
+      onSnapshot(doc(db, 'site_settings', 'general'), (s) => { if (s.exists()) { state.settings = { ...state.settings, ...s.data() }; renderPortal(); } }, safeCatch);
+      onSnapshot(doc(db, 'site_settings', 'appointments'), (s) => { if (s.exists()) { state.settings = { ...state.settings, ...s.data() }; renderPortal(); } }, safeCatch);
+      onSnapshot(doc(db, 'site_settings', 'announcement'), (s) => { if (s.exists()) { state.announcement = s.data(); triggerUrgentAnnouncementIfNeeded(); } }, safeCatch);
+      onSnapshot(collection(db, 'sectors'), (s) => { state.sectors = s.docs.map(d => ({ id: d.id, ...d.data() })); renderPortal(); }, safeCatch);
+      onSnapshot(collection(db, 'news'), (s) => { state.news = s.docs.map(d => ({ id: d.id, ...d.data() })); renderPortal(); }, safeCatch);
+      onSnapshot(collection(db, 'jobs'), (s) => { state.jobs = s.docs.map(d => ({ id: d.id, ...d.data() })); renderPortal(); }, safeCatch);
+      onSnapshot(collection(db, 'suggestions'), (s) => { state.suggestions = s.docs.map(d => ({ id: d.id, ...d.data() })); renderPortal(); }, safeCatch);
+      onSnapshot(collection(db, 'polls'), (s) => { state.poll = !s.empty ? { id: s.docs[0].id, ...s.docs[0].data() } : null; renderPortal(); }, safeCatch);
+      onSnapshot(collection(db, 'appointments'), (s) => {
+        state.allAppointments = s.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (state.user) {
+          const remote = state.allAppointments.filter(a => a.uid === state.user.uid);
+          const local = getLocalList('affroun_local_appointments').filter(a => a.uid === state.user.uid);
+          const comb = [...remote]; local.forEach(l => { if (!comb.some(c => c.id === l.id)) comb.push(l); });
+          state.myAppointments = comb;
+        }
+        renderPortal();
+      }, safeCatch);
+      onSnapshot(collection(db, 'complaints'), (s) => {
+        if (!state.user) return;
+        const remote = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.uid === state.user.uid);
+        const local = getLocalList('affroun_local_complaints').filter(c => c.uid === state.user.uid);
+        const comb = [...remote]; local.forEach(l => { if (!comb.some(c => c.id === l.id)) comb.push(l); });
+        state.myComplaints = comb; renderPortal();
+      }, safeCatch);
+      onSnapshot(collection(db, 'reports'), (s) => {
+        if (!state.user) return;
+        const remote = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.uid === state.user.uid);
+        const local = getLocalList('affroun_local_reports').filter(r => r.uid === state.user.uid);
+        const comb = [...remote]; local.forEach(l => { if (!comb.some(c => c.id === l.id)) comb.push(l); });
+        state.myReports = comb; renderPortal();
+      }, safeCatch);
+      onSnapshot(collection(db, 'job_applications'), (s) => {
+        if (!state.user) return;
+        const remote = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(a => a.uid === state.user.uid);
+        const local = getLocalList('affroun_local_job_apps').filter(j => j.uid === state.user.uid);
+        const comb = [...remote]; local.forEach(l => { if (!comb.some(c => c.id === l.id)) comb.push(l); });
+        state.myJobApplications = comb; renderPortal();
+      }, safeCatch);
+    }
 
-      const fill = (list, tbodyId) => {
-        const tbody = document.getElementById(tbodyId);
-        if (!list.length) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد سجلات حالياً</td></tr>';
+    // AUTH FLOW (with 18+ age, terms, unique phone, max 2 accounts per device/IP)
+    async function completeCitizenLoginSuccess(citizenRecord, toastMsg) {
+      state.user = { uid: citizenRecord.uid, email: citizenRecord.email, displayName: citizenRecord.fullName };
+      state.userProfile = citizenRecord;
+      localStorage.setItem('affroun_active_user', JSON.stringify(citizenRecord));
+      state.myAppointments = getLocalList('affroun_local_appointments').filter(a => a.uid === citizenRecord.uid);
+      state.myComplaints = getLocalList('affroun_local_complaints').filter(c => c.uid === citizenRecord.uid);
+      state.myReports = getLocalList('affroun_local_reports').filter(r => r.uid === citizenRecord.uid);
+      state.myJobApplications = getLocalList('affroun_local_job_apps').filter(j => j.uid === citizenRecord.uid);
+
+      hideAuthLoader();
+      state.route = '/citizen';
+      state.citizenTab = 'bookings';
+      try { window.history.pushState({ path: '/citizen' }, '', '/citizen'); } catch (e) {}
+      renderPortal();
+      showCenterSuccessModal(toastMsg || `مرحباً بك: ${citizenRecord.fullName}`, 'تم فتح فضائك الرقمي الخاص ببلدية العفرون بنجاح.');
+    }
+
+    window.handleCitizenAuthSubmit = async function(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const email = (document.getElementById('auth-email')?.value || '').trim().toLowerCase();
+      const password = document.getElementById('auth-password')?.value || '';
+      if (!email || !password) { showToast('يرجى ملء كافة الحقول الإجبارية', 'error'); return; }
+      if (password.length < 6) { showToast('كلمة المرور يجب أن لا تقل عن 6 أحرف', 'error'); return; }
+
+      const citizensList = getStoredCitizens();
+
+      if (state.authMode === 'login') {
+        showAuthLoader('جاري التحقق من بيانات الدخول...');
+        const localMatched = citizensList.find(c => c.email.toLowerCase() === email);
+        if (localMatched) {
+          if (localMatched.password === password) { await completeCitizenLoginSuccess(localMatched); return; }
+          hideAuthLoader(); showToast('كلمة المرور غير صحيحة، يرجى إعادة المحاولة', 'error'); return;
+        }
+        if (auth) {
+          try {
+            const cred = await withTimeout(signInWithEmailAndPassword(auth, email, password), 2200);
+            if (cred?.user) {
+              const citizenRecord = { uid: cred.user.uid, fullName: cred.user.displayName || email.split('@')[0], email, phone: '', neighborhood: 'بلدية العفرون' };
+              citizensList.push(citizenRecord); saveStoredCitizens(citizensList);
+              await completeCitizenLoginSuccess(citizenRecord); return;
+            }
+          } catch (fbErr) {}
+        }
+        hideAuthLoader();
+        showToast('هذا الحساب غير مسجل بعد، يرجى إنشاء حساب جديد', 'error');
+        state.authMode = 'register'; renderPortal();
+      } else {
+        const fullName = (document.getElementById('auth-fullname')?.value || '').trim();
+        const birthDate = document.getElementById('auth-birthdate')?.value || '';
+        const phone = (document.getElementById('auth-phone')?.value || '').trim();
+        const neighborhood = (document.getElementById('auth-neighborhood')?.value || '').trim();
+        const acceptedTerms = Boolean(document.getElementById('auth-accept-terms')?.checked);
+
+        if (!fullName || !birthDate || !phone || !neighborhood) { showToast('يرجى ملء جميع الحقول المطلوبة للتسجيل', 'error'); return; }
+        if (!acceptedTerms) { showToast('يجب الموافقة على شروط الاستخدام أولاً', 'error'); return; }
+        if (calculateAgeYears(birthDate) < 18) { showToast('يجب أن يكون عمر المسجل 18 سنة أو أكثر', 'error'); return; }
+
+        const normPhone = normalizePhone(phone);
+        if (normPhone.length < 9) { showToast('يرجى إدخال رقم هاتف صحيح', 'error'); return; }
+        if (citizensList.some(c => normalizePhone(c.phone) === normPhone)) {
+          showToast('لا يمكن التسجيل: رقم الهاتف هذا مستخدم بالفعل في حساب آخر', 'error'); return;
+        }
+        if (citizensList.some(c => c.email.toLowerCase() === email)) {
+          showToast('هذا البريد مسجل مسبقاً، يمكنك تسجيل الدخول مباشرة', 'error');
+          state.authMode = 'login'; renderPortal(); return;
+        }
+
+        showAuthLoader('جاري التحقق من الجهاز والشروط...');
+        const deviceId = getDeviceId();
+        const publicIp = await getPublicIpSafe();
+        const lockKey = `${deviceId}__${publicIp}`;
+        const deviceRegistry = getDeviceRegistry();
+        const existingDeviceAccounts = Array.isArray(deviceRegistry[lockKey]) ? deviceRegistry[lockKey] : [];
+        const byDeviceOnly = citizensList.filter(c => c.deviceId === deviceId);
+
+        if (existingDeviceAccounts.length >= 2 || byDeviceOnly.length >= 2) {
+          hideAuthLoader();
+          showToast('تم بلوغ الحد الأقصى (حسابين فقط) من نفس الجهاز / IP', 'error');
           return;
         }
-        tbody.innerHTML = list.map(a => `
-          <tr>
-            <td><strong>${a.fullName || `${a.firstName || ''} ${a.lastName || ''}`}</strong></td>
-            <td>${a.birthDate || '-'}</td>
-            <td>${a.neighborhood || a.phone || '-'}</td>
-            <td>${a.date || '-'}</td>
-            <td><span class="badge badge-info">${a.status || 'قيد الانتظار'}</span></td>
-            <td class="no-print">
-              <button class="btn btn-danger btn-sm" onclick="requestPinDelete('appointments', '${a.id}')"><i class="fa-solid fa-trash"></i></button>
-            </td>
-          </tr>
-        `).join('');
-      };
 
-      fill(upcoming, 'apt-upcoming-body');
-      fill(past, 'apt-past-body');
+        const newCitizen = {
+          uid: 'cit_' + Date.now(), fullName, birthDate, phone, neighborhood, email, password,
+          deviceId, publicIp, acceptedTermsAt: new Date().toISOString(), createdAt: new Date().toISOString()
+        };
+        citizensList.push(newCitizen); saveStoredCitizens(citizensList);
+        deviceRegistry[lockKey] = [...existingDeviceAccounts, newCitizen.uid]; saveDeviceRegistry(deviceRegistry);
+
+        if (auth) {
+          withTimeout(createUserWithEmailAndPassword(auth, email, password), 1800).then(cred => {
+            if (cred?.user) {
+              updateProfile(cred.user, { displayName: fullName }).catch(() => {});
+              if (db) {
+                setDoc(doc(db, 'users', cred.user.uid), { ...newCitizen, uid: cred.user.uid, createdAt: serverTimestamp() }).catch(() => {});
+                setDoc(doc(db, 'device_locks', `${deviceId}_${publicIp.replace(/\W+/g, '_')}`), { deviceId, publicIp, accountsCount: deviceRegistry[lockKey].length, updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
+              }
+            }
+          }).catch(() => {});
+        }
+        await completeCitizenLoginSuccess(newCitizen, 'تم إنشاء وتفعيل حسابك بنجاح!');
+      }
+    };
+
+    window.handleCitizenLogout = async function() {
+      if (auth) { try { await signOut(auth); } catch (e) {} }
+      localStorage.removeItem('affroun_active_user');
+      state.user = null; state.userProfile = null; state.myAppointments = []; state.myComplaints = []; state.myReports = []; state.myJobApplications = [];
+      showCenterSuccessModal('تم تسجيل الخروج بنجاح', 'نشكرك على استخدام البوابة الرقمية لبلدية العفرون.');
+      navigateTo('/');
+    };
+
+    // Calendar & Submissions
+    window.changeCalendarMonth = function(delta) {
+      let m = state.calendarMonth + delta, y = state.calendarYear;
+      if (m > 11) { m = 0; y += 1; } else if (m < 0) { m = 11; y -= 1; }
+      const curr = new Date();
+      if (y < curr.getFullYear() || (y === curr.getFullYear() && m < curr.getMonth())) return;
+      state.calendarMonth = m; state.calendarYear = y; renderPortal();
+    };
+    window.selectAppointmentDate = function(dateStr) { state.selectedBookingDate = dateStr; renderPortal(); };
+
+    function evaluateDayStatus(year, month, day) {
+      const pad = (n) => String(n).padStart(2, '0');
+      const dateStr = `${year}-${pad(month + 1)}-${pad(day)}`;
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const targetDate = new Date(year, month, day);
+      if (targetDate < today) return { isSelectable: false, isGreen: false, dateStr };
+      const allowedDates = state.settings.allowedDates || [];
+      const allowedWeekdays = state.settings.allowedWeekdays || [];
+      const isAllowed = allowedDates.length > 0 ? allowedDates.includes(dateStr) : allowedWeekdays.includes(targetDate.getDay());
+      if (!isAllowed) return { isSelectable: false, isGreen: false, dateStr };
+      const dailyLimit = Number(state.settings.dailySlotsLimit) || 5;
+      const bookedCount = state.allAppointments.filter(a => a.date === dateStr).length;
+      return { isSelectable: dailyLimit - bookedCount > 0, isGreen: dailyLimit - bookedCount > 0, dateStr };
     }
 
-    window.renderComplaints = function () {
-      const filter = document.getElementById('sector-filter').value;
-      const list = filter === 'all' ? allComplaints : allComplaints.filter(c => c.sector === filter);
-      const tbody = document.getElementById('complaints-body');
-
-      if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد شكاوى مطابقة للتصفية</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = list.map(c => `
-        <tr>
-          <td><strong>${c.name || 'مواطن'}</strong></td>
-          <td><span class="badge badge-warning">${c.sector || 'عام'}</span></td>
-          <td>${c.message || c.details || '-'}</td>
-          <td><span class="badge ${c.reply ? 'badge-success' : 'badge-danger'}">${c.reply ? 'تم الرد' : 'جديدة'}</span></td>
-          <td>${c.reply || '-'}</td>
-          <td class="no-print" style="white-space:nowrap;">
-            <button class="btn btn-primary btn-sm" onclick="openReplyModal('${c.id}')"><i class="fa-solid fa-reply"></i></button>
-            <button class="btn btn-danger btn-sm" onclick="requestPinDelete('complaints', '${c.id}')"><i class="fa-solid fa-trash"></i></button>
-          </td>
-        </tr>
-      `).join('');
+    window.submitCitizenAppointment = async function(e) {
+      e.preventDefault(); if (!state.user) return;
+      const dateVal = state.selectedBookingDate;
+      if (!dateVal) { showToast('يرجى اختيار يوم متاح (باللون الأخضر) من التقويم أولاً', 'error'); return; }
+      const sixtyDaysAgo = new Date(); sixtyDaysAgo.setDate(sixtyDaysAgo.getDate() - 60);
+      const recentAppointment = state.myAppointments.find(a => (a.date || '') >= sixtyDaysAgo.toISOString().split('T')[0]);
+      if (recentAppointment) { showToast(`لا يمكنك حجز موعد جديد إلا بعد مرور شهرين (60 يوماً). آخر موعد: ${recentAppointment.date}`, 'error'); return; }
+      const newAppt = { id: 'apt_' + Date.now(), uid: state.user.uid, citizenName: state.userProfile?.fullName || 'مواطن', citizenEmail: state.user.email, neighborhood: state.userProfile?.neighborhood || 'العفرون', date: dateVal, time: document.getElementById('book-time').value, department: document.getElementById('book-dept').value, reason: document.getElementById('book-reason').value.trim(), status: 'مؤكد - بانتظار الحضور', adminReply: '', createdAt: new Date().toISOString() };
+      state.myAppointments.unshift(newAppt); state.allAppointments.unshift(newAppt);
+      const localAppts = getLocalList('affroun_local_appointments'); localAppts.unshift(newAppt); saveLocalList('affroun_local_appointments', localAppts);
+      if (db) { try { await addDoc(collection(db, 'appointments'), { ...newAppt, createdAt: serverTimestamp() }); } catch (err) {} }
+      state.selectedBookingDate = ''; e.target.reset(); state.citizenTab = 'history'; renderPortal();
+      showCenterSuccessModal('تم حجز موعدك بنجاح!', `تم تثبيت موعدك ليوم ${dateVal}.`);
     };
 
-    function renderJobs() {
-      const tbody = document.getElementById('jobs-body');
-      if (!allJobs.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد طلبات توظيف حالياً</td></tr>';
-        return;
-      }
-      tbody.innerHTML = allJobs.map(j => `
-        <tr>
-          <td><strong>${j.fullName || '-'}</strong></td>
-          <td>${j.phone || j.email || '-'}</td>
-          <td>${j.position || j.specialty || '-'}</td>
-          <td>${j.date || '-'}</td>
-          <td class="no-print">
-            <button class="btn btn-danger btn-sm" onclick="requestPinDelete('jobs', '${j.id}')"><i class="fa-solid fa-trash"></i></button>
-          </td>
-        </tr>
-      `).join('');
+    window.submitCitizenComplaint = async function(e) {
+      e.preventDefault(); if (!state.user) return;
+      const thirtyDaysAgo = new Date(); thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      if (state.myComplaints.some(c => (c.date || '') >= thirtyDaysAgo.toISOString().split('T')[0])) { showToast('يُسمح بتقديم شكوى واحدة فقط كل شهر (30 يوماً).', 'error'); return; }
+      const [sectorSlug, department] = document.getElementById('comp-sector').value.split('|');
+      const newComp = { id: 'comp_' + Date.now(), uid: state.user.uid, citizenName: state.userProfile?.fullName || 'مواطن', citizenEmail: state.user.email, sectorSlug, department, subject: document.getElementById('comp-subject').value.trim(), body: document.getElementById('comp-body').value.trim(), imageData: state.complaintCompressedImage || '', date: new Date().toISOString().split('T')[0], status: 'قيد الدراسة والمراجعة', adminReply: '', createdAt: new Date().toISOString() };
+      state.myComplaints.unshift(newComp);
+      const localComps = getLocalList('affroun_local_complaints'); localComps.unshift(newComp); saveLocalList('affroun_local_complaints', localComps);
+      if (db) { try { await addDoc(collection(db, 'complaints'), { ...newComp, createdAt: serverTimestamp() }); } catch (err) {} }
+      state.complaintCompressedImage = ''; e.target.reset(); state.citizenTab = 'history'; renderPortal();
+      showCenterSuccessModal('تم إرسال شكواك بنجاح!', 'تم توجيه شكواك إلى المصلحة المختصة.');
+    };
+
+    window.submitUrbanReportForm = async function(e) {
+      e.preventDefault(); if (!state.user) { showToast('يرجى تسجيل الدخول لإرسال تبليغ حضري', 'error'); navigateTo('/citizen'); return; }
+      const thirtyDaysAgo = new Date(); thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      if (state.myReports.some(r => (r.date || '') >= thirtyDaysAgo.toISOString().split('T')[0])) { showToast('يُسمح بتقديم تبليغ حضري واحد فقط كل شهر (30 يوماً).', 'error'); return; }
+      const newReport = { id: 'rep_' + Date.now(), uid: state.user.uid, citizenName: state.userProfile?.fullName || 'مواطن', phone: document.getElementById('report-phone').value.trim(), type: document.getElementById('report-type').value, location: document.getElementById('report-location').value.trim(), coords: document.getElementById('report-coords').value.trim(), description: document.getElementById('report-desc').value.trim(), imageData: state.reportCompressedImage || '', date: new Date().toISOString().split('T')[0], status: 'مستلم - قيد المعالجة الميدانية', adminReply: '', createdAt: new Date().toISOString() };
+      state.myReports.unshift(newReport);
+      const localReps = getLocalList('affroun_local_reports'); localReps.unshift(newReport); saveLocalList('affroun_local_reports', localReps);
+      if (db) { try { await addDoc(collection(db, 'reports'), { ...newReport, createdAt: serverTimestamp() }); } catch (err) {} }
+      state.reportCompressedImage = ''; e.target.reset(); navigateTo('/citizen'); state.citizenTab = 'history'; renderPortal();
+      showCenterSuccessModal('تم إرسال التبليغ الحضري بنجاح!', 'تم إشعار المصالح التقنية لمعاينة الموقع.');
+    };
+
+    window.detectCitizenGPS = function() {
+      const locInput = document.getElementById('report-coords');
+      if (!navigator.geolocation) { showToast('المتصفح لا يدعم تحديد الموقع', 'error'); return; }
+      locInput.value = 'جاري تحديد الإحداثيات...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => { locInput.value = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`; showCenterSuccessModal('تم تحديد الموقع الجغرافي', 'تم التقاط إحداثيات موقعك بدقة.'); },
+        () => { locInput.value = ''; showToast('تعذر الوصول إلى GPS', 'error'); }
+      );
+    };
+
+    window.openJobApplyModal = function(jobId, jobTitle) { if (!state.user) { showToast('يرجى تسجيل الدخول بحساب مواطن', 'error'); navigateTo('/citizen'); return; } document.getElementById('job-apply-id').value = jobId; document.getElementById('job-modal-title').textContent = jobTitle; const m = document.getElementById('job-apply-modal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+    window.closeJobApplyModal = function() { const m = document.getElementById('job-apply-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+    window.submitJobApplicationForm = async function(e) {
+      e.preventDefault(); if (!state.user) return;
+      const cvFile = document.getElementById('job-apply-cv').files?.[0];
+      if (!cvFile || cvFile.size > 720 * 1024) { showToast('يرجى إرفاق سيرة ذاتية أقل من 700KB', 'error'); return; }
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        const newApp = { id: 'app_' + Date.now(), uid: state.user.uid, citizenName: state.userProfile?.fullName || 'مترشح', citizenEmail: state.user.email, phone: document.getElementById('job-apply-phone').value.trim(), degree: document.getElementById('job-apply-degree').value.trim(), jobId: document.getElementById('job-apply-id').value, jobTitle: document.getElementById('job-modal-title').textContent, cvFileName: cvFile.name, cvBase64: ev.target.result, date: new Date().toISOString().split('T')[0], status: 'ملف مودع - قيد التدقيق', adminReply: '', createdAt: new Date().toISOString() };
+        state.myJobApplications.unshift(newApp);
+        const localJobs = getLocalList('affroun_local_job_apps'); localJobs.unshift(newApp); saveLocalList('affroun_local_job_apps', localJobs);
+        if (db) { try { await addDoc(collection(db, 'job_applications'), { ...newApp, createdAt: serverTimestamp() }); } catch (err) {} }
+        closeJobApplyModal(); e.target.reset(); navigateTo('/citizen'); state.citizenTab = 'history'; renderPortal();
+        showCenterSuccessModal('تم إيداع ملف ترشحك بنجاح!', 'تم تسجيل ترشحك بنجاح.');
+      };
+      reader.readAsDataURL(cvFile);
+    };
+
+    window.castCitizenPollVote = async function(optionId) {
+      if (!state.user) { showToast('يرجى تسجيل الدخول للمشاركة في التصويت', 'error'); navigateTo('/citizen'); return; }
+      if (!state.poll || state.poll.voters?.[state.user.uid]) { showToast('لقد شاركت مسبقاً', 'error'); return; }
+      const updatedOptions = (state.poll.options || []).map(opt => opt.id === optionId ? { ...opt, votes: (Number(opt.votes) || 0) + 1 } : opt);
+      const updatedVoters = { ...(state.poll.voters || {}), [state.user.uid]: optionId };
+      state.poll = { ...state.poll, options: updatedOptions, voters: updatedVoters }; renderPortal();
+      if (db) { try { await setDoc(doc(db, 'polls', state.poll.id), { questionAr: state.poll.questionAr, options: updatedOptions, voters: updatedVoters }, { merge: true }); } catch (e) {} }
+      showCenterSuccessModal('تم تسجيل صوتك بنجاح!', 'مشاركتك تساهم في تحسين القرار البلدي.');
+    };
+
+    window.submitCitizenSuggestion = async function(e) {
+      e.preventDefault(); if (!state.user) { showToast('يجب تسجيل الدخول لتقديم اقتراح', 'error'); navigateTo('/citizen'); return; }
+      const newSug = { id: 'sug_' + Date.now(), uid: state.user.uid, citizenName: state.userProfile?.fullName || 'مواطن', titleAr: document.getElementById('sug-title').value.trim(), serviceCategory: document.getElementById('sug-category').value, detailsAr: document.getElementById('sug-details').value.trim(), votes: 1, voters: { [state.user.uid]: true }, published: true, status: 'معتمد ومنشور', createdAt: new Date().toISOString() };
+      state.suggestions.unshift(newSug);
+      if (db) { try { await addDoc(collection(db, 'suggestions'), { ...newSug, createdAt: serverTimestamp() }); } catch (err) {} }
+      e.target.reset(); renderPortal(); showCenterSuccessModal('تم إرسال اقتراحك بنجاح!', 'تم نشر مبادرتك.');
+    };
+
+    window.upvoteSuggestion = async function(sugId) {
+      if (!state.user) { showToast('يرجى تسجيل الدخول لتأييد الاقتراحات', 'error'); navigateTo('/citizen'); return; }
+      const target = state.suggestions.find(s => s.id === sugId); if (!target || target.voters?.[state.user.uid]) { showToast('لقد قمت بتأييد هذا الاقتراح مسبقاً', 'error'); return; }
+      target.votes = (Number(target.votes) || 0) + 1; target.voters = { ...(target.voters || {}), [state.user.uid]: true }; renderPortal();
+      if (db) { try { await updateDoc(doc(db, 'suggestions', sugId), { votes: target.votes, [`voters.${state.user.uid}`]: true }); } catch (e) {} }
+      showCenterSuccessModal('تم تسجيل تأييدك للاقتراح!', 'شكراً لدعمك.');
+    };
+
+    // RENDERERS
+    function renderPortal() {
+      const root = document.getElementById('portal-root'); if (!root) return;
+      root.innerHTML = `${renderHeaderAndTicker()}<main class="flex-1 w-full">${renderCurrentPage()}</main>${renderFooter()}`;
+      if (window.lucide) lucide.createIcons();
     }
 
-    document.getElementById('apt-config-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!auth.currentUser) return showToast('يرجى تسجيل الدخول أولاً', 'error');
+    function renderHeaderAndTicker() {
+      const navLinks = [
+        { path: '/', label: 'الرئيسية', icon: 'home' }, { path: '/news', label: 'الأخبار', icon: 'newspaper' },
+        { path: '/sectors', label: 'المجالات', icon: 'layout-grid' }, { path: '/report', label: 'تبليغ حضري', icon: 'alert-triangle' },
+        { path: '/jobs', label: 'التوظيف', icon: 'briefcase' }, { path: '/suggestions', label: 'الاقتراحات', icon: 'lightbulb' }
+      ];
+      const tickerItems = state.settings.tickerItemsAr || [];
+      return `
+        <header class="sticky top-0 z-50 w-full bg-forest-950/90 backdrop-blur-xl border-b border-white/10 text-ivory-50 shadow-lg shadow-forest-950/20">
+          <div class="w-full px-3 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <button type="button" onclick="navigateTo('/')" class="flex items-center gap-3 text-right group focus:outline-none">
+              <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-gold-500/20 border border-gold-400/35 flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform"><img src="${state.settings.logoUrl}" alt="شعار بلدية العفرون" class="w-full h-full object-contain" /></div>
+              <div><span class="font-displayAr font-black text-lg sm:text-2xl text-white tracking-tight block leading-none">بلدية العفرون</span><span class="text-[11px] sm:text-xs font-bold text-gold-400 tracking-wide block mt-1">من الشعب وإلى الشعب</span></div>
+            </button>
+            <nav class="hidden lg:flex items-center gap-1.5 bg-white/5 p-1.5 rounded-2xl border border-white/10">
+              ${navLinks.map(link => {
+                const isActive = state.route === link.path || (link.path === '/sectors' && state.sectors.some(s => '/' + s.slug === state.route));
+                return `<button type="button" onclick="navigateTo('${link.path}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all ${isActive ? 'bg-gradient-to-l from-emerald-600 to-teal-700 text-white shadow-md shadow-emerald-900/40' : 'text-ivory-100/80 hover:bg-white/10 hover:text-white'}"><i data-lucide="${link.icon}" class="w-4 h-4 ${isActive ? 'text-gold-400' : 'text-ivory-300/70'}"></i><span>${link.label}</span></button>`;
+              }).join('')}
+            </nav>
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="openSearchOverlay()" aria-label="بحث شامل" class="btn-modern h-10 sm:h-11 px-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 text-ivory-100 text-xs font-bold flex items-center gap-2"><i data-lucide="search" class="w-4 h-4 text-gold-400"></i><span class="hidden sm:inline">بحث</span></button>
+              <button type="button" onclick="navigateTo('/citizen')" class="btn-modern h-10 sm:h-11 px-4 sm:px-5 rounded-2xl bg-gradient-to-l from-emerald-500 via-emerald-600 to-teal-700 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg shadow-emerald-600/25 border border-emerald-400/30"><i data-lucide="user-check" class="w-4 h-4"></i><span>${state.user ? (state.userProfile?.fullName?.split(' ')[0] || 'فضائي') : 'فضاء المواطن'}</span></button>
+              <button type="button" onclick="state.mobileMenuOpen = !state.mobileMenuOpen; renderPortal();" aria-label="القائمة" class="lg:hidden w-10 h-10 rounded-2xl bg-white/10 border border-white/10 text-gold-400 flex items-center justify-center"><i data-lucide="${state.mobileMenuOpen ? 'x' : 'menu'}" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+          ${state.mobileMenuOpen ? `<div class="lg:hidden w-full bg-forest-950/95 backdrop-blur-xl border-t border-white/10 px-4 py-4 space-y-2 animate-slide-enter">${navLinks.map(link => `<button type="button" onclick="navigateTo('${link.path}')" class="w-full text-right px-4 py-3 rounded-2xl text-sm font-bold flex items-center justify-between transition-all ${state.route === link.path ? 'bg-gradient-to-l from-emerald-600 to-teal-700 text-white shadow-md' : 'text-ivory-100 hover:bg-white/10'}"><div class="flex items-center gap-3"><i data-lucide="${link.icon}" class="w-4 h-4 text-gold-400"></i><span>${link.label}</span></div><i data-lucide="chevron-left" class="w-4 h-4 text-gold-400"></i></button>`).join('')}</div>` : ''}
+          ${tickerItems.length > 0 ? `<div class="w-full bg-forest-900/90 border-t border-white/10 h-9 flex items-center overflow-hidden"><div class="px-3 sm:px-5 h-full bg-gradient-to-l from-gold-500 to-amber-500 text-forest-950 font-displayAr font-extrabold text-xs flex items-center gap-1.5 shrink-0 z-10 shadow-md"><span class="w-2 h-2 rounded-full bg-forest-950 animate-ping"></span><span>مباشر البلدية</span></div><div class="flex-1 overflow-hidden relative h-full flex items-center"><div class="animate-ticker-rtl text-xs font-semibold text-ivory-100 gap-12">${tickerItems.map(item => `<span class="inline-flex items-center gap-2 mx-6"><span class="text-gold-400">◆</span><span>${item}</span></span>`).join('')}</div></div></div>` : ''}
+        </header>
+      `;
+    }
 
-      const btn = document.getElementById('save-apt-btn');
-      const weeklyQuota = Number(document.getElementById('apt-weekly-quota').value) || 15;
-      const openDays = Array.from(document.querySelectorAll('input[name="apt-day"]:checked')).map(cb => Number(cb.value));
-      const customDatesRaw = document.getElementById('apt-custom-dates').value.trim();
-      const customDates = customDatesRaw ? customDatesRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+    function renderCurrentPage() {
+      if (state.route === '/') return renderHomePage();
+      if (state.route === '/news') return renderNewsPage();
+      if (state.route === '/sectors') return renderAllSectorsPage();
+      if (state.route === '/report') return renderReportPage();
+      if (state.route === '/jobs') return renderJobsPage();
+      if (state.route === '/suggestions') return renderSuggestionsPage();
+      if (state.route === '/citizen') return renderCitizenPortalPage();
+      const matchedSector = state.sectors.find(s => '/' + s.slug === state.route);
+      if (matchedSector) return renderSingleSectorPage(matchedSector);
+      return renderHomePage();
+    }
 
-      const payload = {
-        weeklyQuota,
-        openDays,
-        customDates,
-        updatedAt: serverTimestamp(),
-        updatedBy: auth.currentUser.email
-      };
+    function renderHomePage() {
+      const stats = state.settings.stats || [];
+      const hasSectors = state.sectors.length > 0, hasNews = state.news.length > 0;
+      const slides = getHeroSlides(), activeSlide = slides[state.heroSlideIndex] || slides[0];
+      return `
+        <section class="relative w-full min-h-[78vh] flex items-end overflow-hidden bg-forest-950">
+          <img src="${state.settings.heroBgUrl}" alt="بلدية العفرون" class="absolute inset-0 w-full h-full object-cover opacity-85 animate-hero-zoom" />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/25 to-transparent"></div>
+          <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
+            <div class="max-w-2xl space-y-4 animate-slide-enter">
+              <div class="inline-flex items-center gap-2"><i data-lucide="${activeSlide.icon}" class="w-4 h-4 text-gold-400 drop-shadow animate-float-soft"></i><span class="text-xs font-extrabold text-gold-400 drop-shadow">${activeSlide.badge}</span></div>
+              <h1 class="font-displayAr font-black text-2xl sm:text-4xl lg:text-5xl text-white leading-snug drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">${activeSlide.title}</h1>
+              <p class="text-xs sm:text-base text-white/95 font-medium leading-relaxed line-clamp-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">${activeSlide.desc}</p>
+              <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" onclick="${activeSlide.primaryBtnAction}" class="btn-modern px-5 py-2.5 rounded-xl bg-gradient-to-l from-gold-500 to-amber-400 text-forest-950 font-displayAr font-extrabold text-xs sm:text-sm shadow-lg flex items-center gap-2"><span>${activeSlide.primaryBtnText}</span><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+                  <button type="button" onclick="${activeSlide.secondaryBtnAction}" class="btn-modern px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm">${activeSlide.secondaryBtnText}</button>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="flex items-center gap-1.5 ml-2">${slides.map((_, idx) => `<button type="button" onclick="setHeroSlide(${idx})" aria-label="الشريحة ${idx + 1}" class="h-2 rounded-full transition-all duration-300 ${idx === state.heroSlideIndex ? 'w-7 bg-gold-400' : 'w-2 bg-white/45 hover:bg-white/80'}"></button>`).join('')}</div>
+                  <button type="button" onclick="prevHeroSlide()" aria-label="السابق" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+                  <button type="button" onclick="nextHeroSlide()" aria-label="التالي" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition-colors"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        ${stats.length > 0 ? `<section class="w-full bg-gradient-to-l from-forest-950 via-forest-900 to-forest-950 border-y border-white/10 px-4 sm:px-8 lg:px-12 py-8"><div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">${stats.map(st => `<div class="p-5 rounded-3xl glass-card-subtle text-center reveal-up"><div class="font-displayAr font-black text-3xl sm:text-4xl text-gold-400">${st.value}${st.suffix || ''}</div><div class="text-xs sm:text-sm text-ivory-100/90 font-semibold mt-1.5">${st.labelAr}</div></div>`).join('')}</div></section>` : ''}
+        <section class="w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 py-12 space-y-6">
+          <div><span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 bg-emerald-500/10 px-3 py-1 rounded-full"><i data-lucide="layers" class="w-3.5 h-3.5"></i><span>المصالح والقطاعات</span></span><h2 class="font-displayAr font-black text-2xl sm:text-3xl text-forest-950 mt-2">مجالات الخدمة والتنمية</h2></div>
+          ${!hasSectors ? `<div class="p-10 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm shadow-sm">لم يتم نشر أي قطاعات بلدية بعد من طرف إدارة البلدية.</div>` : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${state.sectors.map(sec => `<button type="button" onclick="navigateTo('/${sec.slug}')" class="btn-modern rounded-3xl bg-gradient-to-br from-forest-900 via-forest-800 to-emerald-900 text-white p-6 text-right border border-white/10 hover:border-gold-400/60 flex items-center justify-between gap-4 shadow-lg"><div><h3 class="font-displayAr font-bold text-lg text-white">${sec.titleAr}</h3><p class="text-xs text-ivory-100/80 mt-1.5 line-clamp-2 leading-relaxed">${sec.shortAr || ''}</p></div><div class="w-13 h-13 p-3 rounded-2xl bg-white/10 backdrop-blur-md text-gold-400 flex items-center justify-center shrink-0"><i data-lucide="${sec.icon || 'layers'}" class="w-6 h-6"></i></div></button>`).join('')}</div>`}
+        </section>
+        <section class="w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 py-8 pb-14 space-y-6">
+          <div class="flex items-center justify-between"><div><span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-800 bg-amber-500/15 px-3 py-1 rounded-full"><i data-lucide="newspaper" class="w-3.5 h-3.5"></i><span>المركز الإعلامي</span></span><h2 class="font-displayAr font-black text-2xl sm:text-3xl text-forest-950 mt-2">آخر الأخبار والبيانات الرسمية</h2></div>${hasNews ? `<button type="button" onclick="navigateTo('/news')" class="btn-modern px-5 py-2.5 rounded-2xl bg-forest-900 text-ivory-50 text-xs font-bold shadow-md flex items-center gap-1.5"><span>عرض الكل</span><i data-lucide="arrow-left" class="w-3.5 h-3.5 text-gold-400"></i></button>` : ''}</div>
+          ${!hasNews ? `<div class="p-10 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm shadow-sm">لا توجد أخبار أو بيانات منشورة حالياً من قبل مصالح البلدية.</div>` : `<div class="grid grid-cols-1 md:grid-cols-3 gap-6">${state.news.slice(0, 3).map(item => `<article onclick="navigateTo('/news', '${item.slug}')" class="btn-modern rounded-3xl bg-white border border-ivory-200/80 overflow-hidden cursor-pointer group shadow-md flex flex-col justify-between"><div>${item.imageUrl ? `<div class="h-48 overflow-hidden bg-forest-950"><img src="${item.imageUrl}" alt="${item.titleAr}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>` : ''}<div class="p-6 space-y-2"><span class="text-[11px] font-bold text-emerald-700 block">${item.date || ''}</span><h3 class="font-displayAr font-bold text-base text-forest-950 group-hover:text-emerald-700 transition-colors">${item.titleAr}</h3><p class="text-xs text-charcoal-600 line-clamp-2 leading-relaxed">${item.excerptAr || ''}</p></div></div></article>`).join('')}</div>`}
+        </section>
+        ${state.poll ? `<section class="w-full px-3 sm:px-8 lg:px-12 pb-14"><div class="max-w-2xl mx-auto rounded-[2rem] bg-gradient-to-br from-forest-950 via-forest-900 to-emerald-950 text-ivory-50 p-7 sm:p-9 border border-white/15 shadow-2xl space-y-5"><span class="inline-flex items-center gap-1.5 text-xs font-bold text-gold-400 bg-white/10 px-3 py-1 rounded-full"><i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i><span>استطلاع رأي بلدي</span></span><h3 class="font-displayAr font-bold text-xl sm:text-2xl text-white">${state.poll.questionAr}</h3><div class="space-y-3">${(state.poll.options || []).map(opt => `<button type="button" onclick="castCitizenPollVote('${opt.id}')" class="btn-modern w-full text-right p-4 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/15 hover:border-gold-400/50 flex items-center justify-between text-xs sm:text-sm font-bold"><span>${opt.labelAr}</span><span class="px-3 py-1 rounded-xl bg-gold-500/20 text-gold-400">${opt.votes || 0} صوت</span></button>`).join('')}</div></div></section>` : ''}
+      `;
+    }
 
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
-
-      try {
-        await Promise.all([
-          setDoc(doc(db, 'settings', 'appointments'), payload, { merge: true }),
-          setDoc(doc(db, 'site_settings', 'general'), { appointmentsConfig: payload }, { merge: true })
-        ]);
-        showToast('تم حفظ وتطبيق جدول المواعيد بنجاح', 'success');
-      } catch (err) {
-        console.error('Error saving appointments:', err);
-        showToast(err.code === 'permission-denied' ? 'مرفوض بسبب صلاحيات Firestore (permission-denied)' : 'تعذر حفظ إعدادات المواعيد', 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> حفظ وتطبيق جدول المواعيد';
+    function renderNewsPage() {
+      if (state.selectedArticleSlug) {
+        const article = state.news.find(n => n.slug === state.selectedArticleSlug); if (!article) return renderNewsPage();
+        const paragraphs = Array.isArray(article.contentAr) ? article.contentAr : [article.contentAr || ''];
+        return `<article class="w-full bg-white min-h-screen pb-14 reveal-up"><div class="relative w-full h-64 sm:h-96 bg-forest-950 overflow-hidden">${article.imageUrl ? `<img src="${article.imageUrl}" alt="${article.titleAr}" class="w-full h-full object-cover opacity-75" />` : ''}<div class="absolute inset-0 bg-gradient-to-t from-forest-950 to-transparent"></div><div class="absolute bottom-0 inset-x-0 max-w-5xl mx-auto p-6 sm:p-10 space-y-2"><button type="button" onclick="navigateTo('/news')" class="px-4 py-2 rounded-2xl bg-white/15 backdrop-blur-md text-white text-xs font-bold mb-2 inline-flex items-center gap-1.5 hover:bg-white/25"><i data-lucide="arrow-right" class="w-4 h-4"></i><span>العودة للأخبار</span></button><div class="text-xs font-bold text-gold-400">${article.category || ''} • ${article.date || ''}</div><h1 class="font-displayAr font-black text-2xl sm:text-4xl text-white">${article.titleAr}</h1></div></div><div class="w-full max-w-4xl mx-auto px-4 sm:px-10 pt-8 space-y-4 text-base sm:text-lg text-charcoal-800 leading-loose">${paragraphs.map(p => `<p>${p}</p>`).join('')}</div></article>`;
       }
-    });
+      return `<section class="w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 py-10 space-y-6 reveal-up"><div class="space-y-1"><span class="text-xs font-bold text-emerald-700">المركز الإعلامي</span><h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-950">الأخبار والبيانات البلدية</h1></div>${state.news.length === 0 ? `<div class="p-10 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm shadow-sm">لا توجد أخبار منشورة حالياً من مصالح بلدية العفرون.</div>` : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">${state.news.map(n => `<article onclick="navigateTo('/news', '${n.slug}')" class="btn-modern rounded-3xl bg-white border border-ivory-200 overflow-hidden cursor-pointer group flex flex-col justify-between shadow-md"><div>${n.imageUrl ? `<div class="h-48 overflow-hidden bg-forest-950"><img src="${n.imageUrl}" alt="${n.titleAr}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /></div>` : ''}<div class="p-6 space-y-2"><div class="text-xs text-emerald-700 font-bold">${n.date || ''}</div><h2 class="font-displayAr font-bold text-lg text-forest-950 group-hover:text-emerald-700">${n.titleAr}</h2><p class="text-xs sm:text-sm text-charcoal-600 line-clamp-3 leading-relaxed">${n.excerptAr || ''}</p></div></div></article>`).join('')}</div>`}</section>`;
+    }
 
-    document.getElementById('site-settings-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (currentRole !== 'mayor') return showToast('صلاحية رئيس البلدية مطلوبة', 'error');
+    function renderAllSectorsPage() {
+      return `<section class="w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 py-10 space-y-6 reveal-up"><div class="space-y-1"><span class="text-xs font-bold text-emerald-700">هياكل البلدية</span><h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-950">جميع المجالات والقطاعات</h1></div>${state.sectors.length === 0 ? `<div class="p-10 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm shadow-sm">لم يتم تسجيل أي قطاعات بعد.</div>` : `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">${state.sectors.map(sec => `<button type="button" onclick="navigateTo('/${sec.slug}')" class="btn-modern rounded-3xl bg-gradient-to-br from-forest-900 via-forest-800 to-emerald-900 text-white p-6 text-right border border-white/10 hover:border-gold-400/60 flex items-center justify-between gap-4 shadow-lg"><div class="space-y-2"><h2 class="font-displayAr font-bold text-xl text-white">${sec.titleAr}</h2><p class="text-xs text-ivory-100/80 leading-relaxed">${sec.shortAr || ''}</p></div><div class="w-13 h-13 p-3 rounded-2xl bg-white/10 backdrop-blur-md text-gold-400 flex items-center justify-center shrink-0"><i data-lucide="${sec.icon || 'layers'}" class="w-6 h-6"></i></div></button>`).join('')}</div>`}</section>`;
+    }
 
-      const btn = document.getElementById('save-settings-btn');
-      const payload = {
-        siteTitle: document.getElementById('set-site-title').value.trim(),
-        phone: document.getElementById('set-phone').value.trim(),
-        email: document.getElementById('set-email').value.trim(),
-        logoUrl: document.getElementById('set-logo').value.trim(),
-        ticker: document.getElementById('set-ticker').value.trim(),
-        popupMessage: document.getElementById('set-popup').value.trim(),
-        updatedAt: serverTimestamp()
-      };
+    function renderSingleSectorPage(sector) {
+      return `<section class="w-full pb-14 reveal-up"><div class="w-full bg-gradient-to-l from-forest-950 via-forest-900 to-emerald-950 text-white px-4 sm:px-10 py-12 space-y-3"><div class="max-w-6xl mx-auto space-y-3"><button type="button" onclick="navigateTo('/sectors')" class="px-4 py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="arrow-right" class="w-4 h-4"></i><span>كل المجالات</span></button><h1 class="font-displayAr font-black text-3xl sm:text-5xl text-white">${sector.titleAr}</h1><p class="text-sm sm:text-base text-ivory-100/90 max-w-3xl leading-relaxed">${sector.descAr || sector.shortAr || ''}</p></div></div><div class="w-full max-w-6xl mx-auto px-4 sm:px-10 pt-8"><div class="p-6 sm:p-8 rounded-3xl bg-white border border-ivory-200 shadow-sm"><h2 class="font-displayAr font-bold text-lg text-forest-900 mb-4">مشاريع القطاع</h2>${(!sector.projects || sector.projects.length === 0) ? `<p class="text-xs text-charcoal-500">لا توجد مشاريع مضافة حالياً في هذا المجال.</p>` : `<div class="space-y-3">${sector.projects.map(p => `<div class="p-4 rounded-2xl bg-ivory-50 border border-ivory-200 flex items-center justify-between text-xs sm:text-sm"><span class="font-bold text-forest-900">${p.title}</span><span class="px-3.5 py-1 rounded-full bg-emerald-600/15 text-emerald-700 font-bold">${p.status}</span></div>`).join('')}</div>`}</div></div></section>`;
+    }
 
-      btn.disabled = true;
-      try {
-        await Promise.all([
-          setDoc(doc(db, 'settings', 'site'), payload, { merge: true }),
-          setDoc(doc(db, 'site_settings', 'general'), payload, { merge: true })
-        ]);
-        showToast('تم حفظ الإعدادات وتحديث البوابة الرقمية فوراً', 'success');
-      } catch (err) {
-        showToast(err.code === 'permission-denied' ? 'مرفوض بسبب صلاحيات Firestore (permission-denied)' : 'تعذر حفظ الإعدادات', 'error');
-      } finally {
-        btn.disabled = false;
+    function renderReportPage() {
+      if (!state.user) return `<section class="w-full px-3 sm:px-8 py-16 flex justify-center reveal-up"><div class="w-full max-w-md rounded-[2rem] glass-light p-8 text-center space-y-5"><div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-500 to-red-700 text-white flex items-center justify-center mx-auto shadow-lg shadow-rose-500/30"><i data-lucide="lock" class="w-8 h-8"></i></div><h1 class="font-displayAr font-black text-2xl text-forest-950">التبليغ الحضري</h1><p class="text-xs sm:text-sm text-charcoal-600 leading-relaxed">يتطلب تقديم بلاغ حضري تسجيل الدخول أولاً لضمان مصداقية التبليغات ومتابعتها.</p><button type="button" onclick="navigateTo('/citizen')" class="btn-modern w-full py-3.5 rounded-2xl bg-gradient-to-l from-forest-900 to-emerald-800 text-gold-400 text-xs sm:text-sm font-bold shadow-lg">تسجيل الدخول / فتح حساب</button></div></section>`;
+      const reportTypes = [
+        { value: 'عطب إنارة عمومية', label: 'عطب إنارة عمومية', icon: 'lightbulb' }, { value: 'تدهور الطريق / الرصيف', label: 'تدهور الطريق / الرصيف', icon: 'construction' },
+        { value: 'تراكم النفايات', label: 'تراكم النفايات', icon: 'trash-2' }, { value: 'تسرب مياه أو انسداد بالوعة', label: 'تسرب مياه أو انسداد بالوعة', icon: 'droplets' }, { value: 'انشغال آخر', label: 'انشغال آخر', icon: 'alert-circle' }
+      ];
+      return `
+        <section class="w-full max-w-5xl mx-auto px-3 sm:px-8 py-10 space-y-6 reveal-up">
+          <div class="space-y-1"><span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 bg-rose-500/10 px-3 py-1 rounded-full"><i data-lucide="siren" class="w-3.5 h-3.5"></i><span>المعاينة والتدخل</span></span><h1 class="font-displayAr font-black text-3xl text-forest-950 mt-1">التبليغ عن انشغال حضري</h1><p class="text-xs text-charcoal-600">ملاحظة تنظيمية: يُسمح لكل مواطن بتقديم تبليغ حضري واحد فقط كل شهر (30 يوماً).</p></div>
+          <form onsubmit="submitUrbanReportForm(event)" class="w-full rounded-[2rem] bg-white border border-ivory-200 p-6 sm:p-8 space-y-5 shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div><label class="block text-xs font-bold mb-1.5">نوع الانشغال *</label>${renderModernSelect({ id: 'report-type', value: 'عطب إنارة عمومية', options: reportTypes, accent: 'rose' })}</div>
+              <div><label class="block text-xs font-bold mb-1.5">الحي أو المكان *</label><input type="text" id="report-location" required placeholder="مثال: وسط المدينة" class="w-full px-4 py-3.5 rounded-2xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-rose-500" /></div>
+              <div><label class="block text-xs font-bold mb-1.5">رقم الهاتف للتواصل *</label><input type="tel" id="report-phone" value="${state.userProfile?.phone || ''}" required placeholder="05XX XX XX XX" class="w-full px-4 py-3.5 rounded-2xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-rose-500" /></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+              <div><label class="block text-xs font-bold mb-1.5">الإحداثيات الجغرافية (اختياري)</label><div class="flex gap-2"><input type="text" id="report-coords" readonly placeholder="اضغط زر تحديد الموقع" class="w-full px-4 py-3 rounded-2xl bg-ivory-50 border border-ivory-300 text-xs" /><button type="button" onclick="detectCitizenGPS()" class="btn-modern px-4 py-3 rounded-2xl bg-gradient-to-l from-forest-900 to-emerald-800 text-gold-400 text-xs font-bold shrink-0 flex items-center gap-1.5 shadow-md"><i data-lucide="locate-fixed" class="w-4 h-4"></i><span>موقعي</span></button></div></div>
+              <div><label class="block text-xs font-bold mb-1.5">إرفاق صورة ميدانية (تُضغط تلقائياً)</label><input type="file" accept="image/*" onchange="handleReportImageChange(this)" class="w-full px-3.5 py-2.5 rounded-2xl bg-ivory-50 border border-ivory-300 text-xs" /></div>
+            </div>
+            <div><p id="report-image-status" class="text-xs font-bold text-emerald-700 mb-1"></p><img id="report-image-preview" src="" alt="معاينة" class="hidden h-36 rounded-2xl border border-ivory-300 object-cover" /></div>
+            <div><label class="block text-xs font-bold mb-1.5">وصف الانشغال *</label><textarea id="report-desc" rows="3" required placeholder="وضح العطب بدقة لتسهيل تدخل المصالح التقنية..." class="w-full px-4 py-3 rounded-2xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-rose-500"></textarea></div>
+            <button type="submit" class="btn-modern px-8 py-4 rounded-2xl bg-gradient-to-l from-rose-600 to-red-700 text-white font-bold text-sm shadow-lg shadow-rose-600/25 flex items-center gap-2"><i data-lucide="send" class="w-4 h-4"></i><span>إرسال التبليغ الآن</span></button>
+          </form>
+        </section>
+      `;
+    }
+
+    function renderJobsPage() {
+      return `<section class="w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 py-10 space-y-6 reveal-up"><div class="space-y-1"><span class="text-xs font-bold text-emerald-700">التوظيف العمومي</span><h1 class="font-displayAr font-black text-3xl sm:text-4xl text-forest-950">عروض ومسابقات التوظيف</h1></div>${state.jobs.length === 0 ? `<div class="p-10 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm shadow-sm">لا توجد عروض أو مسابقات توظيف مفتوحة حالياً بالبلدية.</div>` : `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">${state.jobs.map(job => `<div class="rounded-3xl bg-white border border-ivory-200 p-6 flex flex-col justify-between gap-4 shadow-md"><div class="space-y-2.5"><div class="flex items-center justify-between text-xs font-bold"><span class="px-3.5 py-1 rounded-full bg-forest-900 text-gold-400">${job.contractType || 'مسابقة'}</span><span class="text-rose-600">آخر أجل: ${job.deadline || ''}</span></div><h2 class="font-displayAr font-bold text-xl text-forest-950">${job.titleAr}</h2><p class="text-xs text-charcoal-600 leading-relaxed">${job.requirementsAr || ''}</p></div><button type="button" onclick="openJobApplyModal('${job.id}', '${(job.titleAr || '').replace(/'/g, '')}')" class="btn-modern w-full py-3.5 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-700 text-white text-xs sm:text-sm font-bold shadow-md flex items-center justify-center gap-2"><i data-lucide="file-plus-2" class="w-4 h-4"></i><span>إيداع ملف الترشح</span></button></div>`).join('')}</div>`}</section>`;
+    }
+
+    function renderSuggestionsPage() {
+      const published = state.suggestions.filter(s => s.published !== false);
+      const sugOptions = state.sectors.length > 0 ? state.sectors.map(s => ({ value: s.titleAr, label: s.titleAr, icon: 'layers' })) : [{ value: 'تطوير الخدمات البلدية', label: 'تطوير الخدمات البلدية', icon: 'sparkles' }];
+      return `<section class="w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 py-10 space-y-6 reveal-up"><div class="space-y-1"><span class="text-xs font-bold text-emerald-700">المشاركة المواطنية</span><h1 class="font-displayAr font-black text-3xl text-forest-950">اقتراحات ومبادرات المواطنين</h1></div><div class="grid grid-cols-1 lg:grid-cols-12 gap-8"><div class="lg:col-span-5">${state.user ? `<form onsubmit="submitCitizenSuggestion(event)" class="rounded-3xl bg-white border border-ivory-200 p-6 space-y-4 shadow-md"><h2 class="font-displayAr font-bold text-base text-forest-950">تقديم فكرة أو اقتراح</h2><div><label class="block text-xs font-bold mb-1">المجال *</label>${renderModernSelect({ id: 'sug-category', value: sugOptions[0].value, options: sugOptions })}</div><div><label class="block text-xs font-bold mb-1">عنوان المقترح *</label><input type="text" id="sug-title" required placeholder="عنوان المقترح" class="w-full px-4 py-3 rounded-2xl bg-ivory-50 border border-ivory-300 text-xs" /></div><div><label class="block text-xs font-bold mb-1">تفاصيل المقترح *</label><textarea id="sug-details" rows="3" required placeholder="اشرح الفكرة..." class="w-full px-4 py-3 rounded-2xl bg-ivory-50 border border-ivory-300 text-xs"></textarea></div><button type="submit" class="btn-modern w-full py-3.5 rounded-2xl bg-gradient-to-l from-forest-900 to-emerald-800 text-gold-400 text-xs font-bold shadow-lg flex items-center justify-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i><span>إرسال المقترح</span></button></form>` : `<div class="rounded-3xl bg-white border border-ivory-200 p-7 text-center space-y-3 shadow-sm"><p class="text-xs text-charcoal-600">سجل الدخول للمشاركة بتقديم مقترح وتأييد الأفكار</p><button type="button" onclick="navigateTo('/citizen')" class="btn-modern px-6 py-3 rounded-2xl bg-forest-900 text-gold-400 text-xs font-bold">تسجيل الدخول</button></div>`}</div><div class="lg:col-span-7 space-y-3.5">${published.length === 0 ? `<div class="p-8 rounded-3xl bg-white border border-ivory-200 text-center text-charcoal-500 text-sm shadow-sm">لا توجد مقترحات منشورة حالياً.</div>` : published.map(s => `<div class="rounded-3xl bg-white border border-ivory-200 p-5 flex items-start justify-between gap-4 shadow-sm"><div class="space-y-1.5"><span class="px-3 py-0.5 rounded-full bg-forest-900 text-gold-400 text-[11px] font-bold">${s.serviceCategory}</span><h3 class="font-displayAr font-bold text-base text-forest-950">${s.titleAr}</h3><p class="text-xs text-charcoal-600 leading-relaxed">${s.detailsAr}</p><span class="text-[11px] text-charcoal-400 block pt-1">صاحب الفكرة: ${s.citizenName}</span></div><button type="button" onclick="upvoteSuggestion('${s.id}')" class="btn-modern px-4 py-2.5 rounded-2xl bg-emerald-600/15 text-emerald-700 hover:bg-emerald-600 hover:text-white text-xs font-bold flex flex-col items-center shrink-0"><i data-lucide="thumbs-up" class="w-4 h-4 mb-0.5"></i><span>${s.votes || 0}</span></button></div>`).join('')}</div></div></section>`;
+    }
+
+    function renderAppointmentCalendar() {
+      const year = state.calendarYear, month = state.calendarMonth;
+      const monthNames = ['جانفي', 'فيفري', 'مارس', 'أفريل', 'ماي', 'جوان', 'جويلية', 'أوت', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+      const dayNames = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const firstDayIndex = new Date(year, month, 1).getDay(), totalDays = new Date(year, month + 1, 0).getDate();
+      let daysHtml = '';
+      for (let i = 0; i < firstDayIndex; i++) daysHtml += `<div class="h-12 sm:h-14 rounded-2xl bg-transparent"></div>`;
+      for (let day = 1; day <= totalDays; day++) {
+        const st = evaluateDayStatus(year, month, day), isSelected = state.selectedBookingDate === st.dateStr;
+        daysHtml += st.isGreen
+          ? `<button type="button" onclick="selectAppointmentDate('${st.dateStr}')" class="cal-day-3d-green relative h-12 sm:h-14 rounded-2xl flex items-center justify-center text-white font-displayAr font-black text-base sm:text-lg cursor-pointer ${isSelected ? 'cal-day-3d-green-selected ring-4 ring-gold-400' : ''}"><span>${day}</span>${isSelected ? `<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-gold-400"></span>` : ''}</button>`
+          : `<div class="cal-day-3d-red relative h-12 sm:h-14 rounded-2xl flex items-center justify-center text-white/95 font-displayAr font-bold text-base sm:text-lg cursor-not-allowed select-none opacity-90"><span>${day}</span></div>`;
       }
-    });
+      return `<div class="rounded-[2rem] bg-gradient-to-b from-white to-ivory-100/70 border border-ivory-300/80 p-5 sm:p-7 space-y-5 shadow-xl shadow-forest-950/5"><div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-ivory-200"><div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-600 to-indigo-700 text-white flex items-center justify-center shadow-lg shadow-sky-600/20"><i data-lucide="calendar-days" class="w-5 h-5"></i></div><div><h3 class="font-displayAr font-black text-lg sm:text-xl text-forest-950">${monthNames[month]} ${year}</h3><p class="text-[11px] text-charcoal-500 font-medium">اضغط على المربع الأخضر لاختيار يوم الموعد</p></div></div><div class="flex items-center gap-2 bg-ivory-100 p-1.5 rounded-2xl border border-ivory-200"><button type="button" onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-xl bg-white hover:bg-forest-900 hover:text-white text-forest-900 shadow-sm flex items-center justify-center transition-colors"><i data-lucide="chevron-right" class="w-4 h-4"></i></button><span class="px-2.5 text-xs font-extrabold text-forest-900">${monthNames[month]}</span><button type="button" onclick="changeCalendarMonth(1)" class="w-9 h-9 rounded-xl bg-white hover:bg-forest-900 hover:text-white text-forest-900 shadow-sm flex items-center justify-center transition-colors"><i data-lucide="chevron-left" class="w-4 h-4"></i></button></div></div><div class="flex flex-wrap items-center gap-4 text-xs font-bold"><div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md cal-day-3d-green inline-block"></span><span class="text-emerald-900">يوم مفتوح للحجز</span></div><div class="flex items-center gap-2"><span class="w-4 h-4 rounded-md cal-day-3d-red inline-block"></span><span class="text-rose-800">يوم مغلق</span></div></div><div class="grid grid-cols-7 gap-2 text-center">${dayNames.map(d => `<div class="py-1.5 rounded-xl bg-ivory-200/60 text-[11px] font-extrabold text-charcoal-700">${d}</div>`).join('')}</div><div class="grid grid-cols-7 gap-2.5 sm:gap-3 pb-1">${daysHtml}</div>${state.selectedBookingDate ? `<div class="p-3.5 rounded-2xl bg-emerald-600/15 border border-emerald-500/35 flex items-center justify-between gap-3"><div class="flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0"><i data-lucide="calendar-check" class="w-4 h-4"></i></div><div class="text-xs"><span class="font-bold text-emerald-800 block">التاريخ المختار:</span><strong class="font-displayAr text-sm text-forest-950">${state.selectedBookingDate}</strong></div></div><span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">تم الاختيار</span></div>` : ''}</div>`;
+    }
 
-    window.openReplyModal = function (id) {
-      activeReplyId = id;
-      const item = allComplaints.find(c => c.id === id);
-      document.getElementById('reply-meta').textContent = item ? `المواطن: ${item.name || ''} - المجال: ${item.sector || ''}` : '';
-      document.getElementById('reply-text').value = item?.reply || '';
-      document.getElementById('reply-modal').classList.remove('hidden');
-    };
-
-    window.submitComplaintReply = async function () {
-      const reply = document.getElementById('reply-text').value.trim();
-      if (!activeReplyId || !reply) return showToast('يرجى كتابة نص الرد أولاً', 'error');
-      try {
-        await updateDoc(doc(db, 'complaints', activeReplyId), { reply, repliedAt: serverTimestamp() });
-        showToast('تم إرسال الرد بنجاح', 'success');
-        closeModal('reply-modal');
-        window.loadAllData();
-      } catch (err) {
-        showToast('تعذر حفظ الرد', 'error');
+    function renderCitizenPortalPage() {
+      if (!state.user) {
+        return `
+          <section class="w-full px-3 sm:px-8 py-12 flex justify-center reveal-up">
+            <div class="w-full max-w-lg rounded-[2.25rem] glass-light overflow-hidden">
+              <div class="p-7 bg-gradient-to-bl from-forest-950 via-forest-900 to-emerald-900 text-white text-center space-y-2">
+                <div class="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 text-gold-400 flex items-center justify-center mx-auto mb-2 animate-float-soft"><i data-lucide="shield-check" class="w-7 h-7"></i></div>
+                <h1 class="font-displayAr font-black text-2xl sm:text-3xl">فضاء المواطن الرقمي</h1>
+                <p class="text-xs text-gold-400 font-semibold">حجز المواعيد، متابعة الشكاوى والتبليغات الحضرية</p>
+              </div>
+              <div class="p-6 sm:p-8 space-y-5">
+                <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-ivory-200/70">
+                  <button type="button" onclick="switchAuthMode('login')" class="py-2.5 rounded-xl text-xs font-extrabold transition-all ${state.authMode === 'login' ? 'bg-gradient-to-l from-forest-900 to-emerald-800 text-white shadow-md' : 'text-charcoal-700'}">تسجيل الدخول</button>
+                  <button type="button" onclick="switchAuthMode('register')" class="py-2.5 rounded-xl text-xs font-extrabold transition-all ${state.authMode === 'register' ? 'bg-gradient-to-l from-forest-900 to-emerald-800 text-white shadow-md' : 'text-charcoal-700'}">إنشاء حساب جديد</button>
+                </div>
+                <form onsubmit="handleCitizenAuthSubmit(event); return false;" class="space-y-4">
+                  ${state.authMode === 'register' ? `
+                    <div><label class="block text-xs font-bold mb-1.5">الاسم واللقب *</label><input type="text" id="auth-fullname" required placeholder="الاسم واللقب الكامل" class="w-full px-4 py-3 rounded-2xl bg-white border border-ivory-300 text-sm focus:outline-none focus:border-emerald-600" /></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div><label class="block text-xs font-bold mb-1.5">تاريخ الميلاد (18+ سنة) *</label><input type="date" id="auth-birthdate" required class="w-full px-4 py-3 rounded-2xl bg-white border border-ivory-300 text-sm focus:outline-none focus:border-emerald-600" /></div>
+                      <div><label class="block text-xs font-bold mb-1.5">رقم الهاتف (غير مستخدم) *</label><input type="tel" id="auth-phone" required placeholder="05XX XX XX XX" class="w-full px-4 py-3 rounded-2xl bg-white border border-ivory-300 text-sm focus:outline-none focus:border-emerald-600" /></div>
+                    </div>
+                    <div><label class="block text-xs font-bold mb-1.5">الحي السكني بالعفرون *</label><input type="text" id="auth-neighborhood" required placeholder="اسم الحي" class="w-full px-4 py-3 rounded-2xl bg-white border border-ivory-300 text-sm focus:outline-none focus:border-emerald-600" /></div>
+                  ` : ''}
+                  <div><label class="block text-xs font-bold mb-1.5">البريد الإلكتروني *</label><input type="email" id="auth-email" required placeholder="citizen@example.com" class="w-full px-4 py-3 rounded-2xl bg-white border border-ivory-300 text-sm focus:outline-none focus:border-emerald-600" /></div>
+                  <div><label class="block text-xs font-bold mb-1.5">كلمة المرور *</label><input type="password" id="auth-password" required minlength="6" placeholder="••••••" class="w-full px-4 py-3 rounded-2xl bg-white border border-ivory-300 text-sm focus:outline-none focus:border-emerald-600" /></div>
+                  ${state.authMode === 'register' ? `
+                    <div class="p-3.5 rounded-2xl bg-ivory-100 border border-ivory-200 space-y-2">
+                      <label class="flex items-start gap-2.5 text-xs font-bold text-charcoal-800 cursor-pointer">
+                        <input type="checkbox" id="auth-accept-terms" required class="mt-0.5 w-4 h-4 accent-emerald-600 rounded" />
+                        <span>أوافق على <button type="button" onclick="openTermsModal()" class="text-emerald-700 underline font-extrabold">شروط الاستخدام</button> وأقر بأن عمري 18 سنة فأكثر وأن جهازي لم يتجاوز حد الحسابين.</span>
+                      </label>
+                    </div>
+                  ` : ''}
+                  <button type="submit" class="btn-modern w-full py-4 rounded-2xl bg-gradient-to-l from-emerald-600 via-emerald-700 to-teal-800 text-white font-displayAr font-extrabold text-sm shadow-xl shadow-emerald-600/25 flex items-center justify-center gap-2"><i data-lucide="log-in" class="w-4 h-4"></i><span>${state.authMode === 'login' ? 'دخول إلى فضائي الخاص' : 'إنشاء الحساب والدخول'}</span></button>
+                </form>
+              </div>
+            </div>
+          </section>
+        `;
       }
-    };
 
-    window.requestPinDelete = function (col, id) {
-      pendingDelete = { col, id };
-      document.getElementById('pin-input').value = '';
-      document.getElementById('pin-modal').classList.remove('hidden');
-    };
+      const sixtyDaysAgo = new Date(); sixtyDaysAgo.setDate(sixtyDaysAgo.getDate() - 60);
+      const recentAppt = state.myAppointments.find(a => (a.date || '') >= sixtyDaysAgo.toISOString().split('T')[0]);
+      const totalHistoryCount = state.myAppointments.length + state.myComplaints.length + state.myReports.length + state.myJobApplications.length;
+      const showArchiveBtn = isEndOfMonthArchiveWindow();
 
-    window.confirmPinDelete = async function () {
-      const pin = document.getElementById('pin-input').value;
-      const hashed = await sha256(pin);
-      if (hashed !== DELETE_PIN_SHA256) {
-        return showToast('رمز الأمان غير صحيح', 'error');
-      }
-      try {
-        await deleteDoc(doc(db, pendingDelete.col, pendingDelete.id));
-        showToast('تم الحذف بنجاح', 'success');
-        closeModal('pin-modal');
-        window.loadAllData();
-      } catch (err) {
-        showToast('تعذر الحذف', 'error');
-      }
-    };
+      const timeOptions = [{ value: '09:00 صباحاً', label: '09:00 صباحاً', icon: 'clock' }, { value: '10:30 صباحاً', label: '10:30 صباحاً', icon: 'clock' }, { value: '13:30 زوالاً', label: '13:30 زوالاً', icon: 'clock' }, { value: '15:00 مساءً', label: '15:00 مساءً', icon: 'clock' }];
+      const deptOptions = [{ value: 'مكتب رئيس المجلس الشعبي البلدي', label: 'مكتب رئيس المجلس الشعبي البلدي', icon: 'landmark' }, { value: 'مصلحة الحالة المدنية والوثائق', label: 'مصلحة الحالة المدنية والوثائق', icon: 'file-text' }, { value: 'مديرية العمران ورخص البناء', label: 'مديرية العمران ورخص البناء', icon: 'building-2' }, { value: 'مصلحة الشؤون الاجتماعية', label: 'مصلحة الشؤون الاجتماعية', icon: 'heart-handshake' }];
+      const compSectorOptions = state.sectors.length > 0 ? state.sectors.map(s => ({ value: `${s.slug}|${s.titleAr}`, label: s.titleAr, icon: 'layers' })) : [{ value: 'general|العامة', label: 'المصالح العامة للبلدية', icon: 'building' }];
 
-    window.exportTableCSV = function (type) {
-      const today = new Date().toISOString().split('T')[0];
-      const list = type === 'upcoming'
-        ? allAppointments.filter(a => !a.date || a.date >= today)
-        : allAppointments.filter(a => a.date && a.date < today);
+      return `
+        <section class="w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 py-8 space-y-7 reveal-up">
+          <div class="rounded-[2rem] bg-gradient-to-l from-forest-950 via-forest-900 to-emerald-950 text-white p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4 border border-white/10 shadow-xl relative overflow-hidden">
+            <div class="flex items-center gap-4 relative z-10">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 text-forest-950 flex items-center justify-center font-displayAr font-black text-2xl shadow-lg">${(state.userProfile?.fullName || state.user.displayName || 'م')[0]}</div>
+              <div>
+                <span class="inline-flex items-center gap-1.5 text-xs text-gold-400 font-bold"><i data-lucide="badge-check" class="w-4 h-4"></i><span>حساب مواطن مفعّل</span></span>
+                <h1 class="font-displayAr font-black text-2xl sm:text-3xl mt-0.5">${state.userProfile?.fullName || state.user.displayName || state.user.email}</h1>
+                <p class="text-xs text-ivory-200/80 mt-1">الحي: ${state.userProfile?.neighborhood || 'العفرون'} • الهاتف: ${state.userProfile?.phone || 'غير مسجل'} • البريد: ${state.user.email}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 relative z-10">
+              ${showArchiveBtn ? `<button type="button" onclick="exportAndPurgeMonthlyArchive()" class="btn-modern px-4 py-3 rounded-2xl bg-gradient-to-l from-amber-500 to-gold-500 text-forest-950 text-xs font-black shadow-lg flex items-center gap-2"><i data-lucide="download-cloud" class="w-4 h-4"></i><span>أرشفة نهاية الشهر (JSON) وتحرير المساحة</span></button>` : ''}
+              <button type="button" onclick="handleCitizenLogout()" class="btn-modern px-5 py-3 rounded-2xl bg-gradient-to-l from-rose-600 to-red-700 text-white text-xs font-bold shadow-lg shadow-rose-600/25 flex items-center gap-2"><i data-lucide="log-out" class="w-4 h-4"></i><span>تسجيل الخروج</span></button>
+            </div>
+          </div>
 
-      let csv = '\uFEFFالاسم واللقب,تاريخ الميلاد,الحي/الهاتف,تاريخ الموعد,الحالة\n';
-      list.forEach(a => {
-        csv += `"${a.fullName || ''}","${a.birthDate || ''}","${a.neighborhood || a.phone || ''}","${a.date || ''}","${a.status || ''}"\n`;
-      });
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 max-w-5xl">
+            <button type="button" onclick="state.citizenTab='bookings'; renderPortal();" class="btn-modern rounded-2xl p-3.5 text-right text-white flex items-center gap-3 bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 shadow-md ${state.citizenTab === 'bookings' ? 'ring-2 ring-sky-400 scale-[1.02]' : 'opacity-85 hover:opacity-100'}"><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0"><i data-lucide="calendar-plus" class="w-5 h-5"></i></div><div class="min-w-0"><h2 class="font-displayAr font-extrabold text-xs sm:text-sm truncate">حجز موعد</h2><p class="text-[10px] text-sky-100/90 truncate">التقويم الذكي</p></div></button>
+            <button type="button" onclick="state.citizenTab='complaints'; renderPortal();" class="btn-modern rounded-2xl p-3.5 text-right text-white flex items-center gap-3 bg-gradient-to-br from-rose-500 via-pink-600 to-red-700 shadow-md ${state.citizenTab === 'complaints' ? 'ring-2 ring-rose-400 scale-[1.02]' : 'opacity-85 hover:opacity-100'}"><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0"><i data-lucide="message-square-warning" class="w-5 h-5"></i></div><div class="min-w-0"><h2 class="font-displayAr font-extrabold text-xs sm:text-sm truncate">تقديم شكوى</h2><p class="text-[10px] text-rose-100/90 truncate">عريضة رسمية</p></div></button>
+            <button type="button" onclick="navigateTo('/report')" class="btn-modern rounded-2xl p-3.5 text-right text-white flex items-center gap-3 bg-gradient-to-br from-amber-500 via-orange-600 to-red-600 shadow-md opacity-90 hover:opacity-100"><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0"><i data-lucide="camera" class="w-5 h-5"></i></div><div class="min-w-0"><h2 class="font-displayAr font-extrabold text-xs sm:text-sm truncate">تبليغ حضري</h2><p class="text-[10px] text-amber-100/90 truncate">بلاغ مصور</p></div></button>
+            <button type="button" onclick="state.citizenTab='history'; renderPortal();" class="btn-modern rounded-2xl p-3.5 text-right text-white flex items-center gap-3 bg-gradient-to-br from-emerald-600 via-teal-700 to-forest-900 shadow-md ${state.citizenTab === 'history' ? 'ring-2 ring-emerald-400 scale-[1.02]' : 'opacity-85 hover:opacity-100'}"><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0"><i data-lucide="folder-clock" class="w-5 h-5"></i></div><div class="min-w-0 flex-1"><div class="flex items-center justify-between gap-1"><h2 class="font-displayAr font-extrabold text-xs sm:text-sm truncate">سجل أنشطتي</h2><span class="px-1.5 py-0.5 rounded-md bg-gold-400 text-forest-950 text-[10px] font-black">${totalHistoryCount}</span></div><p class="text-[10px] text-emerald-100/90 truncate">ردود البلدية</p></div></button>
+            <button type="button" onclick="state.citizenTab='settings'; renderPortal();" class="btn-modern rounded-2xl p-3.5 text-right text-white flex items-center gap-3 bg-gradient-to-br from-violet-600 via-purple-700 to-indigo-900 shadow-md ${state.citizenTab === 'settings' ? 'ring-2 ring-violet-400 scale-[1.02]' : 'opacity-85 hover:opacity-100'}"><div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center shrink-0"><i data-lucide="settings-2" class="w-5 h-5"></i></div><div class="min-w-0"><h2 class="font-displayAr font-extrabold text-xs sm:text-sm truncate">بياناتي</h2><p class="text-[10px] text-violet-100/90 truncate">الهاتف والبريد</p></div></button>
+          </div>
 
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `elaffroun-appointments-${type}.csv`;
-      link.click();
-      URL.revokeObjectURL(url);
-    };
+          ${state.citizenTab === 'bookings' ? `<div class="rounded-[2rem] bg-white border border-ivory-200 p-6 sm:p-8 space-y-6 shadow-md animate-slide-enter"><div class="p-4 rounded-2xl bg-gradient-to-l from-sky-50 to-indigo-50 border border-sky-200/80 text-xs font-bold text-sky-950 flex items-start gap-3"><div class="w-9 h-9 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="info" class="w-5 h-5"></i></div><div class="space-y-1"><div>نظام المواعيد: تظهر الأيام المحددة فقط من طرف رئيس البلدية باللون الأخضر المتاح للحجز.</div><div class="text-sky-700">تنبيه تنظيمي: بعد تأكيد حجز الموعد، لا يمكن حجز موعد جديد إلا بعد انقضاء شهرين (60 يوماً).</div></div></div>${recentAppt ? `<div class="p-6 rounded-3xl bg-gradient-to-l from-amber-50 to-orange-50 border border-amber-300 text-amber-950 text-xs sm:text-sm font-bold flex items-center gap-4"><div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0"><i data-lucide="clock-alert" class="w-6 h-6"></i></div><div>لديك موعد مسجل مسبقاً بتاريخ (<strong>${recentAppt.date}</strong>). لا يمكنك حجز موعد جديد حتى انقضاء شهرين كاملين.</div></div>` : `<form onsubmit="submitCitizenAppointment(event)" class="space-y-6">${renderAppointmentCalendar()}<div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div><label class="block text-xs font-bold mb-1.5">الفترة الزمنية *</label>${renderModernSelect({ id: 'book-time', value: '09:00 صباحاً', options: timeOptions, accent: 'sky' })}</div><div><label class="block text-xs font-bold mb-1.5">المصلحة المطلوبة *</label>${renderModernSelect({ id: 'book-dept', value: deptOptions[0].value, options: deptOptions, accent: 'sky' })}</div></div><div><label class="block text-xs font-bold mb-1.5">موضوع الموعد والغرض منه *</label><input type="text" id="book-reason" required placeholder="اذكر سبب المقابلة باختصار..." class="w-full px-4 py-3.5 rounded-2xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-sky-600" /></div><button type="submit" class="btn-modern px-8 py-4 rounded-2xl bg-gradient-to-l from-sky-600 via-blue-600 to-indigo-700 text-white font-displayAr font-extrabold text-sm shadow-xl shadow-blue-600/25 flex items-center gap-2"><i data-lucide="calendar-check-2" class="w-5 h-5"></i><span>تأكيد حجز الموعد المختار</span></button></form>`}</div>` : ''}
+
+          ${state.citizenTab === 'complaints' ? `<form onsubmit="submitCitizenComplaint(event)" class="rounded-[2rem] bg-white border border-ivory-200 p-6 sm:p-8 space-y-5 shadow-md animate-slide-enter"><div class="p-4 rounded-2xl bg-gradient-to-l from-rose-50 to-pink-50 border border-rose-200 text-xs font-bold text-rose-900 flex items-center gap-3"><i data-lucide="shield-alert" class="w-5 h-5 text-rose-600 shrink-0"></i><span>تنبيه تنظيمي: يُسمح بتقديم شكوى رسمية واحدة فقط كل شهر (30 يوماً).</span></div><div class="grid grid-cols-1 md:grid-cols-2 gap-4"><div><label class="block text-xs font-bold mb-1.5">القطاع المعني بالشكوى *</label>${renderModernSelect({ id: 'comp-sector', value: compSectorOptions[0].value, options: compSectorOptions, accent: 'rose' })}</div><div><label class="block text-xs font-bold mb-1.5">موضوع الشكوى *</label><input type="text" id="comp-subject" required placeholder="عنوان الشكوى" class="w-full px-4 py-3.5 rounded-2xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-rose-500" /></div></div><div><label class="block text-xs font-bold mb-1.5">إرفاق صورة أو وثيقة (اختياري - تُضغط تلقائياً)</label><input type="file" accept="image/*" onchange="handleComplaintImageChange(this)" class="w-full px-3.5 py-3 rounded-2xl bg-ivory-50 border border-ivory-300 text-xs" /><p id="complaint-image-status" class="text-xs font-bold text-emerald-700 mt-1"></p><img id="complaint-image-preview" src="" alt="معاينة" class="hidden mt-2 h-36 rounded-2xl border border-ivory-300 object-cover" /></div><div><label class="block text-xs font-bold mb-1.5">نص الشكوى بالتفصيل *</label><textarea id="comp-body" rows="4" required placeholder="اكتب شكواك بوضوح..." class="w-full px-4 py-3.5 rounded-2xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-rose-500"></textarea></div><button type="submit" class="btn-modern px-8 py-4 rounded-2xl bg-gradient-to-l from-rose-600 to-pink-700 text-white font-displayAr font-extrabold text-sm shadow-xl shadow-rose-600/25 flex items-center gap-2"><i data-lucide="send" class="w-4 h-4"></i><span>إرسال الشكوى الرسمية</span></button></form>` : ''}
+
+          ${state.citizenTab === 'history' ? `<div class="space-y-5 animate-slide-enter"><div class="rounded-3xl bg-amber-50/90 border border-amber-200 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3"><div class="text-xs text-amber-950 font-bold">${showArchiveBtn ? 'حان موعد أرشفة نهاية الشهر: يمكنك تنزيل جميع الأنشطة بصيغة JSON ثم حذفها لتحرير مساحة Firebase.' : 'ملاحظة: يظهر زر تحميل وأرشفة نهاية الشهر (JSON) تلقائياً في نهاية كل شهر (ابتداءً من اليوم 25).'}</div><button type="button" onclick="exportAndPurgeMonthlyArchive()" class="btn-modern px-4 py-2.5 rounded-2xl bg-forest-900 text-gold-400 text-xs font-extrabold flex items-center gap-2"><i data-lucide="file-json" class="w-4 h-4"></i><span>تحميل JSON وتحرير المساحة</span></button></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-6"><div class="rounded-[2rem] bg-white border border-ivory-200 p-6 space-y-3.5 shadow-md"><div class="flex items-center gap-2.5 text-sky-700"><i data-lucide="calendar-check" class="w-5 h-5"></i><h3 class="font-displayAr font-bold text-base">مواعيدي المحجوزة (${state.myAppointments.length})</h3></div>${state.myAppointments.length === 0 ? `<p class="text-xs text-charcoal-500">لا توجد مواعيد سابقة مسجلة.</p>` : state.myAppointments.map(a => `<div class="p-4 rounded-2xl bg-sky-50/50 border border-sky-100 text-xs sm:text-sm space-y-1.5"><div class="font-bold text-forest-950">${a.department} — يوم ${a.date} (${a.time})</div><div>الحالة: <span class="px-2.5 py-0.5 rounded-lg bg-sky-600/15 text-sky-800 font-bold text-xs">${a.status}</span></div>${a.adminReply ? `<div class="p-3 rounded-xl bg-white border border-ivory-200 text-xs mt-1.5"><strong>رد الإدارة:</strong> ${a.adminReply}</div>` : ''}</div>`).join('')}</div><div class="rounded-[2rem] bg-white border border-ivory-200 p-6 space-y-3.5 shadow-md"><div class="flex items-center gap-2.5 text-rose-600"><i data-lucide="message-square-warning" class="w-5 h-5"></i><h3 class="font-displayAr font-bold text-base">شكاواي المسجلة (${state.myComplaints.length})</h3></div>${state.myComplaints.length === 0 ? `<p class="text-xs text-charcoal-500">لا توجد شكاوى مسجلة.</p>` : state.myComplaints.map(c => `<div class="p-4 rounded-2xl bg-rose-50/50 border border-rose-100 text-xs sm:text-sm space-y-1.5"><div class="font-bold text-forest-950">[${c.department}] ${c.subject} (${c.date})</div><p class="text-xs text-charcoal-600">${c.body}</p><div>الحالة: <span class="px-2.5 py-0.5 rounded-lg bg-rose-600/15 text-rose-800 font-bold text-xs">${c.status}</span></div>${c.adminReply ? `<div class="p-3 rounded-xl bg-white border border-ivory-200 text-xs mt-1.5"><strong>رد البلدية:</strong> ${c.adminReply}</div>` : ''}</div>`).join('')}</div><div class="rounded-[2rem] bg-white border border-ivory-200 p-6 space-y-3.5 shadow-md"><div class="flex items-center gap-2.5 text-amber-700"><i data-lucide="alert-triangle" class="w-5 h-5"></i><h3 class="font-displayAr font-bold text-base">تبليغاتي الحضرية (${state.myReports.length})</h3></div>${state.myReports.length === 0 ? `<p class="text-xs text-charcoal-500">لا توجد تبليغات مسجلة.</p>` : state.myReports.map(r => `<div class="p-4 rounded-2xl bg-amber-50/50 border border-amber-100 text-xs sm:text-sm space-y-1.5"><div class="font-bold text-forest-950">${r.type} — ${r.location} (${r.date})</div><div>الحالة: <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600/15 text-emerald-800 font-bold text-xs">${r.status}</span></div>${r.adminReply ? `<div class="p-3 rounded-xl bg-white border border-ivory-200 text-xs mt-1.5"><strong>رد المصلحة التقنية:</strong> ${r.adminReply}</div>` : ''}</div>`).join('')}</div><div class="rounded-[2rem] bg-white border border-ivory-200 p-6 space-y-3.5 shadow-md"><div class="flex items-center gap-2.5 text-emerald-700"><i data-lucide="briefcase" class="w-5 h-5"></i><h3 class="font-displayAr font-bold text-base">ملفات الترشح للتوظيف (${state.myJobApplications.length})</h3></div>${state.myJobApplications.length === 0 ? `<p class="text-xs text-charcoal-500">لا توجد ملفات ترشح مودعة.</p>` : state.myJobApplications.map(j => `<div class="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 text-xs sm:text-sm space-y-1.5"><div class="font-bold text-forest-950">${j.jobTitle} (${j.cvFileName})</div><div>الحالة: <span class="px-2.5 py-0.5 rounded-lg bg-emerald-600/15 text-emerald-800 font-bold text-xs">${j.status}</span></div>${j.adminReply ? `<div class="p-3 rounded-xl bg-white border border-ivory-200 text-xs mt-1.5"><strong>رد لجنة التوظيف:</strong> ${j.adminReply}</div>` : ''}</div>`).join('')}</div></div></div>` : ''}
+
+          ${state.citizenTab === 'settings' ? `<form onsubmit="saveCitizenContactSettings(event)" class="rounded-[2rem] bg-white border border-ivory-200 p-6 sm:p-8 max-w-2xl space-y-5 shadow-md animate-slide-enter"><div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-violet-600 text-white flex items-center justify-center"><i data-lucide="phone-call" class="w-5 h-5"></i></div><div><h2 class="font-displayAr font-black text-xl text-forest-950">تعديل رقم الهاتف والبريد الإلكتروني</h2><p class="text-xs text-charcoal-500">يُمنع استخدام رقم هاتف مسجل في حساب آخر.</p></div></div><div><label class="block text-xs font-bold mb-1.5">رقم الهاتف *</label><input type="tel" id="profile-phone-input" required value="${state.userProfile?.phone || ''}" placeholder="05XX XX XX XX" class="w-full px-4 py-3.5 rounded-2xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-violet-600" /></div><div><label class="block text-xs font-bold mb-1.5">البريد الإلكتروني *</label><input type="email" id="profile-email-input" required value="${state.user.email || ''}" placeholder="citizen@example.com" class="w-full px-4 py-3.5 rounded-2xl bg-ivory-50 border border-ivory-300 text-sm focus:outline-none focus:border-violet-600" /></div><button type="submit" class="btn-modern px-7 py-3.5 rounded-2xl bg-gradient-to-l from-violet-600 to-indigo-700 text-white font-displayAr font-extrabold text-sm shadow-lg flex items-center gap-2"><i data-lucide="save" class="w-4 h-4"></i><span>حفظ التعديلات</span></button></form>` : ''}
+        </section>
+      `;
+    }
+
+    function renderFooter() {
+      return `<footer class="w-full bg-forest-950 text-ivory-200 border-t border-white/10 px-4 sm:px-8 lg:px-12 py-12 mt-auto"><div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-xs"><div class="space-y-3"><div class="flex items-center gap-3"><img src="${state.settings.logoUrl}" alt="شعار البلدية" class="w-11 h-11 object-contain bg-white/10 rounded-2xl p-1.5" /><h3 class="font-displayAr font-black text-xl text-white">بلدية العفرون</h3></div><p class="text-ivory-200/75 leading-relaxed">البوابة الرقمية الرسمية للمجلس الشعبي البلدي لبلدية ودائرة العفرون — ولاية البليدة (بني مويمن، بورومي، ولاد حميدان، بني جماعة).</p></div><div class="space-y-2.5"><h4 class="font-bold text-sm text-gold-400">روابط المنصة</h4><div class="grid grid-cols-2 gap-2.5"><button type="button" onclick="navigateTo('/news')" class="text-right hover:text-gold-400 transition-colors">الأخبار</button><button type="button" onclick="navigateTo('/sectors')" class="text-right hover:text-gold-400 transition-colors">المجالات</button><button type="button" onclick="navigateTo('/report')" class="text-right hover:text-gold-400 transition-colors">التبليغ الحضري</button><button type="button" onclick="navigateTo('/jobs')" class="text-right hover:text-gold-400 transition-colors">عروض التوظيف</button><button type="button" onclick="navigateTo('/suggestions')" class="text-right hover:text-gold-400 transition-colors">الاقتراحات</button><button type="button" onclick="navigateTo('/citizen')" class="text-right hover:text-gold-400 transition-colors">فضاء المواطن</button></div></div><div class="space-y-2"><h4 class="font-bold text-sm text-gold-400">التواصل والاستقبال</h4><div><strong>العنوان:</strong> ${state.settings.contactAddress}</div><div><strong>الهاتف:</strong> ${state.settings.contactPhone}</div><div><strong>البريد:</strong> ${state.settings.contactEmail}</div><div><strong>ساعات العمل:</strong> ${state.settings.workingHours}</div></div></div><div class="max-w-7xl mx-auto mt-8 pt-4 border-t border-white/10 text-center text-xs text-ivory-200/60">جميع الحقوق محفوظة © ${new Date().getFullYear()} بلدية العفرون — البوابة الرقمية الرسمية</div></footer>`;
+    }
+
+    window.state = state;
+    window.renderPortal = renderPortal;
+    renderPortal();
+    initRealtimeFirestoreSync();
   </script>
 </body>
 </html>
