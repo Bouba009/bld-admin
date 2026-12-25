@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لوحة التحكم الإدارية | بوابة بلدية العفرون</title>
 
-  <!-- الخطوط العربية الرسمية -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,42 +16,25 @@
         extend: {
           fontFamily: { sans: ['Cairo', 'sans-serif'] },
           colors: {
-            brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              600: '#059669',
-              700: '#047857',
-              800: '#065f46',
-              900: '#064e3b',
-              950: '#022c22',
-            },
-            gold: {
-              400: '#e0be6f',
-              500: '#C5A059',
-              600: '#a3803b',
-            }
+            brand: { 50: '#ecfdf5', 100: '#d1fae5', 600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b', 950: '#022c22' },
+            gold: { 400: '#e0be6f', 500: '#C5A059', 600: '#a3803b' }
           }
         }
       }
     };
   </script>
 
-  <!-- مكتبة Lucide Icons العصرية -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Firebase v10 Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <style>
     * { box-sizing: border-box; }
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #f3f6f4;
-      color: #0f172a;
-    }
-
+    body { font-family: 'Cairo', sans-serif; background-color: #f3f6f4; color: #0f172a; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #e8eeea; }
     ::-webkit-scrollbar-thumb { background: #047857; border-radius: 999px; }
@@ -64,73 +45,28 @@
       color: #ffffff;
       overflow: hidden;
       transition: transform 0.25s cubic-bezier(.22,1,.36,1), box-shadow 0.25s ease;
-      box-shadow:
-        0 14px 28px -10px rgba(6, 78, 59, 0.45),
-        0 4px 10px -2px rgba(6, 78, 59, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+      box-shadow: 0 14px 28px -10px rgba(6, 78, 59, 0.45), 0 4px 10px -2px rgba(6, 78, 59, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
     }
-    .kpi-3d:hover {
-      transform: translateY(-5px) scale(1.01);
-      box-shadow:
-        0 20px 34px -10px rgba(6, 78, 59, 0.52),
-        0 8px 16px -4px rgba(6, 78, 59, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        inset 0 -3px 0 rgba(0, 0, 0, 0.2);
-    }
-    .kpi-3d::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 18% 12%, rgba(255,255,255,0.22), transparent 55%);
-      pointer-events: none;
-    }
+    .kpi-3d:hover { transform: translateY(-5px) scale(1.01); }
     .kpi-grad-1 { background: linear-gradient(145deg, #059669 0%, #047857 48%, #022c22 100%); }
     .kpi-grad-2 { background: linear-gradient(145deg, #10b981 0%, #059669 50%, #064e3b 100%); }
     .kpi-grad-3 { background: linear-gradient(145deg, #0d9488 0%, #0f766e 48%, #134e4a 100%); }
     .kpi-grad-4 { background: linear-gradient(145deg, #15803d 0%, #166534 50%, #052e16 100%); }
     .kpi-grad-5 { background: linear-gradient(145deg, #047857 0%, #065f46 55%, #022c22 100%); }
     .kpi-grad-6 { background: linear-gradient(145deg, #0f766e 0%, #065f46 55%, #064e3b 100%); }
-
-    .kpi-icon-box {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 6px 14px rgba(0,0,0,0.18);
-      backdrop-filter: blur(6px);
-    }
-
-    .surface-card {
-      background: #ffffff;
-      border: 1px solid #e2e8e4;
-      border-radius: 1.25rem;
-      box-shadow: 0 4px 20px -6px rgba(6, 78, 59, 0.08);
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(197, 160, 89, 0.18) 100%);
-      color: #ffffff;
-      border-right: 3px solid #C5A059;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
-    }
-
+    .kpi-icon-box { background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28); backdrop-filter: blur(6px); }
+    .surface-card { background: #ffffff; border: 1px solid #e2e8e4; border-radius: 1.25rem; box-shadow: 0 4px 20px -6px rgba(6, 78, 59, 0.08); }
+    .nav-btn.active { background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(197, 160, 89, 0.18) 100%); color: #ffffff; border-right: 3px solid #C5A059; }
     .fade-in { animation: fadeIn 0.22s ease-out; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff; }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media print { .no-print { display: none !important; } body { background: #ffffff; } }
   </style>
 </head>
 <body class="min-h-screen antialiased overflow-x-hidden">
 
-  <!-- ===================== حاوية الإشعارات ===================== -->
   <div id="toast-container" class="no-print fixed top-4 left-4 z-[9999] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
 
-  <!-- ===================== شاشة تسجيل الدخول الرسمية ===================== -->
+  <!-- شاشة تسجيل الدخول -->
   <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-brand-950 via-brand-900 to-[#0f3d2e]">
     <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-gold-500/30 overflow-hidden fade-in">
       <div class="bg-gradient-to-br from-brand-900 to-brand-800 text-white p-7 text-center border-b-4 border-gold-500">
@@ -148,8 +84,7 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5">البريد الإلكتروني الإداري</label>
           <div class="relative">
             <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="login-email" type="email" required placeholder="name@elaffroun.dz"
-              class="w-full pr-10 pl-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+            <input id="login-email" type="email" required placeholder="name@elaffroun.dz" class="w-full pr-10 pl-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
           </div>
         </div>
 
@@ -157,28 +92,20 @@
           <label class="block text-xs font-bold text-slate-700 mb-1.5">كلمة المرور</label>
           <div class="relative">
             <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="login-password" type="password" required placeholder="••••••••"
-              class="w-full pr-10 pl-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
+            <input id="login-password" type="password" required placeholder="••••••••" class="w-full pr-10 pl-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-700" />
           </div>
         </div>
 
-        <button type="submit" id="login-btn"
-          class="w-full py-3 rounded-xl kpi-grad-1 text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
+        <button type="submit" id="login-btn" class="w-full py-3 rounded-xl kpi-grad-1 text-white font-bold text-sm shadow-lg hover:opacity-95 transition flex items-center justify-center gap-2">
           <i data-lucide="log-in" class="w-4 h-4"></i>
           <span>الدخول إلى النظام الإداري</span>
         </button>
-
-        <div class="pt-3 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
-          <i data-lucide="shield" class="w-3.5 h-3.5 text-brand-700"></i>
-          <span>اتصال آمن ومشفّر مع قاعدة البيانات المركزية</span>
-        </div>
       </form>
     </div>
   </div>
 
-  <!-- ===================== واجهة النظام الرئيسية ===================== -->
+  <!-- الواجهة الرئيسية -->
   <div id="app-shell" class="hidden min-h-screen flex">
-
     <div id="sidebar-backdrop" class="no-print fixed inset-0 bg-slate-950/60 backdrop-blur-[2px] z-40 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
 
     <aside id="sidebar" class="no-print fixed lg:static inset-y-0 right-0 z-50 w-72 bg-gradient-to-b from-brand-950 via-brand-900 to-[#043927] text-emerald-50 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl">
@@ -192,116 +119,65 @@
             <p class="text-[11px] text-gold-400">الإدارة الرقمية</p>
           </div>
         </div>
-        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10 text-white">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg hover:bg-white/10 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <nav class="flex-1 overflow-y-auto py-4 px-3 space-y-1 text-sm">
-        <button data-section="dashboard" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-          <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
-          <span>الرئيسية</span>
-        </button>
-        <button data-section="news" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-          <i data-lucide="newspaper" class="w-4 h-4 shrink-0"></i>
-          <span>الأخبار والإعلانات</span>
-        </button>
-        <button data-section="jobs" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-          <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
-          <span>الوظائف والترشحات</span>
-        </button>
-        <button data-section="appointments" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-          <i data-lucide="calendar-check-2" class="w-4 h-4 shrink-0"></i>
-          <span>الحجوزات والمواعيد</span>
-          <span id="badge-appointments" class="mr-auto text-[10px] px-2 py-0.5 rounded-full bg-gold-500/25 text-gold-400 font-bold">0</span>
-        </button>
-        <button data-section="complaints" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-          <i data-lucide="message-square-warning" class="w-4 h-4 shrink-0"></i>
-          <span>الشكاوى والتبليغات</span>
-          <span id="badge-complaints" class="mr-auto text-[10px] px-2 py-0.5 rounded-full bg-red-500/30 text-red-100 font-bold">0</span>
-        </button>
-        <button data-section="suggestions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-          <i data-lucide="lightbulb" class="w-4 h-4 shrink-0"></i>
-          <span>المقترحات والاستطلاعات</span>
-        </button>
-        <button data-section="sectors" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-          <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
-          <span>القطاعات البلدية</span>
-        </button>
-        <button data-section="community" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-          <i data-lucide="building-2" class="w-4 h-4 shrink-0"></i>
-          <span>المشاريع والفعاليات والدليل</span>
-        </button>
+        <button data-section="dashboard" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span></button>
+        <button data-section="news" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="newspaper" class="w-4 h-4"></i><span>الأخبار والإعلانات</span></button>
+        <button data-section="jobs" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="briefcase" class="w-4 h-4"></i><span>الوظائف والترشحات</span></button>
+        <button data-section="appointments" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="calendar-check-2" class="w-4 h-4"></i><span>الحجوزات والمواعيد</span><span id="badge-appointments" class="mr-auto text-[10px] px-2 py-0.5 rounded-full bg-gold-500/25 text-gold-400 font-bold">0</span></button>
+        <button data-section="complaints" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="message-square-warning" class="w-4 h-4"></i><span>الشكاوى والتبليغات</span><span id="badge-complaints" class="mr-auto text-[10px] px-2 py-0.5 rounded-full bg-red-500/30 text-red-100 font-bold">0</span></button>
+        <button data-section="suggestions" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="lightbulb" class="w-4 h-4"></i><span>المقترحات والاستطلاعات</span></button>
+        <button data-section="sectors" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="layers" class="w-4 h-4"></i><span>القطاعات البلدية</span></button>
+        <button data-section="community" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="building-2" class="w-4 h-4"></i><span>المشاريع والفعاليات والدليل</span></button>
 
         <div id="mayor-only-nav" class="pt-3 mt-3 border-t border-white/10 space-y-1">
           <p class="px-3 text-[10px] font-bold text-emerald-200/60 uppercase tracking-wider mb-1">صلاحيات رئيس البلدية</p>
-          <button data-section="staff" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
-            <span>الموظفون والصلاحيات</span>
-          </button>
-          <button data-section="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right">
-            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
-            <span>الإعدادات والنسخ الاحتياطي</span>
-          </button>
+          <button data-section="staff" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="users" class="w-4 h-4"></i><span>الموظفون والصلاحيات</span></button>
+          <button data-section="settings" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-emerald-100 hover:bg-white/10 transition text-right"><i data-lucide="settings" class="w-4 h-4"></i><span>الإعدادات والنسخ الاحتياطي</span></button>
         </div>
       </nav>
 
       <div class="p-4 border-t border-white/10">
-        <button id="logout-btn" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs font-bold transition">
-          <i data-lucide="log-out" class="w-4 h-4"></i>
-          <span>تسجيل الخروج</span>
-        </button>
+        <button id="logout-btn" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs font-bold transition"><i data-lucide="log-out" class="w-4 h-4"></i><span>تسجيل الخروج</span></button>
       </div>
     </aside>
 
     <div class="flex-1 flex flex-col min-w-0">
       <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 text-brand-900 hover:bg-slate-50">
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
+          <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 text-brand-900 hover:bg-slate-50"><i data-lucide="menu" class="w-5 h-5"></i></button>
           <div class="truncate">
             <h1 id="page-title" class="text-base lg:text-lg font-extrabold text-brand-950 truncate">الرئيسية</h1>
             <p class="text-[11px] text-slate-500 hidden sm:block">نظام إدارة بوابة بلدية العفرون</p>
           </div>
         </div>
-
         <div class="flex items-center gap-2 shrink-0">
-          <span id="db-status" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-brand-800 border border-emerald-200">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            متصل
-          </span>
-          <span id="role-badge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 border border-gold-500/30">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-            <span id="role-label">-</span>
-          </span>
+          <span id="db-status" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-brand-800 border border-emerald-200"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>متصل</span>
+          <span id="role-badge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 border border-gold-500/30"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i><span id="role-label">-</span></span>
         </div>
       </header>
-
       <main id="main-content" class="flex-1 p-4 lg:p-6 max-w-7xl w-full mx-auto space-y-6"></main>
     </div>
   </div>
 
-  <!-- ===================== نافذة النماذج العامة ===================== -->
+  <!-- نافذة النماذج -->
   <div id="modal-overlay" class="no-print fixed inset-0 z-[90] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 overflow-y-auto">
     <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-8 fade-in">
       <div class="px-5 py-4 bg-brand-50 border-b border-brand-100 flex items-center justify-between">
         <h3 id="modal-title" class="font-extrabold text-brand-950 text-sm"></h3>
-        <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-white text-slate-600">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-white text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div id="modal-body" class="p-5 max-h-[75vh] overflow-y-auto"></div>
     </div>
   </div>
 
-  <!-- ===================== نافذة تأكيد الحذف (رئيس البلدية فقط) ===================== -->
+  <!-- نافذة تأكيد الحذف -->
   <div id="confirm-modal" class="no-print fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
     <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="p-5 text-center space-y-3">
-        <div class="w-12 h-12 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center">
-          <i data-lucide="trash-2" class="w-6 h-6"></i>
-        </div>
+        <div class="w-12 h-12 mx-auto rounded-full bg-red-50 text-red-600 flex items-center justify-center"><i data-lucide="trash-2" class="w-6 h-6"></i></div>
         <h3 class="font-extrabold text-slate-900 text-base">تأكيد الحذف النهائي</h3>
         <p class="text-xs text-slate-600">هل أنت متأكد من حذف هذا السجل نهائياً من قاعدة البيانات؟</p>
         <div class="flex gap-2 pt-2">
@@ -313,10 +189,7 @@
   </div>
 
   <script>
-    /* =====================================================================
-       1. تهيئة Firebase لمشروع bld-elaffroun (منطقة europe-west1)
-       ===================================================================== */
-    const FIREBASE_CONFIG = {
+    const firebaseConfig = {
       apiKey: "AIzaSyBP4K90rWMYp4h_gLX84Zrj1ggklRWDhag",
       authDomain: "bld-elaffroun.firebaseapp.com",
       databaseURL: "https://bld-elaffroun-default-rtdb.europe-west1.firebasedatabase.app",
@@ -328,7 +201,6 @@
     };
 
     const MAYOR_EMAIL = "bob.krelouf@gmail.com";
-
     const SERVICES_LIST = [
       "الحالة المدنية",
       "التعمير والبناء",
@@ -339,12 +211,18 @@
       "النشاطات الاقتصادية والتجارية"
     ];
 
-    let fbApp = null, fbAuth = null, fbDb = null;
+    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+    const fbAuth = firebase.auth();
+    const fbDb = firebase.database();
+    try { if (typeof firebase.analytics === "function") firebase.analytics(app); } catch (_) {}
+
     let currentRole = null;
     let activeSection = "dashboard";
     let activeApptTab = "slots";
     let activeCommunityTab = "projects";
     let activeComplaintsFilter = "all";
+    let authInitialized = false;
+    let isLoggingIn = false;
 
     const state = {
       stats: { dailyVisits: 0, monthlyVisits: 0 },
@@ -368,27 +246,17 @@
       site_settings: {}
     };
 
-    try {
-      if (typeof firebase !== "undefined") {
-        fbApp = firebase.initializeApp(FIREBASE_CONFIG);
-        fbAuth = firebase.auth();
-        fbDb = firebase.database();
-      }
-    } catch (e) {
-      console.error("Firebase initialization error:", e);
-    }
-
-    /* =====================================================================
-       2. أدوات الواجهة والبيانات
-       ===================================================================== */
     function refreshIcons() {
-      if (window.lucide) lucide.createIcons();
+      try { if (window.lucide) lucide.createIcons(); } catch (_) {}
     }
 
     function escapeHtml(str) {
       return String(str ?? "")
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function uid(prefix = "id") {
@@ -397,7 +265,10 @@
 
     function toArray(obj) {
       if (!obj || typeof obj !== "object") return [];
-      return Object.entries(obj).map(([id, val]) => ({ id, ...(typeof val === "object" && val !== null ? val : { value: val }) }));
+      return Object.entries(obj).map(([id, val]) => ({
+        id,
+        ...(typeof val === "object" && val !== null ? val : { value: val })
+      }));
     }
 
     function toast(msg, type = "success") {
@@ -408,10 +279,10 @@
         warning: "bg-amber-600 text-white border-amber-300"
       };
       const el = document.createElement("div");
-      el.className = `pointer-events-auto px-4 py-3 rounded-xl border-r-4 shadow-xl text-xs font-bold fade-in flex items-center gap-2 ${styles[type] || styles.success}`;
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border-r-4 shadow-xl text-xs font-bold fade-in ${styles[type] || styles.success}`;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => { el.remove(); }, 3500);
+      setTimeout(() => el.remove(), 3500);
     }
 
     function toggleSidebar(open) {
@@ -423,13 +294,15 @@
       document.getElementById("modal-title").textContent = title;
       document.getElementById("modal-body").innerHTML = html;
       const m = document.getElementById("modal-overlay");
-      m.classList.remove("hidden"); m.classList.add("flex");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
       refreshIcons();
     }
 
     function closeModal() {
       const m = document.getElementById("modal-overlay");
-      m.classList.add("hidden"); m.classList.remove("flex");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
     }
 
     function confirmDeleteDialog() {
@@ -437,10 +310,14 @@
         const modal = document.getElementById("confirm-modal");
         const yes = document.getElementById("confirm-yes-btn");
         const no = document.getElementById("confirm-no-btn");
-        modal.classList.remove("hidden"); modal.classList.add("flex");
-        const done = (val) => {
-          modal.classList.add("hidden"); modal.classList.remove("flex");
-          yes.onclick = null; no.onclick = null; resolve(val);
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        const done = (v) => {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          yes.onclick = null;
+          no.onclick = null;
+          resolve(v);
         };
         yes.onclick = () => done(true);
         no.onclick = () => done(false);
@@ -448,7 +325,6 @@
     }
 
     async function dbSet(path, data) {
-      if (!fbDb) return toast("تعذر الاتصال بقاعدة البيانات.", "error"), false;
       try {
         await fbDb.ref(path).set(data);
         return true;
@@ -459,7 +335,6 @@
     }
 
     async function dbUpdate(path, updates) {
-      if (!fbDb) return toast("تعذر الاتصال بقاعدة البيانات.", "error"), false;
       try {
         await fbDb.ref(path).update(updates);
         return true;
@@ -474,8 +349,7 @@
         toast("الحذف النهائي متاح لرئيس البلدية فقط.", "warning");
         return false;
       }
-      const ok = await confirmDeleteDialog();
-      if (!ok) return false;
+      if (!(await confirmDeleteDialog())) return false;
       try {
         await fbDb.ref(path).remove();
         toast("تم الحذف النهائي بنجاح.");
@@ -491,130 +365,97 @@
     }
 
     function syncRealtimeDatabase() {
-      if (!fbDb) return;
       const paths = [
-        "stats", "news", "urgent_announcement", "ticker", "jobs",
-        "job_applications", "booking_slots", "appointments", "complaints",
-        "suggestions", "surveys", "sectors", "projects", "events",
-        "associations", "directory", "staff", "settings", "site_settings"
+        "stats", "news", "urgent_announcement", "ticker", "jobs", "job_applications",
+        "booking_slots", "appointments", "complaints", "suggestions", "surveys",
+        "sectors", "projects", "events", "associations", "directory",
+        "staff", "settings", "site_settings"
       ];
-      paths.forEach(key => {
+      paths.forEach((key) => {
         fbDb.ref(key).on("value", (snap) => {
           state[key] = snap.val() || {};
           updateBadges();
           if (!document.getElementById("app-shell").classList.contains("hidden")) {
             renderSection(activeSection);
           }
-        }, (err) => {
-          console.error(`Firebase read error (${key}):`, err);
-        });
+        }, (err) => console.error(`RTDB read error (${key}):`, err));
       });
 
       fbDb.ref(".info/connected").on("value", (snap) => {
         const el = document.getElementById("db-status");
         if (!el) return;
-        if (snap.val() === true) {
-          el.className = "hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-brand-800 border border-emerald-200";
-          el.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> متصل بـ Firebase`;
-        } else {
-          el.className = "hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200";
-          el.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span> غير متصل`;
-        }
+        el.innerHTML = snap.val()
+          ? `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>متصل بـ Firebase`
+          : `<span class="w-2 h-2 rounded-full bg-red-500"></span>غير متصل`;
       });
     }
 
     function updateBadges() {
-      const pendingAppts = toArray(state.appointments).filter(a => (a.status || "قيد الانتظار") === "قيد الانتظار").length;
-      const openComplaints = toArray(state.complaints).filter(c => (c.status || "جديدة") === "جديدة").length;
-      document.getElementById("badge-appointments").textContent = pendingAppts;
-      document.getElementById("badge-complaints").textContent = openComplaints;
+      document.getElementById("badge-appointments").textContent =
+        toArray(state.appointments).filter((a) => (a.status || "قيد الانتظار") === "قيد الانتظار").length;
+      document.getElementById("badge-complaints").textContent =
+        toArray(state.complaints).filter((c) => (c.status || "جديدة") === "جديدة").length;
     }
 
-    /* =====================================================================
-       3. المصادقة وحفظ الجلسة (Firebase Auth فقط - مع إظهار الخطأ الحقيقي)
-       ===================================================================== */
     function resolveRole(email) {
-      return (String(email || "").trim().toLowerCase() === MAYOR_EMAIL.toLowerCase()) ? "mayor" : "deputy";
+      return String(email || "").trim().toLowerCase() === MAYOR_EMAIL.toLowerCase() ? "mayor" : "deputy";
     }
 
     function enterDashboard(role) {
       currentRole = role;
       const authScreen = document.getElementById("auth-screen");
       const appShell = document.getElementById("app-shell");
-      if (authScreen) {
-        authScreen.classList.add("hidden");
-        authScreen.style.display = "none";
-      }
-      if (appShell) {
-        appShell.classList.remove("hidden");
-        appShell.style.display = "flex";
-      }
+      authScreen.classList.add("hidden");
+      authScreen.style.setProperty("display", "none", "important");
+      appShell.classList.remove("hidden");
+      appShell.style.setProperty("display", "flex", "important");
       document.getElementById("role-label").textContent = role === "mayor" ? "رئيس البلدية" : "نائب رئيس / رئيس مصلحة";
       document.getElementById("mayor-only-nav").classList.toggle("hidden", role !== "mayor");
-      try {
-        navigateTo(activeSection);
-      } catch (e) {
-        console.error("navigateTo error:", e);
-      }
-      try {
+      navigateTo(activeSection || "dashboard");
+      if (!authInitialized) {
+        authInitialized = true;
         syncRealtimeDatabase();
-      } catch (e) {
-        console.error("syncRealtimeDatabase error:", e);
       }
     }
 
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("login-email").value.trim().toLowerCase();
-      const password = document.getElementById("login-password").value;
+      if (isLoggingIn) return;
+      isLoggingIn = true;
+      const btn = document.getElementById("login-btn");
       const errEl = document.getElementById("login-error");
       errEl.classList.add("hidden");
-
-      if (!fbAuth) {
-        errEl.textContent = "تعذر تهيئة خدمة المصادقة.";
-        errEl.classList.remove("hidden");
-        return;
-      }
-
+      btn.disabled = true;
       try {
-        const cred = await fbAuth.signInWithEmailAndPassword(email, password);
-        enterDashboard(resolveRole(cred.user.email));
+        const cred = await fbAuth.signInWithEmailAndPassword(
+          document.getElementById("login-email").value.trim().toLowerCase(),
+          document.getElementById("login-password").value
+        );
+        enterDashboard(resolveRole(cred.user?.email));
         toast("تم تسجيل الدخول بنجاح.");
       } catch (err) {
-        console.error("LOGIN ERROR:", err);
-        errEl.textContent = "خطأ تسجيل الدخول: " + (err.code || err.message);
+        errEl.textContent = `فشل الدخول (${err.code || "error"}): ${err.message || ""}`;
         errEl.classList.remove("hidden");
+      } finally {
+        isLoggingIn = false;
+        btn.disabled = false;
       }
     });
 
     document.getElementById("logout-btn").addEventListener("click", async () => {
-      try { if (fbAuth) await fbAuth.signOut(); } catch (_) {}
+      try { await fbAuth.signOut(); } catch (_) {}
       currentRole = null;
-      const appShell = document.getElementById("app-shell");
-      const authScreen = document.getElementById("auth-screen");
-      if (appShell) {
-        appShell.classList.add("hidden");
-        appShell.style.display = "none";
-      }
-      if (authScreen) {
-        authScreen.classList.remove("hidden");
-        authScreen.style.display = "flex";
-      }
+      authInitialized = false;
+      document.getElementById("app-shell").style.setProperty("display", "none", "important");
+      document.getElementById("auth-screen").style.setProperty("display", "flex", "important");
       document.getElementById("login-form").reset();
       refreshIcons();
     });
 
-    if (fbAuth) {
-      fbAuth.onAuthStateChanged((user) => {
-        if (user) {
-          enterDashboard(resolveRole(user.email));
-        }
-      });
-    }
+    fbAuth.onAuthStateChanged((user) => {
+      if (user && !currentRole) enterDashboard(resolveRole(user.email));
+    });
 
-    /* =====================================================================
-       4. التنقل بين الأقسام
-       ===================================================================== */
     const TITLES = {
       dashboard: "الرئيسية",
       news: "الأخبار والإعلانات",
@@ -635,81 +476,31 @@
       }
       activeSection = section;
       document.getElementById("page-title").textContent = TITLES[section] || "";
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.section === section));
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.section === section));
       toggleSidebar(false);
       renderSection(section);
     }
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => navigateTo(btn.dataset.section));
-    });
+    document.querySelectorAll(".nav-btn").forEach((btn) =>
+      btn.addEventListener("click", () => navigateTo(btn.dataset.section))
+    );
 
     function renderSection(section) {
       const el = document.getElementById("main-content");
-      switch (section) {
-        case "dashboard": el.innerHTML = viewDashboard(); break;
-        case "news": el.innerHTML = viewNews(); break;
-        case "jobs": el.innerHTML = viewJobs(); break;
-        case "appointments": el.innerHTML = viewAppointments(); break;
-        case "complaints": el.innerHTML = viewComplaints(); break;
-        case "suggestions": el.innerHTML = viewSuggestions(); break;
-        case "sectors": el.innerHTML = viewSectors(); break;
-        case "community": el.innerHTML = viewCommunity(); break;
-        case "staff": el.innerHTML = viewStaff(); break;
-        case "settings": el.innerHTML = viewSettings(); break;
-      }
+      const views = {
+        dashboard: viewDashboard,
+        news: viewNews,
+        jobs: viewJobs,
+        appointments: viewAppointments,
+        complaints: viewComplaints,
+        suggestions: viewSuggestions,
+        sectors: viewSectors,
+        community: viewCommunity,
+        staff: viewStaff,
+        settings: viewSettings
+      };
+      el.innerHTML = (views[section] || viewDashboard)();
       refreshIcons();
-    }
-
-    /* =====================================================================
-       5. عرض الأقسام الاحترافية
-       ===================================================================== */
-    function viewDashboard() {
-      const dailyVisits = state.stats?.dailyVisits || state.stats?.daily || 0;
-      const monthlyVisits = state.stats?.monthlyVisits || state.stats?.monthly || 0;
-      const newAppts = toArray(state.appointments).filter(a => (a.status || "قيد الانتظار") === "قيد الانتظار").length;
-      const processingComplaints = toArray(state.complaints).filter(c => (c.status || "جديدة") !== "تم الحل").length;
-      const activeJobs = toArray(state.jobs).filter(j => (j.status || "مفتوح") === "مفتوح").length;
-      const activeProjects = toArray(state.projects).length;
-
-      return `
-        <div class="fade-in space-y-6">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            ${card3D("kpi-grad-1", "eye", "الزيارات اليومية", dailyVisits, "متابعة فورية", "dashboard")}
-            ${card3D("kpi-grad-2", "trending-up", "الزيارات الشهرية", monthlyVisits, "إجمالي الشهر", "dashboard")}
-            ${card3D("kpi-grad-3", "calendar-clock", "المواعيد الجديدة", newAppts, "بانتظار التأكيد", "appointments")}
-            ${card3D("kpi-grad-4", "message-square-warning", "الشكاوى قيد المعالجة", processingComplaints, "متابعة المصالح", "complaints")}
-            ${card3D("kpi-grad-5", "briefcase", "الوظائف النشطة", activeJobs, "مسابقات وعروض", "jobs")}
-            ${card3D("kpi-grad-6", "hard-hat", "المشاريع الجارية", activeProjects, "التنمية المحلية", "community")}
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <div class="surface-card p-5 space-y-3">
-              <div class="flex items-center gap-2 text-brand-900 font-extrabold text-sm">
-                <i data-lucide="calendar-plus" class="w-4 h-4 text-brand-700"></i>
-                <span>وصول سريع لإدارة المواعيد والأيام المتاحة</span>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">يمكنك تحديد الأيام المفتوحة للحجز وعدد الأماكن المتاحة لكل مصلحة لتظهر مباشرة باللون الأخضر للمواطنين على البوابة الرئيسية.</p>
-              <button onclick="activeApptTab='slots'; navigateTo('appointments')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl kpi-grad-1 text-white text-xs font-bold shadow">
-                <i data-lucide="calendar-days" class="w-4 h-4"></i>
-                <span>إدارة أيام الحجز والسعة</span>
-              </button>
-            </div>
-
-            <div class="surface-card p-5 space-y-3">
-              <div class="flex items-center gap-2 text-brand-900 font-extrabold text-sm">
-                <i data-lucide="megaphone" class="w-4 h-4 text-brand-700"></i>
-                <span>نشر الأخبار والإعلان العاجل</span>
-              </div>
-              <p class="text-xs text-slate-600 leading-relaxed">إدارة شريط الأخبار المتحرك والإعلان العاجل المنبثق والمقالات البلدية مع المزامنة الفورية عبر Firebase.</p>
-              <button onclick="navigateTo('news')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-900 border border-brand-100 text-xs font-bold">
-                <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>إدارة الأخبار والإعلانات</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
     }
 
     function card3D(gradClass, icon, title, value, subtitle, target) {
@@ -732,70 +523,98 @@
       `;
     }
 
+    function viewDashboard() {
+      const dailyVisits = Number(state.stats?.dailyVisits || 0);
+      const monthlyVisits = Number(state.stats?.monthlyVisits || 0);
+      const newAppts = toArray(state.appointments).filter((a) => (a.status || "قيد الانتظار") === "قيد الانتظار").length;
+      const processingComplaints = toArray(state.complaints).filter((c) => (c.status || "جديدة") !== "تم الحل").length;
+      const activeJobs = toArray(state.jobs).filter((j) => (j.status || "مفتوح") === "مفتوح").length;
+      const activeProjects = toArray(state.projects).length;
+
+      return `
+        <div class="fade-in space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-extrabold text-brand-950 text-sm">المؤشرات الحية (مرتبطة بـ Realtime Database)</h2>
+            <button onclick="openStatsModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i> تعديل إحصائيات الزيارات
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${card3D("kpi-grad-1", "eye", "الزيارات اليومية", dailyVisits, "متابعة فورية", "dashboard")}
+            ${card3D("kpi-grad-2", "trending-up", "الزيارات الشهرية", monthlyVisits, "إجمالي الشهر", "dashboard")}
+            ${card3D("kpi-grad-3", "calendar-clock", "المواعيد الجديدة", newAppts, "بانتظار التأكيد", "appointments")}
+            ${card3D("kpi-grad-4", "message-square-warning", "الشكاوى قيد المعالجة", processingComplaints, "متابعة المصالح", "complaints")}
+            ${card3D("kpi-grad-5", "briefcase", "الوظائف النشطة", activeJobs, "مسابقات وعروض", "jobs")}
+            ${card3D("kpi-grad-6", "hard-hat", "المشاريع الجارية", activeProjects, "التنمية المحلية", "community")}
+          </div>
+        </div>
+      `;
+    }
+
+    function openStatsModal() {
+      openModal("تعديل إحصائيات الزيارات", `
+        <form onsubmit="saveStatsManual(event)" class="space-y-3 text-xs">
+          <div><label class="font-bold block mb-1">الزيارات اليومية</label><input id="st-daily" type="number" min="0" required value="${Number(state.stats?.dailyVisits || 0)}" class="w-full px-3 py-2 rounded-xl border" /></div>
+          <div><label class="font-bold block mb-1">الزيارات الشهرية</label><input id="st-monthly" type="number" min="0" required value="${Number(state.stats?.monthlyVisits || 0)}" class="w-full px-3 py-2 rounded-xl border" /></div>
+          <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ وتحديث فوراً</button>
+        </form>
+      `);
+    }
+
+    async function saveStatsManual(e) {
+      e.preventDefault();
+      const todayKey = new Date().toISOString().slice(0, 10);
+      if (await dbUpdate("stats", {
+        dayKey: todayKey,
+        monthKey: todayKey.slice(0, 7),
+        dailyVisits: Number(document.getElementById("st-daily").value) || 0,
+        monthlyVisits: Number(document.getElementById("st-monthly").value) || 0,
+        updatedAt: Date.now()
+      })) {
+        closeModal();
+        toast("تم تحديث الإحصائيات.");
+      }
+    }
+
     function viewNews() {
       const urgent = state.urgent_announcement || {};
       const tickers = toArray(state.ticker);
       const articles = toArray(state.news).reverse();
-
       return `
         <div class="fade-in space-y-6">
           <div class="surface-card p-5 border-r-4 border-r-gold-500">
-            <h2 class="font-extrabold text-brand-950 text-sm mb-3 flex items-center gap-2"><i data-lucide="siren" class="w-4 h-4 text-gold-600"></i> الإعلان العاجل المنبثق</h2>
+            <h2 class="font-extrabold text-brand-950 text-sm mb-3">الإعلان العاجل المنبثق</h2>
             <form onsubmit="saveUrgent(event)" class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
-              <div class="md:col-span-2">
-                <label class="block text-xs font-bold text-slate-600 mb-1">نص الإعلان</label>
-                <input id="urg-text" value="${escapeHtml(urgent.text || "")}" placeholder="أدخل نص الإعلان العاجل..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1">مدة الإغلاق التلقائي (ثانية)</label>
-                <input id="urg-dur" type="number" min="1" max="30" value="${urgent.duration || 3}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
-              </div>
+              <div class="md:col-span-2"><label class="block text-xs font-bold mb-1">نص الإعلان</label><input id="urg-text" value="${escapeHtml(urgent.text || "")}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
+              <div><label class="block text-xs font-bold mb-1">المدة (ثانية)</label><input id="urg-dur" type="number" min="1" max="30" value="${urgent.duration || 3}" class="w-full px-3 py-2 rounded-xl border text-sm" /></div>
               <div class="flex items-center gap-3">
-                <label class="flex items-center gap-1.5 text-xs font-bold text-slate-700 cursor-pointer">
-                  <input id="urg-active" type="checkbox" ${urgent.active ? "checked" : ""} class="w-4 h-4 accent-brand-700" />
-                  مفعّل
-                </label>
+                <label class="flex items-center gap-1.5 text-xs font-bold"><input id="urg-active" type="checkbox" ${urgent.active ? "checked" : ""} class="w-4 h-4 accent-brand-700" />مفعّل</label>
                 <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl kpi-grad-1 text-white text-xs font-bold">حفظ</button>
               </div>
             </form>
           </div>
-
           <div class="surface-card p-5">
             <div class="flex items-center justify-between mb-3">
-              <h2 class="font-extrabold text-brand-950 text-sm flex items-center gap-2"><i data-lucide="radio" class="w-4 h-4 text-brand-700"></i> شريط الأخبار المتحرك</h2>
-              <button onclick="openTickerModal()" class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-800 text-xs font-bold hover:bg-brand-100">إضافة خبر للشريط</button>
+              <h2 class="font-extrabold text-brand-950 text-sm">شريط الأخبار المتحرك</h2>
+              <button onclick="openTickerModal()" class="px-3 py-1.5 rounded-xl bg-brand-50 text-brand-800 text-xs font-bold">إضافة خبر</button>
             </div>
             <div class="flex flex-wrap gap-2">
-              ${tickers.length === 0 ? `<p class="text-xs text-slate-500">لا توجد عناصر مسجلة.</p>` : tickers.map(t => `
-                <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
-                  ${escapeHtml(t.text || t.value || "")}
-                  ${currentRole === "mayor" ? `<button onclick="dbRemove('ticker/${t.id}')" class="text-red-600 hover:text-red-800"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ""}
-                </span>
-              `).join("")}
+              ${tickers.map((t) => `<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-50 border text-xs font-semibold">${escapeHtml(t.text || "")}${currentRole === "mayor" ? `<button onclick="dbRemove('ticker/${t.id}')" class="text-red-600"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ""}</span>`).join("")}
             </div>
           </div>
-
           <div class="surface-card p-5">
             <div class="flex items-center justify-between mb-4">
               <h2 class="font-extrabold text-brand-950 text-sm">المقالات والأخبار (${articles.length})</h2>
-              <button onclick="openNewsModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> نشر خبر</button>
+              <button onclick="openNewsModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold">نشر خبر</button>
             </div>
-            ${articles.length === 0 ? emptyState("لا توجد أخبار منشورة.") : `
-              <div class="overflow-x-auto"><table class="w-full text-xs text-right">
-                <thead class="bg-slate-50 border-b text-slate-600"><tr><th class="p-3">العنوان</th><th class="p-3">التصنيف</th><th class="p-3">التاريخ</th><th class="p-3 text-center">إجراءات</th></tr></thead>
-                <tbody class="divide-y">${articles.map(a => `
-                  <tr class="hover:bg-slate-50">
-                    <td class="p-3 font-bold">${escapeHtml(a.title)}</td>
-                    <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-brand-50 text-brand-800 font-bold">${escapeHtml(a.category || "عام")}</span></td>
-                    <td class="p-3 text-slate-500">${escapeHtml(a.date || "-")}</td>
-                    <td class="p-3 text-center space-x-2 space-x-reverse">
-                      <button onclick='openNewsModal(${JSON.stringify(a).replace(/'/g, "&#39;")})' class="text-brand-700 font-bold hover:underline">تعديل</button>
-                      ${currentRole === "mayor" ? `<button onclick="dbRemove('news/${a.id}')" class="text-red-600 font-bold hover:underline">حذف</button>` : ""}
-                    </td>
-                  </tr>
-                `).join("")}</tbody>
-              </table></div>
-            `}
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-right">
+                <thead class="bg-slate-50 border-b"><tr><th class="p-3">العنوان</th><th class="p-3">التصنيف</th><th class="p-3">التاريخ</th><th class="p-3 text-center">إجراءات</th></tr></thead>
+                <tbody class="divide-y">
+                  ${articles.map((a) => `<tr><td class="p-3 font-bold">${escapeHtml(a.title)}</td><td class="p-3">${escapeHtml(a.category || "عام")}</td><td class="p-3">${escapeHtml(a.date || "-")}</td><td class="p-3 text-center space-x-2 space-x-reverse"><button onclick='openNewsModal(${JSON.stringify(a).replace(/'/g, "&#39;")})' class="text-brand-700 font-bold">تعديل</button>${currentRole === "mayor" ? `<button onclick="dbRemove('news/${a.id}')" class="text-red-600 font-bold">حذف</button>` : ""}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       `;
@@ -803,55 +622,54 @@
 
     async function saveUrgent(e) {
       e.preventDefault();
-      const ok = await dbSet("urgent_announcement", {
+      if (await dbSet("urgent_announcement", {
         text: document.getElementById("urg-text").value.trim(),
         duration: Number(document.getElementById("urg-dur").value) || 3,
         active: document.getElementById("urg-active").checked,
         updatedAt: Date.now()
-      });
-      if (ok) toast("تم تحديث الإعلان العاجل.");
+      })) toast("تم تحديث الإعلان العاجل.");
     }
 
     function openTickerModal() {
-      openModal("إضافة عنصر لشريط الأخبار", `
-        <form onsubmit="saveTicker(event)" class="space-y-4">
-          <input id="tk-text" required placeholder="نص الخبر العاجل..." class="w-full px-3 py-2.5 rounded-xl border text-sm" />
-          <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ</button>
-        </form>
-      `);
+      openModal("إضافة عنصر لشريط الأخبار", `<form onsubmit="saveTicker(event)" class="space-y-3"><input id="tk-text" required class="w-full px-3 py-2.5 rounded-xl border text-sm" /><button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ</button></form>`);
     }
+
     async function saveTicker(e) {
       e.preventDefault();
       if (await dbSet(`ticker/${uid("tk")}`, { text: document.getElementById("tk-text").value.trim(), createdAt: Date.now() })) {
-        closeModal(); toast("تمت الإضافة لشريط الأخبار.");
+        closeModal();
+        toast("تمت الإضافة.");
       }
     }
 
     function openNewsModal(item = null) {
       openModal(item ? "تعديل الخبر" : "نشر خبر جديد", `
-        <form onsubmit="saveNews(event, '${item?.id || ""}')" class="space-y-3 text-xs">
-          <div><label class="font-bold block mb-1">عنوان الخبر</label><input id="nw-title" required value="${escapeHtml(item?.title || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
+        <form onsubmit="saveNews(event,'${item?.id || ""}')" class="space-y-3 text-xs">
+          <input id="nw-title" required value="${escapeHtml(item?.title || "")}" placeholder="العنوان" class="w-full px-3 py-2 rounded-xl border" />
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="font-bold block mb-1">التصنيف</label><input id="nw-cat" value="${escapeHtml(item?.category || "أخبار البلدية")}" class="w-full px-3 py-2 rounded-xl border" /></div>
-            <div><label class="font-bold block mb-1">التاريخ</label><input id="nw-date" type="date" value="${escapeHtml(item?.date || new Date().toISOString().slice(0,10))}" class="w-full px-3 py-2 rounded-xl border" /></div>
+            <input id="nw-cat" value="${escapeHtml(item?.category || "أخبار البلدية")}" class="px-3 py-2 rounded-xl border" />
+            <input id="nw-date" type="date" value="${escapeHtml(item?.date || new Date().toISOString().slice(0, 10))}" class="px-3 py-2 rounded-xl border" />
           </div>
-          <div><label class="font-bold block mb-1">رابط الصورة</label><input id="nw-img" value="${escapeHtml(item?.image || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
-          <div><label class="font-bold block mb-1">المحتوى</label><textarea id="nw-body" rows="4" required class="w-full px-3 py-2 rounded-xl border">${escapeHtml(item?.content || "")}</textarea></div>
+          <input id="nw-img" value="${escapeHtml(item?.image || "")}" placeholder="رابط الصورة" class="w-full px-3 py-2 rounded-xl border" />
+          <textarea id="nw-body" rows="4" required class="w-full px-3 py-2 rounded-xl border">${escapeHtml(item?.content || "")}</textarea>
           <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ ونشر</button>
         </form>
       `);
     }
+
     async function saveNews(e, id) {
       e.preventDefault();
-      const target = id || uid("news");
-      if (await dbSet(`news/${target}`, {
+      if (await dbSet(`news/${id || uid("news")}`, {
         title: document.getElementById("nw-title").value.trim(),
         category: document.getElementById("nw-cat").value.trim(),
         date: document.getElementById("nw-date").value,
         image: document.getElementById("nw-img").value.trim(),
         content: document.getElementById("nw-body").value.trim(),
         updatedAt: Date.now()
-      })) { closeModal(); toast("تم حفظ الخبر."); }
+      })) {
+        closeModal();
+        toast("تم حفظ الخبر.");
+      }
     }
 
     function viewJobs() {
@@ -861,61 +679,43 @@
         <div class="fade-in space-y-6">
           <div class="surface-card p-5">
             <div class="flex items-center justify-between mb-4">
-              <h2 class="font-extrabold text-brand-950 text-sm">الوظائف والمسابقات (${jobs.length})</h2>
-              <button onclick="openJobModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold inline-flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> إضافة وظيفة</button>
+              <h2 class="font-extrabold text-brand-950 text-sm">الوظائف (${jobs.length})</h2>
+              <button onclick="openJobModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold">إضافة وظيفة</button>
             </div>
-            ${jobs.length === 0 ? emptyState("لا توجد عروض وظائف مسجلة.") : `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${jobs.map(j => `
-                <div class="border border-slate-200 rounded-xl p-4 space-y-2">
-                  <div class="flex items-start justify-between gap-2">
-                    <h3 class="font-extrabold text-sm text-brand-950">${escapeHtml(j.title)}</h3>
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${j.status === "مغلق" ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700"}">${escapeHtml(j.status || "مفتوح")}</span>
-                  </div>
-                  <p class="text-xs text-slate-600">المصلحة: ${escapeHtml(j.department || "-")} | آخر أجل: ${escapeHtml(j.deadline || "-")}</p>
-                  <div class="pt-2 border-t flex gap-3 text-xs font-bold">
-                    <button onclick='openJobModal(${JSON.stringify(j).replace(/'/g, "&#39;")})' class="text-brand-700 hover:underline">تعديل</button>
-                    ${currentRole === "mayor" ? `<button onclick="dbRemove('jobs/${j.id}')" class="text-red-600 hover:underline">حذف</button>` : ""}
-                  </div>
-                </div>
-              `).join("")}</div>
-            `}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${jobs.map((j) => `<div class="border rounded-xl p-4 space-y-2"><h3 class="font-extrabold text-sm">${escapeHtml(j.title)}</h3><p class="text-xs text-slate-600">${escapeHtml(j.department || "-")} | ${escapeHtml(j.deadline || "-")}</p><div class="pt-2 border-t flex gap-3 text-xs font-bold"><button onclick='openJobModal(${JSON.stringify(j).replace(/'/g, "&#39;")})' class="text-brand-700">تعديل</button>${currentRole === "mayor" ? `<button onclick="dbRemove('jobs/${j.id}')" class="text-red-600">حذف</button>` : ""}</div></div>`).join("")}
+            </div>
           </div>
-
           <div class="surface-card p-5">
             <h2 class="font-extrabold text-brand-950 text-sm mb-3">طلبات الترشح (${apps.length})</h2>
-            ${apps.length === 0 ? emptyState("لا توجد طلبات ترشح واردة.") : `
-              <div class="overflow-x-auto"><table class="w-full text-xs text-right">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-right">
                 <thead class="bg-slate-50 border-b"><tr><th class="p-3">المترشح</th><th class="p-3">الوظيفة</th><th class="p-3">الهاتف</th><th class="p-3">الحالة</th></tr></thead>
-                <tbody class="divide-y">${apps.map(a => `<tr><td class="p-3 font-bold">${escapeHtml(a.name || "-")}</td><td class="p-3">${escapeHtml(a.jobTitle || "-")}</td><td class="p-3">${escapeHtml(a.phone || "-")}</td><td class="p-3">
-                  <select onchange="dbUpdate('job_applications/${a.id}', { status: this.value })" class="px-2 py-1 border rounded-lg bg-white text-xs">
-                    ${["جديد", "مقبول أولياً", "مرفوض"].map(s => `<option value="${s}" ${(a.status || "جديد") === s ? "selected" : ""}>${s}</option>`).join("")}
-                  </select>
-                </td></tr>`).join("")}</tbody>
-              </table></div>
-            `}
+                <tbody class="divide-y">
+                  ${apps.map((a) => `<tr><td class="p-3 font-bold">${escapeHtml(a.name || a.citizenName || "-")}</td><td class="p-3">${escapeHtml(a.jobTitle || "-")}</td><td class="p-3">${escapeHtml(a.phone || "-")}</td><td class="p-3"><select onchange="dbUpdate('job_applications/${a.id}',{status:this.value})" class="px-2 py-1 border rounded-lg bg-white">${["جديد", "مقبول أولياً", "مرفوض"].map((s) => `<option value="${s}" ${(a.status || "جديد") === s ? "selected" : ""}>${s}</option>`).join("")}</select></td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       `;
     }
+
     function openJobModal(item = null) {
-      openModal(item ? "تعديل الوظيفة" : "إضافة وظيفة جديدة", `
-        <form onsubmit="saveJob(event, '${item?.id || ""}')" class="space-y-3 text-xs">
-          <div><label class="font-bold block mb-1">المسمى الوظيفي</label><input id="jb-title" required value="${escapeHtml(item?.title || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
+      openModal(item ? "تعديل الوظيفة" : "إضافة وظيفة", `
+        <form onsubmit="saveJob(event,'${item?.id || ""}')" class="space-y-3 text-xs">
+          <input id="jb-title" required value="${escapeHtml(item?.title || "")}" placeholder="المسمى الوظيفي" class="w-full px-3 py-2 rounded-xl border" />
           <div class="grid grid-cols-2 gap-3">
-            <div><label class="font-bold block mb-1">المصلحة</label><input id="jb-dept" value="${escapeHtml(item?.department || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
-            <div><label class="font-bold block mb-1">آخر أجل</label><input id="jb-date" type="date" value="${escapeHtml(item?.deadline || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
+            <input id="jb-dept" value="${escapeHtml(item?.department || "")}" placeholder="المصلحة" class="px-3 py-2 rounded-xl border" />
+            <input id="jb-date" type="date" value="${escapeHtml(item?.deadline || "")}" class="px-3 py-2 rounded-xl border" />
           </div>
-          <div><label class="font-bold block mb-1">الحالة</label>
-            <select id="jb-status" class="w-full px-3 py-2 rounded-xl border bg-white">
-              <option value="مفتوح" ${item?.status !== "مغلق" ? "selected" : ""}>مفتوح</option>
-              <option value="مغلق" ${item?.status === "مغلق" ? "selected" : ""}>مغلق</option>
-            </select>
-          </div>
-          <div><label class="font-bold block mb-1">الشروط</label><textarea id="jb-req" rows="3" class="w-full px-3 py-2 rounded-xl border">${escapeHtml(item?.requirements || "")}</textarea></div>
-          <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ الوظيفة</button>
+          <select id="jb-status" class="w-full px-3 py-2 rounded-xl border bg-white"><option value="مفتوح">مفتوح</option><option value="مغلق">مغلق</option></select>
+          <textarea id="jb-req" rows="3" class="w-full px-3 py-2 rounded-xl border">${escapeHtml(item?.requirements || "")}</textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ</button>
         </form>
       `);
     }
+
     async function saveJob(e, id) {
       e.preventDefault();
       if (await dbSet(`jobs/${id || uid("job")}`, {
@@ -925,7 +725,10 @@
         status: document.getElementById("jb-status").value,
         requirements: document.getElementById("jb-req").value.trim(),
         updatedAt: Date.now()
-      })) { closeModal(); toast("تم حفظ الوظيفة."); }
+      })) {
+        closeModal();
+        toast("تم حفظ الوظيفة.");
+      }
     }
 
     function viewAppointments() {
@@ -933,129 +736,46 @@
       Object.entries(state.booking_slots || {}).forEach(([date, services]) => {
         if (services && typeof services === "object") {
           Object.entries(services).forEach(([service, info]) => {
-            if (info && typeof info === "object") {
-              slotsList.push({ date, service, ...info });
-            }
+            if (info && typeof info === "object") slotsList.push({ date, service, ...info });
           });
         }
       });
       slotsList.sort((a, b) => a.date.localeCompare(b.date));
       const appts = toArray(state.appointments).reverse();
-
       return `
         <div class="fade-in space-y-6">
           <div class="flex flex-wrap gap-2">
-            <button onclick="activeApptTab='slots'; renderSection('appointments')" class="px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition ${activeApptTab === "slots" ? "kpi-grad-1 text-white shadow" : "bg-white border border-slate-200 text-slate-700"}">
-              <i data-lucide="calendar-days" class="w-4 h-4"></i>
-              <span>إدارة أيام الحجز والسعة</span>
-            </button>
-            <button onclick="activeApptTab='requests'; renderSection('appointments')" class="px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 transition ${activeApptTab === "requests" ? "kpi-grad-1 text-white shadow" : "bg-white border border-slate-200 text-slate-700"}">
-              <i data-lucide="clipboard-list" class="w-4 h-4"></i>
-              <span>طلبات المواعيد الواردة (${appts.length})</span>
-            </button>
+            <button onclick="activeApptTab='slots'; renderSection('appointments')" class="px-5 py-2.5 rounded-xl text-xs font-bold ${activeApptTab === "slots" ? "kpi-grad-1 text-white shadow" : "bg-white border text-slate-700"}">إدارة أيام الحجز والسعة</button>
+            <button onclick="activeApptTab='requests'; renderSection('appointments')" class="px-5 py-2.5 rounded-xl text-xs font-bold ${activeApptTab === "requests" ? "kpi-grad-1 text-white shadow" : "bg-white border text-slate-700"}">طلبات المواعيد الواردة (${appts.length})</button>
           </div>
-
           ${activeApptTab === "slots" ? `
             <div class="surface-card p-5 border-r-4 border-r-brand-600">
-              <h2 class="font-extrabold text-brand-950 text-sm mb-4 flex items-center gap-2">
-                <i data-lucide="calendar-plus" class="w-4 h-4 text-brand-700"></i>
-                تفعيل يوم حجز وتحديد عدد الأماكن المتاحة
-              </h2>
               <form onsubmit="saveBookingSlot(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end text-xs">
-                <div>
-                  <label class="font-bold block mb-1 text-slate-700">تاريخ اليوم</label>
-                  <input id="slot-date" type="date" required value="${new Date().toISOString().slice(0,10)}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
-                </div>
-                <div class="lg:col-span-2">
-                  <label class="font-bold block mb-1 text-slate-700">المصلحة / الخدمة</label>
-                  <select id="slot-service" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white">
-                    ${SERVICES_LIST.map(s => `<option value="${s}">${s}</option>`).join("")}
-                  </select>
-                </div>
-                <div>
-                  <label class="font-bold block mb-1 text-slate-700">السعة القصوى (الأماكن)</label>
-                  <input id="slot-cap" type="number" min="1" max="500" required value="20" class="w-full px-3 py-2.5 rounded-xl border border-slate-300" />
-                </div>
+                <div><label class="font-bold block mb-1">التاريخ</label><input id="slot-date" type="date" required value="${new Date().toISOString().slice(0, 10)}" class="w-full px-3 py-2.5 rounded-xl border" /></div>
+                <div class="lg:col-span-2"><label class="font-bold block mb-1">المصلحة</label><select id="slot-service" class="w-full px-3 py-2.5 rounded-xl border bg-white">${SERVICES_LIST.map((s) => `<option value="${s}">${s}</option>`).join("")}</select></div>
+                <div><label class="font-bold block mb-1">السعة</label><input id="slot-cap" type="number" min="1" max="500" required value="20" class="w-full px-3 py-2.5 rounded-xl border" /></div>
                 <div class="flex items-center gap-2">
-                  <label class="flex items-center gap-1.5 font-bold text-slate-700 cursor-pointer shrink-0">
-                    <input id="slot-open" type="checkbox" checked class="w-4 h-4 accent-brand-700" />
-                    مفتوح
-                  </label>
+                  <label class="flex items-center gap-1.5 font-bold"><input id="slot-open" type="checkbox" checked class="w-4 h-4 accent-brand-700" />مفتوح</label>
                   <button type="submit" class="flex-1 py-2.5 px-3 rounded-xl kpi-grad-1 text-white font-bold">حفظ اليوم</button>
                 </div>
               </form>
             </div>
-
-            <div class="surface-card p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="font-extrabold text-brand-950 text-sm">الأيام المبرمجة في قاعدة البيانات (${slotsList.length})</h3>
-                <div class="flex items-center gap-3 text-[11px] font-bold">
-                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> متاح للحجز</span>
-                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span> ممتلئ</span>
-                  <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> مغلق</span>
-                </div>
-              </div>
-              ${slotsList.length === 0 ? emptyState("لا توجد أيام حجز مبرمجة حالياً.") : `
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  ${slotsList.map(slot => {
-                    const booked = Number(slot.booked || 0);
-                    const capacity = Number(slot.capacity || 0);
-                    const isOpen = slot.active !== false;
-                    const isFull = booked >= capacity && capacity > 0;
-                    const badge = !isOpen ? "bg-slate-100 border-slate-300 text-slate-600" : isFull ? "bg-orange-50 border-orange-300 text-orange-900" : "bg-emerald-50 border-emerald-400 text-brand-950";
-                    const dot = !isOpen ? "bg-slate-400" : isFull ? "bg-orange-500" : "bg-emerald-500";
-                    const statusText = !isOpen ? "مغلق" : isFull ? "ممتلئ" : "متاح للحجز";
-                    return `
-                      <div class="rounded-2xl border-2 p-4 space-y-2.5 ${badge}">
-                        <div class="flex items-center justify-between">
-                          <span class="font-extrabold text-sm">${escapeHtml(slot.date)}</span>
-                          <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/80">
-                            <span class="w-2 h-2 rounded-full ${dot}"></span> ${statusText}
-                          </span>
-                        </div>
-                        <p class="text-xs font-bold">${escapeHtml(slot.service)}</p>
-                        <div class="flex items-center justify-between text-xs pt-1">
-                          <span>المحجوز: <strong>${booked}</strong> / <strong>${capacity}</strong></span>
-                          <div class="flex items-center gap-2">
-                            <button onclick="toggleSlotActive('${escapeHtml(slot.date)}', '${escapeHtml(slot.service)}', ${!isOpen})" class="font-bold underline">${isOpen ? "إغلاق" : "تفعيل"}</button>
-                            ${currentRole === "mayor" ? `<button onclick="dbRemoveSlot('${escapeHtml(slot.date)}', '${escapeHtml(slot.service)}')" class="text-red-600 font-bold underline">حذف</button>` : ""}
-                          </div>
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              `}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${slotsList.map((slot) => {
+                const booked = Number(slot.booked || 0);
+                const capacity = Number(slot.capacity || 0);
+                const isOpen = slot.active !== false;
+                return `<div class="rounded-2xl border-2 p-4 space-y-2 ${isOpen ? "bg-emerald-50 border-emerald-400 text-brand-950" : "bg-slate-100 border-slate-300 text-slate-600"}"><div class="flex justify-between font-extrabold text-sm"><span>${escapeHtml(slot.date)}</span><span>${isOpen ? "مفتوح" : "مغلق"}</span></div><p class="text-xs font-bold">${escapeHtml(slot.service)}</p><div class="flex justify-between text-xs pt-1"><span>${booked} / ${capacity}</span><div class="flex gap-2"><button onclick="toggleSlotActive('${escapeHtml(slot.date)}','${escapeHtml(slot.service)}',${!isOpen})" class="underline font-bold">${isOpen ? "إغلاق" : "تفعيل"}</button>${currentRole === "mayor" ? `<button onclick="dbRemoveSlot('${escapeHtml(slot.date)}','${escapeHtml(slot.service)}')" class="text-red-600 underline font-bold">حذف</button>` : ""}</div></div></div>`;
+              }).join("")}
             </div>
           ` : `
-            <div class="surface-card p-5 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <h2 class="font-extrabold text-brand-950 text-sm">طلبات المواعيد الواردة</h2>
-                <button onclick="window.print()" class="no-print px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-slate-50"><i data-lucide="printer" class="w-4 h-4"></i> طباعة الجدول</button>
-              </div>
-              ${appts.length === 0 ? emptyState("لا توجد طلبات مواعيد مسجلة.") : `
-                <div class="overflow-x-auto"><table class="w-full text-xs text-right">
-                  <thead class="bg-slate-50 border-b text-slate-600">
-                    <tr><th class="p-3">المواطن</th><th class="p-3">المصلحة</th><th class="p-3">التاريخ</th><th class="p-3">الحالة</th><th class="p-3 no-print">إجراءات</th></tr>
-                  </thead>
-                  <tbody class="divide-y">${appts.map(a => `
-                    <tr class="hover:bg-slate-50">
-                      <td class="p-3 font-bold">${escapeHtml(a.name || a.citizenName || "-")}<div class="text-[11px] font-normal text-slate-500">${escapeHtml(a.phone || "")}</div></td>
-                      <td class="p-3">${escapeHtml(a.service || a.department || "-")}</td>
-                      <td class="p-3">${escapeHtml(a.date || "-")}</td>
-                      <td class="p-3">
-                        <select onchange="dbUpdate('appointments/${a.id}', { status: this.value }).then(ok => ok && toast('تم تحديث حالة الموعد'))" class="px-2 py-1 rounded-lg border bg-white text-xs">
-                          ${["قيد الانتظار", "مؤكد", "إعادة جدولة", "ملغى", "مكتمل"].map(s => `<option value="${s}" ${(a.status || "قيد الانتظار") === s ? "selected" : ""}>${s}</option>`).join("")}
-                        </select>
-                      </td>
-                      <td class="p-3 no-print space-x-2 space-x-reverse">
-                        <button onclick='printReceipt(${JSON.stringify(a).replace(/'/g, "&#39;")})' class="text-brand-700 font-bold hover:underline">وصل</button>
-                        ${currentRole === "mayor" ? `<button onclick="dbRemove('appointments/${a.id}')" class="text-red-600 font-bold hover:underline">حذف</button>` : ""}
-                      </td>
-                    </tr>
-                  `).join("")}</tbody>
-                </table></div>
-              `}
+            <div class="surface-card p-5 overflow-x-auto">
+              <table class="w-full text-xs text-right">
+                <thead class="bg-slate-50 border-b"><tr><th class="p-3">المواطن</th><th class="p-3">المصلحة</th><th class="p-3">التاريخ</th><th class="p-3">الحالة</th></tr></thead>
+                <tbody class="divide-y">
+                  ${appts.map((a) => `<tr><td class="p-3 font-bold">${escapeHtml(a.citizenName || a.name || "-")}</td><td class="p-3">${escapeHtml(a.service || a.department || "-")}</td><td class="p-3">${escapeHtml(a.date || "-")}</td><td class="p-3"><select onchange="dbUpdate('appointments/${a.id}',{status:this.value}).then(ok=>ok&&toast('تم التحديث'))" class="px-2 py-1 rounded-lg border bg-white">${["قيد الانتظار", "مؤكد", "إعادة جدولة", "ملغى", "مكتمل"].map((s) => `<option value="${s}" ${(a.status || "قيد الانتظار") === s ? "selected" : ""}>${s}</option>`).join("")}</select></td></tr>`).join("")}
+                </tbody>
+              </table>
             </div>
           `}
         </div>
@@ -1069,310 +789,160 @@
       const capacity = Number(document.getElementById("slot-cap").value);
       const active = document.getElementById("slot-open").checked;
       const existingBooked = Number(state.booking_slots?.[date]?.[service]?.booked || 0);
-
-      const ok = await dbSet(`booking_slots/${date}/${service}`, {
-        date, service, capacity, booked: existingBooked, active, updatedAt: Date.now()
-      });
-      if (ok) toast("تم حفظ يوم الحجز وإتاحته فوراً على البوابة.");
-    }
-
-    async function toggleSlotActive(date, service, active) {
-      if (await dbUpdate(`booking_slots/${date}/${service}`, { active, updatedAt: Date.now() })) {
-        toast(active ? "تم تفعيل اليوم للحجز." : "تم إغلاق اليوم.");
+      if (await dbSet(`booking_slots/${date}/${service}`, { date, service, capacity, booked: existingBooked, active, updatedAt: Date.now() })) {
+        toast("تم حفظ يوم الحجز.");
       }
     }
 
-    function printReceipt(a) {
-      openModal("وصل حجز موعد رسمي", `
-        <div class="space-y-3 text-sm text-right p-2">
-          <div class="text-center border-b pb-3">
-            <h4 class="font-extrabold text-brand-950">الجمهورية الجزائرية الديمقراطية الشعبية</h4>
-            <p class="text-xs text-slate-600">ولاية البليدة — بلدية العفرون</p>
-          </div>
-          <p><strong>الاسم:</strong> ${escapeHtml(a.name || a.citizenName || "-")}</p>
-          <p><strong>الهاتف:</strong> ${escapeHtml(a.phone || "-")}</p>
-          <p><strong>المصلحة:</strong> ${escapeHtml(a.service || a.department || "-")}</p>
-          <p><strong>التاريخ:</strong> ${escapeHtml(a.date || "-")}</p>
-          <p><strong>الحالة:</strong> ${escapeHtml(a.status || "قيد الانتظار")}</p>
-          <button onclick="window.print()" class="no-print w-full mt-4 py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-xs">طباعة الوصل</button>
-        </div>
-      `);
+    async function toggleSlotActive(date, service, active) {
+      if (await dbUpdate(`booking_slots/${date}/${service}`, { active, updatedAt: Date.now() })) toast("تم تحديث حالة اليوم.");
     }
 
     function viewComplaints() {
       let list = toArray(state.complaints).reverse();
-      if (activeComplaintsFilter !== "all") list = list.filter(c => (c.status || "جديدة") === activeComplaintsFilter);
-
+      if (activeComplaintsFilter !== "all") list = list.filter((c) => (c.status || "جديدة") === activeComplaintsFilter);
       return `
         <div class="fade-in surface-card p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-extrabold text-brand-950 text-sm">الشكاوى والتبليغات (${list.length})</h2>
-            <select onchange="activeComplaintsFilter=this.value; renderSection('complaints')" class="px-3 py-1.5 rounded-xl border bg-white text-xs">
-              <option value="all" ${activeComplaintsFilter === "all" ? "selected" : ""}>الكل</option>
-              <option value="جديدة" ${activeComplaintsFilter === "جديدة" ? "selected" : ""}>جديدة</option>
-              <option value="قيد المعالجة" ${activeComplaintsFilter === "قيد المعالجة" ? "selected" : ""}>قيد المعالجة</option>
-              <option value="تم الحل" ${activeComplaintsFilter === "تم الحل" ? "selected" : ""}>تم الحل</option>
-            </select>
+          <div class="flex justify-between items-center">
+            <h2 class="font-extrabold text-brand-950 text-sm">الشكاوى (${list.length})</h2>
+            <select onchange="activeComplaintsFilter=this.value; renderSection('complaints')" class="px-3 py-1.5 rounded-xl border bg-white text-xs"><option value="all">الكل</option><option value="جديدة">جديدة</option><option value="قيد المعالجة">قيد المعالجة</option><option value="تم الحل">تم الحل</option></select>
           </div>
-          ${list.length === 0 ? emptyState("لا توجد شكاوى مطابقة.") : `
-            <div class="space-y-3">${list.map(c => `
-              <div class="border border-slate-200 rounded-xl p-4 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="font-extrabold text-sm text-brand-950">${escapeHtml(c.title || c.subject || "شكوى مواطن")}</span>
-                  <div class="flex items-center gap-2">
-                    <select onchange="dbUpdate('complaints/${c.id}', { status: this.value }).then(ok => ok && toast('تم تحديث الحالة'))" class="px-2 py-1 rounded-lg border bg-white text-xs">
-                      ${["جديدة", "قيد المعالجة", "تم الحل", "محولة للمصلحة"].map(s => `<option value="${s}" ${(c.status || "جديدة") === s ? "selected" : ""}>${s}</option>`).join("")}
-                    </select>
-                    <button onclick='openReplyModal(${JSON.stringify(c).replace(/'/g, "&#39;")})' class="px-3 py-1 rounded-lg bg-brand-50 text-brand-800 text-xs font-bold">رد رسمي</button>
-                    ${currentRole === "mayor" ? `<button onclick="dbRemove('complaints/${c.id}')" class="px-3 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold">حذف</button>` : ""}
-                  </div>
-                </div>
-                <p class="text-xs text-slate-600">${escapeHtml(c.description || c.message || "")}</p>
-                ${c.reply ? `<div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-brand-900"><strong>الرد الرسمي:</strong> ${escapeHtml(c.reply)}</div>` : ""}
-              </div>
-            `).join("")}</div>
-          `}
+          <div class="space-y-3">
+            ${list.map((c) => `<div class="border rounded-xl p-4 space-y-2"><div class="flex justify-between items-center gap-2"><span class="font-extrabold text-sm">${escapeHtml(c.title || c.subject || "شكوى")}</span><div class="flex gap-2"><select onchange="dbUpdate('complaints/${c.id}',{status:this.value})" class="px-2 py-1 rounded-lg border bg-white text-xs">${["جديدة", "قيد المعالجة", "تم الحل"].map((s) => `<option value="${s}" ${(c.status || "جديدة") === s ? "selected" : ""}>${s}</option>`).join("")}</select><button onclick='openReplyModal(${JSON.stringify(c).replace(/'/g, "&#39;")})' class="px-3 py-1 rounded-lg bg-brand-50 text-brand-800 text-xs font-bold">رد</button></div></div><p class="text-xs text-slate-600">${escapeHtml(c.description || c.body || "")}</p></div>`).join("")}
+          </div>
         </div>
       `;
     }
+
     function openReplyModal(c) {
-      openModal("إضافة رد رسمي على الشكوى", `
-        <form onsubmit="saveComplaintReply(event, '${c.id}')" class="space-y-3 text-xs">
+      openModal("رد رسمي", `
+        <form onsubmit="saveComplaintReply(event,'${c.id}')" class="space-y-3 text-xs">
           <textarea id="cmp-reply" rows="4" required class="w-full px-3 py-2 rounded-xl border">${escapeHtml(c.reply || "")}</textarea>
           <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">إرسال الرد</button>
         </form>
       `);
     }
+
     async function saveComplaintReply(e, id) {
       e.preventDefault();
-      if (await dbUpdate(`complaints/${id}`, { reply: document.getElementById("cmp-reply").value.trim(), status: "تم الحل", repliedAt: Date.now() })) {
-        closeModal(); toast("تم حفظ الرد الرسمي.");
+      const reply = document.getElementById("cmp-reply").value.trim();
+      if (await dbUpdate(`complaints/${id}`, { reply, adminReply: reply, status: "تم الحل", repliedAt: Date.now() })) {
+        closeModal();
+        toast("تم حفظ الرد.");
       }
     }
 
     function viewSuggestions() {
-      const suggestions = toArray(state.suggestions).reverse();
-      const surveys = toArray(state.surveys).reverse();
       return `
-        <div class="fade-in space-y-6">
-          <div class="surface-card p-5">
-            <h2 class="font-extrabold text-brand-950 text-sm mb-3">مقترحات المواطنين (${suggestions.length})</h2>
-            ${suggestions.length === 0 ? emptyState("لا توجد مقترحات مسجلة.") : `
-              <div class="space-y-2">${suggestions.map(s => `
-                <div class="border rounded-xl p-3 flex justify-between items-center gap-3">
-                  <div><p class="text-xs font-bold">${escapeHtml(s.title || "مقترح")}</p><p class="text-xs text-slate-600">${escapeHtml(s.content || s.message || "")}</p></div>
-                  ${currentRole === "mayor" ? `<button onclick="dbRemove('suggestions/${s.id}')" class="text-xs text-red-600 font-bold">حذف</button>` : ""}
-                </div>
-              `).join("")}</div>
-            `}
-          </div>
-          <div class="surface-card p-5">
-            <div class="flex items-center justify-between mb-3">
-              <h2 class="font-extrabold text-brand-950 text-sm">استطلاعات الرأي (${surveys.length})</h2>
-              <button onclick="openSurveyModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold">إنشاء استطلاع</button>
-            </div>
-            ${surveys.length === 0 ? emptyState("لا توجد استطلاعات رأي حالياً.") : `
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${surveys.map(p => `
-                <div class="border rounded-xl p-4 space-y-2">
-                  <div class="flex justify-between items-start gap-2">
-                    <h3 class="font-bold text-sm text-brand-950">${escapeHtml(p.question || p.title)}</h3>
-                    ${currentRole === "mayor" ? `<button onclick="dbRemove('surveys/${p.id}')" class="text-xs text-red-600 font-bold">حذف</button>` : ""}
-                  </div>
-                  <div class="text-xs text-slate-600 space-y-1">
-                    ${(Array.isArray(p.options) ? p.options : toArray(p.options)).map(o => `<div>${escapeHtml(typeof o === "string" ? o : (o.text || ""))} — <strong>${o.votes || 0}</strong> صوت</div>`).join("")}
-                  </div>
-                </div>
-              `).join("")}</div>
-            `}
-          </div>
+        <div class="fade-in surface-card p-5 space-y-3">
+          <h2 class="font-extrabold text-brand-950 text-sm">المقترحات (${toArray(state.suggestions).length})</h2>
+          ${toArray(state.suggestions).reverse().map((s) => `<div class="border rounded-xl p-3 flex justify-between items-center"><div><p class="text-xs font-bold">${escapeHtml(s.titleAr || s.title || "")}</p><p class="text-xs text-slate-600">${escapeHtml(s.detailsAr || s.content || "")}</p></div>${currentRole === "mayor" ? `<button onclick="dbRemove('suggestions/${s.id}')" class="text-xs text-red-600 font-bold">حذف</button>` : ""}</div>`).join("")}
         </div>
       `;
-    }
-    function openSurveyModal() {
-      openModal("إنشاء استطلاع رأي", `
-        <form onsubmit="saveSurvey(event)" class="space-y-3 text-xs">
-          <div><label class="font-bold block mb-1">السؤال</label><input id="sv-q" required class="w-full px-3 py-2 rounded-xl border" /></div>
-          <div><label class="font-bold block mb-1">الخيارات (خيار في كل سطر)</label><textarea id="sv-opts" rows="4" required class="w-full px-3 py-2 rounded-xl border"></textarea></div>
-          <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">نشر الاستطلاع</button>
-        </form>
-      `);
-    }
-    async function saveSurvey(e) {
-      e.preventDefault();
-      const options = document.getElementById("sv-opts").value.split("\n").map(s => s.trim()).filter(Boolean).map(text => ({ text, votes: 0 }));
-      if (await dbSet(`surveys/${uid("srv")}`, { question: document.getElementById("sv-q").value.trim(), options, active: true, createdAt: Date.now() })) {
-        closeModal(); toast("تم نشر الاستطلاع.");
-      }
     }
 
     function viewSectors() {
-      const list = toArray(state.sectors);
       return `
         <div class="fade-in surface-card p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="font-extrabold text-brand-950 text-sm">القطاعات البلدية الـ 13 (${list.length})</h2>
-            <button onclick="openSectorModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold">إضافة قطاع</button>
-          </div>
-          ${list.length === 0 ? emptyState("لم تتم إضافة قطاعات بعد.") : `
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${list.map(s => `
-              <div class="border rounded-xl p-4 space-y-2">
-                <h3 class="font-extrabold text-sm text-brand-950">${escapeHtml(s.name)}</h3>
-                <p class="text-xs text-slate-600">${escapeHtml(s.description || "-")}</p>
-                <div class="pt-2 border-t flex gap-3 text-xs font-bold">
-                  <button onclick='openSectorModal(${JSON.stringify(s).replace(/'/g, "&#39;")})' class="text-brand-700 hover:underline">تعديل</button>
-                  ${currentRole === "mayor" ? `<button onclick="dbRemove('sectors/${s.id}')" class="text-red-600 hover:underline">حذف</button>` : ""}
-                </div>
-              </div>
-            `).join("")}</div>
-          `}
+          <div class="flex justify-between"><h2 class="font-extrabold text-brand-950 text-sm">القطاعات (${toArray(state.sectors).length})</h2><button onclick="openSectorModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold">إضافة قطاع</button></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">${toArray(state.sectors).map((s) => `<div class="border rounded-xl p-4"><h3 class="font-bold text-sm">${escapeHtml(s.titleAr || s.name)}</h3><p class="text-xs text-slate-600 mt-1">${escapeHtml(s.shortAr || s.description || "")}</p></div>`).join("")}</div>
         </div>
       `;
     }
-    function openSectorModal(item = null) {
-      openModal(item ? "تعديل القطاع" : "إضافة قطاع جديد", `
-        <form onsubmit="saveSector(event, '${item?.id || ""}')" class="space-y-3 text-xs">
-          <div><label class="font-bold block mb-1">اسم القطاع</label><input id="sc-name" required value="${escapeHtml(item?.name || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
-          <div><label class="font-bold block mb-1">الوصف</label><textarea id="sc-desc" rows="3" class="w-full px-3 py-2 rounded-xl border">${escapeHtml(item?.description || "")}</textarea></div>
-          <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ القطاع</button>
-        </form>
-      `);
+
+    function openSectorModal() {
+      openModal("إضافة قطاع", `<form onsubmit="saveSector(event)" class="space-y-3 text-xs"><input id="sc-name" required placeholder="اسم القطاع" class="w-full px-3 py-2 rounded-xl border" /><textarea id="sc-desc" rows="3" class="w-full px-3 py-2 rounded-xl border"></textarea><button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ</button></form>`);
     }
-    async function saveSector(e, id) {
+
+    async function saveSector(e) {
       e.preventDefault();
-      if (await dbSet(`sectors/${id || uid("sec")}`, { name: document.getElementById("sc-name").value.trim(), description: document.getElementById("sc-desc").value.trim(), updatedAt: Date.now() })) {
-        closeModal(); toast("تم حفظ القطاع.");
+      const name = document.getElementById("sc-name").value.trim();
+      const desc = document.getElementById("sc-desc").value.trim();
+      if (await dbSet(`sectors/${uid("sec")}`, { name, titleAr: name, description: desc, shortAr: desc, updatedAt: Date.now() })) {
+        closeModal();
+        toast("تم الحفظ.");
       }
     }
 
     function viewCommunity() {
-      const tabs = [
-        { k: "projects", l: "المشاريع" },
-        { k: "events", l: "الفعاليات" },
-        { k: "associations", l: "الجمعيات" },
-        { k: "directory", l: "الدليل المحلي" }
-      ];
       const list = toArray(state[activeCommunityTab]).reverse();
       return `
         <div class="fade-in surface-card p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-3">
-            <div class="flex flex-wrap gap-2">${tabs.map(t => `<button onclick="activeCommunityTab='${t.k}'; renderSection('community')" class="px-4 py-2 rounded-xl text-xs font-bold ${activeCommunityTab === t.k ? "kpi-grad-1 text-white" : "bg-slate-100 text-slate-700"}">${t.l}</button>`).join("")}</div>
-            <button onclick="openCommunityModal('${activeCommunityTab}')" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold">إضافة سجل</button>
-          </div>
-          ${list.length === 0 ? emptyState("لا توجد سجلات مضافة.") : `
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">${list.map(i => `
-              <div class="border rounded-xl p-4 flex justify-between items-start gap-3">
-                <div><h3 class="font-bold text-sm text-brand-950">${escapeHtml(i.title || i.name || "-")}</h3><p class="text-xs text-slate-600 mt-1">${escapeHtml(i.description || "")}</p></div>
-                ${currentRole === "mayor" ? `<button onclick="dbRemove('${activeCommunityTab}/${i.id}')" class="text-xs text-red-600 font-bold">حذف</button>` : ""}
-              </div>
-            `).join("")}</div>
-          `}
+          <div class="flex flex-wrap gap-2">${["projects", "events", "associations", "directory"].map((k) => `<button onclick="activeCommunityTab='${k}'; renderSection('community')" class="px-4 py-2 rounded-xl text-xs font-bold ${activeCommunityTab === k ? "kpi-grad-1 text-white" : "bg-slate-100"}">${k}</button>`).join("")}</div>
+          ${list.map((i) => `<div class="border rounded-xl p-3 text-xs font-bold flex justify-between items-center"><span>${escapeHtml(i.title || i.name || "")}</span>${currentRole === "mayor" ? `<button onclick="dbRemove('${activeCommunityTab}/${i.id}')" class="text-red-600">حذف</button>` : ""}</div>`).join("")}
         </div>
       `;
-    }
-    function openCommunityModal(tab) {
-      openModal("إضافة سجل جديد", `
-        <form onsubmit="saveCommunity(event, '${tab}')" class="space-y-3 text-xs">
-          <div><label class="font-bold block mb-1">العنوان / الاسم</label><input id="cm-title" required class="w-full px-3 py-2 rounded-xl border" /></div>
-          <div><label class="font-bold block mb-1">التفاصيل</label><textarea id="cm-desc" rows="3" class="w-full px-3 py-2 rounded-xl border"></textarea></div>
-          <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ</button>
-        </form>
-      `);
-    }
-    async function saveCommunity(e, tab) {
-      e.preventDefault();
-      if (await dbSet(`${tab}/${uid(tab.slice(0,3))}`, { title: document.getElementById("cm-title").value.trim(), description: document.getElementById("cm-desc").value.trim(), updatedAt: Date.now() })) {
-        closeModal(); toast("تم حفظ السجل.");
-      }
     }
 
     function viewStaff() {
-      const list = toArray(state.staff);
+      const staffList = toArray(state.staff);
       return `
         <div class="fade-in surface-card p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="font-extrabold text-brand-950 text-sm">الموظفون والصلاحيات (${list.length})</h2>
-            <button onclick="openStaffModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold">إضافة موظف</button>
-          </div>
-          ${list.length === 0 ? emptyState("لا توجد حسابات موظفين مضافة.") : `
-            <div class="overflow-x-auto"><table class="w-full text-xs text-right">
-              <thead class="bg-slate-50 border-b"><tr><th class="p-3">الاسم</th><th class="p-3">البريد الإلكتروني</th><th class="p-3">المصلحة</th><th class="p-3">إجراء</th></tr></thead>
-              <tbody class="divide-y">${list.map(s => `<tr><td class="p-3 font-bold">${escapeHtml(s.name)}</td><td class="p-3">${escapeHtml(s.email)}</td><td class="p-3">${escapeHtml(s.department || "-")}</td><td class="p-3"><button onclick="dbRemove('staff/${s.id}')" class="text-red-600 font-bold">حذف</button></td></tr>`).join("")}</tbody>
-            </table></div>
-          `}
+          <div class="flex justify-between items-center"><h2 class="font-extrabold text-brand-950 text-sm">الموظفون والصلاحيات (${staffList.length})</h2><button onclick="openStaffModal()" class="px-4 py-2 rounded-xl kpi-grad-1 text-white text-xs font-bold">إضافة موظف</button></div>
+          <div class="space-y-2">${staffList.map((m) => `<div class="border rounded-xl p-3 text-xs flex justify-between items-center"><div><strong class="block">${escapeHtml(m.name || m.email || "")}</strong><span class="text-slate-500">${escapeHtml(m.role || "رئيس مصلحة")}</span></div>${currentRole === "mayor" ? `<button onclick="dbRemove('staff/${m.id}')" class="text-red-600 font-bold">حذف</button>` : ""}</div>`).join("")}</div>
         </div>
       `;
     }
+
     function openStaffModal() {
-      openModal("إضافة موظف", `
-        <form onsubmit="saveStaff(event)" class="space-y-3 text-xs">
-          <div><label class="font-bold block mb-1">الاسم الكامل</label><input id="st-name" required class="w-full px-3 py-2 rounded-xl border" /></div>
-          <div><label class="font-bold block mb-1">البريد الإلكتروني</label><input id="st-email" type="email" required class="w-full px-3 py-2 rounded-xl border" /></div>
-          <div><label class="font-bold block mb-1">المصلحة</label><input id="st-dept" required class="w-full px-3 py-2 rounded-xl border" /></div>
-          <button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ</button>
-        </form>
-      `);
+      openModal("إضافة موظف", `<form onsubmit="saveStaff(event)" class="space-y-3 text-xs"><input id="stf-name" required placeholder="الاسم الكامل" class="w-full px-3 py-2 rounded-xl border" /><input id="stf-email" type="email" required placeholder="البريد الإلكتروني" class="w-full px-3 py-2 rounded-xl border" /><input id="stf-role" required placeholder="الصفة / المصلحة" class="w-full px-3 py-2 rounded-xl border" /><button type="submit" class="w-full py-2.5 rounded-xl kpi-grad-1 text-white font-bold text-sm">حفظ</button></form>`);
     }
+
     async function saveStaff(e) {
       e.preventDefault();
-      if (await dbSet(`staff/${uid("stf")}`, { name: document.getElementById("st-name").value.trim(), email: document.getElementById("st-email").value.trim(), department: document.getElementById("st-dept").value.trim(), role: "deputy", createdAt: Date.now() })) {
-        closeModal(); toast("تم إضافة الموظف.");
+      if (await dbSet(`staff/${uid("stf")}`, {
+        name: document.getElementById("stf-name").value.trim(),
+        email: document.getElementById("stf-email").value.trim().toLowerCase(),
+        role: document.getElementById("stf-role").value.trim(),
+        createdAt: Date.now()
+      })) {
+        closeModal();
+        toast("تمت إضافة الموظف.");
       }
     }
 
     function viewSettings() {
       const s = { ...state.settings, ...state.site_settings };
       return `
-        <div class="fade-in space-y-6">
-          <form onsubmit="saveSettings(event)" class="surface-card p-5 space-y-4">
-            <h2 class="font-extrabold text-brand-950 text-sm border-b pb-2">الإعدادات العامة لبلدية العفرون</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div><label class="font-bold block mb-1">هاتف البلدية</label><input id="set-phone" value="${escapeHtml(s.phone || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
-              <div><label class="font-bold block mb-1">رقم الطوارئ</label><input id="set-emerg" value="${escapeHtml(s.emergency_phone || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
-              <div><label class="font-bold block mb-1">البريد الإلكتروني</label><input id="set-email" value="${escapeHtml(s.email || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
-              <div><label class="font-bold block mb-1">أوقات العمل</label><input id="set-hours" value="${escapeHtml(s.working_hours || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
-              <div class="md:col-span-2"><label class="font-bold block mb-1">العنوان الرسمي</label><input id="set-addr" value="${escapeHtml(s.address || "")}" class="w-full px-3 py-2 rounded-xl border" /></div>
+        <div class="fade-in surface-card p-5 space-y-5 text-xs">
+          <form onsubmit="saveSettings(event)" class="space-y-4">
+            <h2 class="font-extrabold text-brand-950 text-sm">الإعدادات العامة</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input id="set-phone" value="${escapeHtml(s.phone || "")}" placeholder="الهاتف" class="px-3 py-2 rounded-xl border" />
+              <input id="set-email" value="${escapeHtml(s.email || "")}" placeholder="البريد" class="px-3 py-2 rounded-xl border" />
+              <input id="set-hours" value="${escapeHtml(s.working_hours || "")}" placeholder="ساعات العمل" class="px-3 py-2 rounded-xl border" />
+              <input id="set-addr" value="${escapeHtml(s.address || "")}" placeholder="العنوان" class="px-3 py-2 rounded-xl border" />
             </div>
-            <button type="submit" class="px-6 py-2.5 rounded-xl kpi-grad-1 text-white text-xs font-bold">حفظ الإعدادات</button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl kpi-grad-1 text-white font-bold">حفظ الإعدادات</button>
           </form>
-
-          <div class="surface-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-r-4 border-r-gold-500">
-            <div>
-              <h3 class="font-extrabold text-brand-950 text-sm">النسخ الاحتياطي الكامل (JSON)</h3>
-              <p class="text-xs text-slate-600 mt-1">تصدير جميع بيانات بوابة بلدية العفرون كملف JSON احتياطي.</p>
-            </div>
-            <button onclick="exportBackup()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white text-xs font-bold inline-flex items-center gap-2 shrink-0"><i data-lucide="download" class="w-4 h-4"></i> تصدير JSON</button>
+          <div class="pt-4 border-t flex flex-wrap gap-3">
+            <button onclick="exportBackupJson()" class="px-4 py-2 rounded-xl bg-brand-50 text-brand-800 font-bold">تصدير نسخة احتياطية JSON</button>
+            <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold">طباعة</button>
           </div>
         </div>
       `;
     }
+
     async function saveSettings(e) {
       e.preventDefault();
       const data = {
         phone: document.getElementById("set-phone").value.trim(),
-        emergency_phone: document.getElementById("set-emerg").value.trim(),
         email: document.getElementById("set-email").value.trim(),
         working_hours: document.getElementById("set-hours").value.trim(),
         address: document.getElementById("set-addr").value.trim(),
         updatedAt: Date.now()
       };
-      const ok1 = await dbUpdate("settings", data);
-      const ok2 = await dbUpdate("site_settings", data);
-      if (ok1 && ok2) toast("تم حفظ الإعدادات العامة بنجاح.");
+      if (await dbUpdate("settings", data)) toast("تم حفظ الإعدادات.");
     }
 
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `elaffroun-db-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.download = `elaffroun-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      toast("تم تحميل النسخة الاحتياطية.");
-    }
-
-    function emptyState(text) {
-      return `<div class="p-8 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50 text-xs font-semibold text-slate-500">${escapeHtml(text)}</div>`;
     }
 
     refreshIcons();
